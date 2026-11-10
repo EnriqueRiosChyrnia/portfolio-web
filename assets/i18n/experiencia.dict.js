@@ -7,56 +7,46 @@
   function add(map) { Object.keys(map).forEach(function (k) { d[k] = map[k]; }); }
 
   add({
+    "modules.delivery.text": { en: "I prepared backend and mobile releases with migrations, regression tests, artifact inspection and monitoring. I used Expo/EAS for native builds and OTA updates, checking runtime compatibility. Publication, delivery to a device and a real payment are verified separately.", es: "Preparé entregas de backend y móvil con migraciones, pruebas de regresión, inspección de artefactos y monitoreo. Usé Expo/EAS para builds nativas y actualizaciones OTA, comprobando compatibilidad de runtime. La publicación, la recepción en un teléfono y un pago real se verifican por separado." },
+    "modules.delivery.title": { en: "Compatible releases", es: "Entregas compatibles" },
+    "modules.payments.text": { en: "I integrated <b>Payway and Bancard</b> for checkout and card management, with idempotency, webhooks, reconciliation and controlled retries. For invoicing I implemented <b>Koape in Paraguay and TusFacturas in Argentina</b>: preparation, asynchronous processing, status tracking and fiscal document retrieval.", es: "Integré <b>Payway y Bancard</b> para checkout y gestión de tarjetas, con idempotencia, webhooks, conciliación y reintentos controlados. Para facturación implementé <b>Koape en Paraguay y TusFacturas en Argentina</b>: preparación, procesamiento asíncrono, seguimiento de estados y recuperación de documentos fiscales." },
+    "modules.payments.title": { en: "Payments and electronic invoicing", es: "Pagos y facturación electrónica" },
+    "modules.scheduled.text": { en: "I implemented scheduling, applications and confirmations, history and repeat bookings. Immediate and future work share availability checks and concurrency controls. In the mobile app I connected dates, locations, maps and navigation using React Native/Expo.", es: "Implementé el agendamiento, las postulaciones y confirmaciones, el historial y la recontratación. Los pedidos inmediatos y futuros comparten controles de disponibilidad y concurrencia. En la app conecté fechas, ubicaciones, mapas y navegación con React Native/Expo." },
+    "modules.scheduled.title": { en: "Scheduled services", es: "Servicios agendados" },
+    "modules.commerce.text": { en: "I built publishing and application flows, hiring, attendance and work completion, chat, history and wallet views. The backend validates ownership and transitions, and preserves the agreed economic terms. The mobile interface connects those rules into a usable flow.", es: "Armé los flujos de publicación y postulación, contratación, asistencia y cierre del trabajo, chat, historial y billetera. El backend valida quién puede actuar y los cambios de estado, y conserva las condiciones económicas acordadas. La interfaz móvil conecta esas reglas en un recorrido funcional." },
+    "modules.commerce.title": { en: "Commerce hiring", es: "Contratación para comercios" },
+    "modules.lede": { en: "These are the product areas I built end to end. My responsibility covered the API, state transitions, persistence and a functional interface; the final visual refinement was a shared effort with my teammate.", es: "Estas son las áreas de producto que desarrollé de punta a punta. Mi responsabilidad cubrió la API, los cambios de estado, la persistencia y una interfaz funcional; el refinamiento visual final fue un trabajo compartido con mi compañero." },
+    "modules.role": { en: "Functional implementation · backend and mobile", es: "Implementación funcional · backend y móvil" },
+    "modules.title": { en: "From business rules to the mobile interface", es: "De las reglas de negocio a la interfaz móvil" },
+    "modules.sheet": { en: "Product modules", es: "Módulos de producto" },
+    "modules.piece": { en: "piece 02 of 07", es: "pieza 02 de 07" },
+    "nav.modulos": { en: "Product modules", es: "Módulos" },
     /* ── meta ── */
-    "meta.title": {
-      en: "Work Experience — Backend & Infrastructure · Enrique Chyrnia",
-      es: "Experiencia laboral — Backend e infraestructura · Enrique Chyrnia"
-    },
-    "meta.description": {
-      en: "Enrique Chyrnia's work experience: backend and technical infrastructure on a production platform.",
-      es: "La experiencia laboral de Enrique Chyrnia: backend e infraestructura técnica en una plataforma en producción."
-    },
-    "meta.ogTitle": {
-      en: "Work Experience — Backend & Infrastructure · Enrique Chyrnia",
-      es: "Experiencia laboral — Backend e infraestructura · Enrique Chyrnia"
-    },
-    "meta.ogDescription": {
-      en: "Backend and technical infrastructure on a production platform: APIs, persistence, deployment, and observability.",
-      es: "Backend e infraestructura técnica en una plataforma en producción: APIs, persistencia, deploy y observabilidad."
-    },
-    "meta.ogImageAlt": {
-      en: "Enrique Chyrnia — Backend · APIs & Integration · Cloud systems",
-      es: "Enrique Chyrnia — Backend · APIs e integraciones · Sistemas en la nube"
-    },
+    "meta.title": { en: "Work Experience — Full Stack & Cloud · Enrique Chyrnia", es: "Experiencia laboral — Full Stack y cloud · Enrique Chyrnia" },
+    "meta.description": { en: "Full Stack development at Mas Que Bien Service: commerce, scheduled services, mobile interfaces, Payway/Bancard payments, Koape/TusFacturas invoicing and AWS infrastructure.", es: "Desarrollo Full Stack en Mas Que Bien Service: Comercios, agendamiento, interfaces móviles, pagos Payway/Bancard, facturación Koape/TusFacturas e infraestructura AWS." },
+    "meta.ogTitle": { en: "Work Experience — Full Stack & Cloud · Enrique Chyrnia", es: "Experiencia laboral — Full Stack y cloud · Enrique Chyrnia" },
+    "meta.ogDescription": { en: "Full Stack development at Mas Que Bien Service: commerce, scheduled services, mobile interfaces, Payway/Bancard payments, Koape/TusFacturas invoicing and AWS infrastructure.", es: "Desarrollo Full Stack en Mas Que Bien Service: Comercios, agendamiento, interfaces móviles, pagos Payway/Bancard, facturación Koape/TusFacturas e infraestructura AWS." },
+    "meta.ogImageAlt": { en: "Enrique Chyrnia — Full Stack · Backend · Mobile · Cloud", es: "Enrique Chyrnia — Full Stack · Backend · Móvil · Cloud" },
     "meta.ogLocale": { en: "en_US", es: "es_PY" },
-    "meta.twitterTitle": {
-      en: "Work Experience — Backend & Infrastructure · Enrique Chyrnia",
-      es: "Experiencia laboral — Backend e infraestructura · Enrique Chyrnia"
-    },
-    "meta.twitterDescription": {
-      en: "Backend and technical infrastructure on a production platform: APIs, persistence, deployment, and observability.",
-      es: "Backend e infraestructura técnica en una plataforma en producción: APIs, persistencia, deploy y observabilidad."
-    },
+    "meta.twitterTitle": { en: "Work Experience — Full Stack & Cloud · Enrique Chyrnia", es: "Experiencia laboral — Full Stack y cloud · Enrique Chyrnia" },
+    "meta.twitterDescription": { en: "Full Stack development at Mas Que Bien Service: commerce, scheduled services, mobile interfaces, Payway/Bancard payments, Koape/TusFacturas invoicing and AWS infrastructure.", es: "Desarrollo Full Stack en Mas Que Bien Service: Comercios, agendamiento, interfaces móviles, pagos Payway/Bancard, facturación Koape/TusFacturas e infraestructura AWS." },
 
     /* ── topbar ── */
     "topbar.tid": { en: "EC · Enrique Chyrnia <i>/ File</i>", es: "EC · Enrique Chyrnia <i>/ Legajo</i>" },
     "topbar.home": { en: "← Home", es: "← Inicio" },
-    "nav.contexto": { en: "Context", es: "Contexto" },
+
     "nav.m1": { en: "Cloud backend", es: "Backend y nube" },
     "nav.m2": { en: "Onboarding", es: "Registro" },
     "nav.m3": { en: "Backoffice", es: "Panel interno" },
     "nav.stack": { en: "Stack", es: "Inventario" },
-    "nav.preparado": { en: "Next step", es: "Siguiente paso" },
-    "tab": { en: "Backend · Infra", es: "Backend · Infra" },
+
+    "tab": { en: "Full Stack · Cloud", es: "Full Stack · Cloud" },
     "pgh.file": { en: "Experience file", es: "Legajo de experiencia" },
 
     /* ── portada ── */
     "hero.piece": { en: "cover", es: "portada" },
     "hero.exp": { en: "File 001/EC", es: "Exp. 001/EC" },
-    "hero.h1": {
-      en: "Backend and infrastructure for a platform in production",
-      es: "Backend e infraestructura de una plataforma en producción"
-    },
+    "hero.h1": { en: "Backend, mobile and cloud for a working product", es: "Backend, móvil y cloud para un producto operativo" },
     "hero.stamp": { en: "No internal material", es: "Sin material interno" },
     "hero.f1": { en: "Role", es: "Rol" },
     "hero.f6": { en: "Company", es: "Empresa" },
@@ -66,31 +56,22 @@
     "hero.f2": { en: "Engagement", es: "Contrato" },
     "hero.f3": { en: "Fronts", es: "Frentes" },
     "hero.f4": { en: "Stack", es: "Stack" },
-    "hero.v1": { en: "Backend developer", es: "Backend developer" },
+    "hero.v1": { en: "Full Stack development", es: "Desarrollo Full Stack" },
     "hero.v2": { en: "employee, under contract", es: "empleado, no freelance" },
-    "hero.v3": { en: "3 (backend · registration · panel)", es: "3 (backend · registro · panel)" },
-    "hero.lede": {
-      en: "I'm the person responsible for the backend and the infrastructure of a platform in production at <b>Mas Que Bien Service</b>: a user app, a professional app, and a panel for the internal team. What you won't find here is code, screenshots, real topology or internal product names — that belongs to the company. What's left is how I solved each thing.",
-      es: "Soy el responsable del backend y de la infraestructura de una plataforma en producción en <b>Mas Que Bien Service</b>: app de usuarios, app de profesionales y un panel para el equipo interno. Lo que no vas a encontrar acá es código, capturas, la topología real ni los nombres de los productos internos — eso es de la empresa. Lo que sí queda es cómo resolví cada cosa."
-    },
+    "hero.v3": { en: "Commerce · scheduling · payments", es: "Comercios · agendamiento · pagos" },
+    "hero.lede": { en: "At <b>Mas Que Bien Service</b> I am responsible for backend and infrastructure. My work also covers the functional implementation of commerce and scheduled-service modules, from the server to the mobile interface, plus payments and electronic invoicing.", es: "En <b>Mas Que Bien Service</b> soy responsable del backend y la infraestructura. Mi trabajo también abarca la implementación funcional de los módulos de Comercios y agendamiento, desde el servidor hasta la interfaz móvil, además de pagos y facturación electrónica." },
     "hero.cl": { en: "What I actually did", es: "Lo que hice en concreto" },
-    "hero.cp": {
-      en: "I designed and built the backend architecture: separation by context, a database per module, the API entry layer, file storage, caching, external integrations behind abstractions, the technical documentation, infrastructure as code, and the cloud deployment.",
-      es: "Diseñé y armé la arquitectura del backend: separación por contexto, una base por módulo, la capa de entrada de la API, el almacenamiento de archivos, caché, integraciones externas detrás de abstracciones, la documentación técnica, la infraestructura como código y el deploy en la nube."
-    },
+    "hero.cp": { en: "I implemented the business rules, APIs and functional React Native/Expo interfaces for those modules, the payment and invoicing integrations, and their cloud delivery. A teammate unified the app’s visual style and refined my interfaces. This case describes my responsibilities without claiming authorship of the entire app.", es: "Implementé las reglas de negocio, las APIs y las interfaces funcionales en React Native/Expo de esos módulos, las integraciones de pago y facturación, y su entrega en cloud. Un compañero unificó el estilo visual de la app y pulió mis interfaces. El caso describe mis responsabilidades dentro de ese trabajo en equipo." },
 
     /* ── 01 ── */
-    "s01.piece": { en: "piece 01 of 06", es: "pieza 01 de 06" },
+    "s01.piece": { en: "piece 01 of 07", es: "pieza 01 de 07" },
     "s01.sheet": { en: "Context", es: "Contexto" },
     "s01.title": { en: "What an operational platform needs", es: "Lo que necesita una plataforma operativa" },
     "s01.lede": {
       en: "A platform with three faces — users, professionals, an internal team — needs a lot of pieces underneath: a modular backend, clear APIs, external integrations, files, business rules, an admin panel. And each piece has to change without breaking the rest.",
       es: "Una plataforma con tres caras — usuarios, profesionales, equipo interno — necesita un montón de piezas abajo: backend modular, APIs claras, integraciones externas, archivos, reglas de negocio, un panel de administración. Y cada pieza tiene que poder cambiar sin romper al resto."
     },
-    "s01.note": {
-      en: "My work covered the three fronts that hold that up: the backend and its infrastructure, provider registration, and the internal panel. In all three I worked the same way — <span class=\"hl\">the API contract first</span>, validation on the server, and every decision written down with its reason.",
-      es: "Mi trabajo cubrió los tres frentes que sostienen eso: el backend y su infraestructura, el registro de prestadores y el panel interno. En los tres trabajé igual — <span class=\"hl\">primero el contrato de la API</span>, validación en el servidor, y cada decisión escrita con su porqué."
-    },
+    "s01.note": { en: "My scope grew beyond backend architecture, registration and the internal panel. It now includes <span class=\"hl\">complete functional product modules</span>: commerce hiring, scheduled work, payment flows and invoicing, with server-side rules and mobile consumers.", es: "Mi alcance se amplió más allá de la arquitectura backend, el registro y el panel interno. Incluye <span class=\"hl\">módulos funcionales completos</span>: contratación para comercios, trabajos agendados, flujos de pago y facturación, con reglas en el servidor y consumidores móviles." },
     "s01.b1t": { en: "Backend & infrastructure", es: "Backend e infraestructura" },
     "s01.b1s": {
       en: "Separation by context, a database per module, API entry layer, caching, and file storage.",
@@ -108,7 +89,7 @@
     },
 
     /* ── 02 ── */
-    "s02.piece": { en: "piece 02 of 06", es: "pieza 02 de 06" },
+    "s02.piece": { en: "piece 03 of 07", es: "pieza 03 de 07" },
     "s02.sheet": { en: "Front 1 · backend & cloud", es: "Frente 1 · backend y nube" },
     "s02.title": { en: "Modular backend and cloud infrastructure", es: "Backend modular e infraestructura en la nube" },
     "s02.mrole": { en: "Design and implementation", es: "Diseño e implementación" },
@@ -242,7 +223,7 @@
     },
 
     /* ── 03 ── */
-    "s03.piece": { en: "piece 03 of 06", es: "pieza 03 de 06" },
+    "s03.piece": { en: "piece 04 of 07", es: "pieza 04 de 07" },
     "s03.sheet": { en: "Front 2 · registration", es: "Frente 2 · registro" },
     "s03.title": { en: "Registration, documents and identity checks", es: "Registro, documentos y verificación de identidad" },
     "s03.mrole": { en: "APIs, states and files", es: "APIs, estados y archivos" },
@@ -286,7 +267,7 @@
     },
 
     /* ── 04 ── */
-    "s04.piece": { en: "piece 04 of 06", es: "pieza 04 de 06" },
+    "s04.piece": { en: "piece 05 of 07", es: "pieza 05 de 07" },
     "s04.sheet": { en: "Front 3 · internal panel", es: "Frente 3 · panel interno" },
     "s04.title": { en: "The panel the internal team works in", es: "El panel donde trabaja el equipo interno" },
     "s04.mrole": { en: "Queues, roles and auditing", es: "Colas, roles y auditoría" },
@@ -347,7 +328,7 @@
     },
 
     /* ── 05 ── */
-    "s05.piece": { en: "piece 05 of 06", es: "pieza 05 de 06" },
+    "s05.piece": { en: "piece 06 of 07", es: "pieza 06 de 07" },
     "s05.sheet": { en: "Inventory", es: "Inventario" },
     "s05.title": { en: "What I used, and what for", es: "Qué usé, y para qué" },
     "s05.h1": { en: "Backend", es: "Backend" },
@@ -359,51 +340,39 @@
     "s05.h3": { en: "Cloud & infrastructure", es: "Nube e infraestructura" },
     "s05.h3l3": { en: "Config per environment", es: "Configuración por entorno" },
     "s05.h4": { en: "Integrations", es: "Integraciones" },
-    "s05.h4l1": { en: "External APIs · signed webhooks", es: "APIs externas · webhooks firmados" },
-    "s05.h4l2": { en: "Object storage", es: "Object storage" },
+    "s05.h4l1": { en: "Payway · Bancard · webhooks", es: "Payway · Bancard · webhooks" },
+    "s05.h4l2": { en: "Koape · TusFacturas · fiscal documents", es: "Koape · TusFacturas · documentos fiscales" },
     "s05.h4l3": { en: "Providers behind an interface", es: "Proveedores detrás de una interfaz" },
     "s05.h5": { en: "Testing", es: "Pruebas" },
     "s05.h5l1": { en: "Unit · controller slices", es: "Unitarias · slices de controllers" },
     "s05.h5l2": { en: "Integration with real containers", es: "Integración con contenedores reales" },
     "s05.h5l3": { en: "Full flow, end to end", es: "Flujo completo, de punta a punta" },
-    "s05.h6": { en: "Operations", es: "Operación" },
-    "s05.h6l1": { en: "Message queues · asynchronous work", es: "Colas de mensajes · trabajo asincrónico" },
-    "s05.h6l2": { en: "Roles · auditing", es: "Roles · auditoría" },
-    "s05.h6l3": { en: "Decisions written down", es: "Decisiones escritas" },
+    "s05.h6": { en: "Mobile & delivery", es: "Móvil y entregas" },
+    "s05.h6l1": { en: "TypeScript · React Native · Expo", es: "TypeScript · React Native · Expo" },
+    "s05.h6l2": { en: "EAS builds · OTA updates", es: "Builds EAS · actualizaciones OTA" },
+    "s05.h6l3": { en: "Runtime compatibility · release checks", es: "Compatibilidad de runtime · verificación de entregas" },
 
     /* ── 06 ── */
-    "s06.piece": { en: "piece 06 of 06", es: "pieza 06 de 06" },
+    "s06.piece": { en: "piece 07 of 07", es: "pieza 07 de 07" },
     "s06.sheet": { en: "Next step", es: "Siguiente paso" },
     "s06.title": { en: "The kind of work I'm ready for", es: "Para qué tipo de trabajo estoy listo" },
-    "s06.lede": {
-      en: "This job taught me to build the backend of something real: APIs another team consumes, rules that hold on the server, integrations that fail without taking the rest down, deploys, and the internal tools that keep the operation running.",
-      es: "Este trabajo me enseñó a construir el backend de algo real: APIs que consume otro equipo, reglas que aguantan en el servidor, integraciones que fallan sin llevarse puesto al resto, deploys, y las herramientas internas que mantienen viva la operación."
-    },
+    "s06.lede": { en: "My work combines backend and cloud responsibility with functional mobile development. I can take a module from its business rules and API contract through implementation, integration, testing and release, working with the people responsible for the final visual design.", es: "Mi trabajo combina responsabilidad de backend y cloud con desarrollo móvil funcional. Puedo llevar un módulo desde sus reglas y contrato API hasta la implementación, integración, pruebas y entrega, trabajando con quienes se encargan del diseño visual final." },
     "s06.b1t": { en: "APIs and contracts", es: "APIs y contratos" },
     "s06.b1s": {
       en: "REST APIs and OpenAPI contracts a frontend can consume without asking.",
       es: "APIs REST y contratos OpenAPI que un frontend puede consumir sin preguntar."
     },
-    "s06.b2t": { en: "Modules with rules", es: "Módulos con reglas" },
-    "s06.b2s": {
-      en: "Business logic validated on the server, with states modelled properly.",
-      es: "Lógica de negocio validada en el servidor, con los estados bien modelados."
-    },
+    "s06.b2t": { en: "Complete functional modules", es: "Módulos funcionales completos" },
+    "s06.b2s": { en: "Business rules, APIs and mobile interfaces developed together.", es: "Reglas de negocio, APIs e interfaces móviles desarrolladas en conjunto." },
     "s06.b3t": { en: "Integrations", es: "Integraciones" },
-    "s06.b3s": {
-      en: "External services behind an interface, so swapping one isn't a rewrite.",
-      es: "Servicios externos detrás de una interfaz, para que cambiar uno no sea reescribir."
-    },
+    "s06.b3s": { en: "Payment and electronic invoicing integrations, with reconciliation and controlled recovery.", es: "Integraciones de pagos y facturación electrónica, con conciliación y recuperación controlada." },
     "s06.b4t": { en: "Data and files", es: "Datos y archivos" },
     "s06.b4s": {
       en: "Relational databases, versioned migrations, and object storage.",
       es: "Bases relacionales, migraciones versionadas y object storage."
     },
-    "s06.b5t": { en: "Deployment", es: "Deploy" },
-    "s06.b5s": {
-      en: "Docker, infrastructure as code, and configuration that lives in the environment.",
-      es: "Docker, infraestructura como código y configuración que vive en el entorno."
-    },
+    "s06.b5t": { en: "Cloud and mobile delivery", es: "Entregas cloud y móviles" },
+    "s06.b5s": { en: "Docker, Terraform and AWS, plus compatible native builds and OTA updates.", es: "Docker, Terraform y AWS, además de builds nativas y actualizaciones OTA compatibles." },
     "s06.b6t": { en: "Writing it down", es: "Dejarlo escrito" },
     "s06.b6s": {
       en: "Technical decisions documented, and work shared with frontend and product.",
@@ -413,30 +382,24 @@
     /* ── cierre ── */
     "footer.close": { en: "End of file", es: "Cierre del legajo" },
     "footer.contacto": { en: "Contact", es: "Contacto" },
-    "footer.p": {
-      en: "Write me about backend, API or cloud infrastructure work.",
-      es: "Escribime por trabajo de backend, APIs o infraestructura en la nube."
-    },
+    "footer.p": { en: "Write me about Full Stack, backend, payment integration or cloud infrastructure work.", es: "Escribime por trabajo Full Stack, backend, integración de pagos o infraestructura cloud." },
     "footer.disc": {
       en: "Real work experience at Mas Que Bien Service. It doesn't include source code, screenshots, real topology, credentials, endpoints or internal product names: the diagrams were redrawn and simplified on purpose.",
       es: "Experiencia laboral real en Mas Que Bien Service. No incluye código fuente, capturas, la topología real, credenciales, endpoints ni los nombres de los productos internos: los diagramas están redibujados y simplificados a propósito."
     },
-    "footer.row1": {
-      en: "Enrique Chyrnia · Backend · APIs · Infrastructure",
-      es: "Enrique Chyrnia · Backend · APIs · Infraestructura"
-    },
+    "footer.row1": { en: "Enrique Chyrnia · Full Stack · Backend · Cloud", es: "Enrique Chyrnia · Full Stack · Backend · Cloud" },
     "footer.back": { en: "← Back to home", es: "← Volver al inicio" }
     ,
     /* ── arquitectura distribuida (frente 1) ── */
     "s02.h3c": { en: "How the services are laid out", es: "Cómo están repartidos los servicios" },
-    "s02.b1t": { en: "Seven services, one door", es: "Siete servicios, una sola puerta" },
-    "s02.b1s": { en: "Seven backend services, each running as its own <b>ECS Fargate</b> task and owning its database — all on a single <b>RDS</b> instance, so the isolation doesn't multiply the bill. Client, provider and staff apps come in through one gateway that checks the token and routes.", es: "Siete servicios de backend, cada uno corriendo como su propia tarea de <b>ECS Fargate</b> y dueño de su base — todas sobre una sola instancia de <b>RDS</b>, así el aislamiento no multiplica la factura. Las apps de cliente, prestador y staff entran por una única puerta que verifica el token y reparte." },
+    "s02.b1t": { en: "Services with separate responsibilities", es: "Servicios con responsabilidades separadas" },
+    "s02.b1s": { en: "I built and operated Java/Spring Boot microservices on <b>ECS Fargate</b>, with PostgreSQL persistence and an API gateway. Each service owns its business rules and data; OpenAPI contracts define how the consumers interact with it.", es: "Construí y operé microservicios Java/Spring Boot en <b>ECS Fargate</b>, con persistencia PostgreSQL y un API Gateway. Cada servicio conserva sus reglas y datos; los contratos OpenAPI definen cómo lo consumen las interfaces." },
     "s02.b2t": { en: "One role per service", es: "Un rol por servicio" },
-    "s02.b2s": { en: "Every service assumes its own <b>IAM</b> role with only the permissions it needs: most touch nothing outside their own data, and only the one that runs document checks reaches the vision and OCR services. If one is compromised, the blast radius stays inside it.", es: "Cada servicio asume su propio rol de <b>IAM</b> con los permisos justos: la mayoría no toca nada fuera de sus datos, y solo el que corre las verificaciones de documentos llega a los servicios de visión y OCR. Si uno se compromete, el daño queda adentro de ese." },
+    "s02.b2s": { en: "I configured service-specific <b>IAM</b> roles with scoped permissions, keeping access to data and external resources tied to each service’s responsibility.", es: "Configuré roles <b>IAM</b> por servicio con permisos acotados, vinculando el acceso a datos y recursos externos con la responsabilidad de cada servicio." },
     "s02.b3t": { en: "No keys in the repository", es: "Ninguna clave en el repositorio" },
     "s02.b3s": { en: "Secrets live in <b>Secrets Manager</b> and each task gets temporary credentials at runtime through <b>STS</b>. Configuration comes from the environment, so the same image runs in every environment without a rebuild.", es: "Los secretos viven en <b>Secrets Manager</b> y cada tarea recibe credenciales temporales en tiempo de ejecución vía <b>STS</b>. La configuración entra por el entorno, así la misma imagen corre en todos lados sin reconstruirse." },
-    "s02.b4t": { en: "Two regions, on purpose", es: "Dos regiones, a propósito" },
-    "s02.b4s": { en: "The system runs in the cloud region closest to its users. Only the document-and-face checks cross to a second region, because the managed services they need aren't offered in the first one — about 150 ms round trip, paid by that call alone and not by the rest of the platform.", es: "El sistema corre en la región de nube más cercana a sus usuarios. Solo las verificaciones de documento y rostro cruzan a una segunda región, porque los servicios administrados que necesitan no existen en la primera — unos 150 ms de ida y vuelta, que paga esa llamada sola y no el resto de la plataforma." },
+    "s02.b4t": { en: "Releases checked against the running system", es: "Entregas contrastadas con el sistema activo" },
+    "s02.b4s": { en: "I checked the candidate artifact, migrations and API compatibility before a release, then monitored service health and errors. The source commit, deployed artifact and a verified user flow are distinct pieces of evidence.", es: "Contrasté el artefacto candidato, las migraciones y la compatibilidad de las APIs antes de cada entrega, y después monitoreé salud y errores. El commit de fuente, el artefacto publicado y un recorrido verificado son evidencias distintas." },
     "s02.co2l": { en: "Matching by distance, and a price that stops moving", es: "Emparejar por distancia, y un precio que deja de moverse" },
     "s02.co2p": { en: "One of the services matches requests to nearby providers using geospatial queries in the database, and offers the job in waves: small batches, ordered by a scoring rule, each with a deadline to accept. When a request is confirmed the price, tax and commission are frozen into an immutable snapshot — a rate change tomorrow never rewrites what was already agreed. I took part in defining that structure and its flow.", es: "Uno de los servicios empareja los pedidos con prestadores cercanos usando consultas geoespaciales en la base, y ofrece el trabajo por oleadas: grupos chicos, ordenados por una regla de puntaje, cada uno con un plazo para aceptar. Cuando el pedido se confirma, el precio, el impuesto y la comisión quedan congelados en una copia inmutable — que mañana cambie una tarifa nunca reescribe lo ya acordado. Participé en la definición de esa estructura y de su flujo." },
     "s05.h2l4": { en: "Geospatial queries", es: "Consultas geoespaciales" },

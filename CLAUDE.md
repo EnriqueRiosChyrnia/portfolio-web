@@ -631,3 +631,16 @@ Lo mismo si se quiere un tour interactivo: copiar `.tour-grid`/`.tcard`/modal + 
   infraestructura, decisiones y su porqué por sobre lo visual/frontend.
 - Honestidad en el contenido: estados reales (sandbox, pendiente, en desarrollo), números
   reales, sin inflar. Es una marca de estas páginas (ver `#integraciones` de fil-grama).
+
+
+## Revisión local del 09/11/2026
+
+Propuesta en rama `codex/portfolio-trabajo-20261109`, sin publicar. Se conserva el estilo existente y el CV aprobado no se edita.
+
+- Portada y experiencia: perfil Full Stack con foco backend/cloud; implementación funcional de Comercios, agendamiento, Payway/Bancard y Koape/TusFacturas. El refinamiento visual común corresponde a un compañero. Empleador público: Mas Que Bien Service; nombres internos y material de producto siguen excluidos.
+- Experiencia conserva los IDs anteriores y suma `#modulos` como pieza 02; ahora hay siete piezas. Las claves antiguas de traducción se conservan y la numeración visible se ajusta a su posición.
+- Ryguasu y Fil-Grama: operación pausada visible en portada, hero, estado y metadatos EN/ES. Los servidores backend fueron dados de baja por el titular; webs, diseños y casos técnicos siguen publicados. No describir jobs ni backups como actualmente activos.
+- Conteos, pruebas y capturas conservados se identifican como fotografía histórica de julio. Ryguasu incluye los pendientes offline documentados en agosto y MCP ya implementado. Fil-Grama distingue sesiones propias de credenciales OAuth y conserva los límites de aprobación/verificación.
+- Base de contenido: auditoría y CV del 09/11 en `../actualizacion-2026-11-09/`; las rutas locales son contexto de trabajo, no contenido público. No publicar ni fusionar esta propuesta sin indicación del usuario.
+
+Verificación local: cuatro páginas en EN/ES, escritorio 1200px y móvil 390px; sin desbordes horizontales, traducciones vacías ni imágenes fallidas. Claves y fallbacks EN sincronizados; scripts existentes conservados salvo la fecha del encabezado, ahora formateada con `America/Asuncion` para no saltar al día UTC siguiente. El aviso de pausa de Fil-Grama precede a la mascota en móvil.

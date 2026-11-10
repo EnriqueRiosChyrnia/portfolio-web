@@ -4,16 +4,18 @@
  */
 window.SiteI18n = window.SiteI18n || {};
 window.SiteI18n.dict = {
+    "hero.evidenceDate": { en: "Engineering snapshot: July 2026. These counts and test results are historical, not a fresh run.", es: "Foto de ingeniería: julio de 2026. Los conteos y resultados de pruebas son históricos, no una ejecución nueva." },
+    "hero.status": { en: "<b>Operations paused \u00b7 November 2026.</b> Backend servers shut down. The website and case study remain available; screenshots and checks are historical.", es: "<b>Operación pausada · noviembre de 2026.</b> Servidores del backend dados de baja. La web y el caso técnico siguen disponibles; las capturas y pruebas son históricas." },
 
   /* ===== meta ===== */
   "meta.title": { en: "Ryguasu — Backend Case Study · Enrique Chyrnia", es: "Ryguasu — Caso de estudio backend · Enrique Chyrnia" },
-  "meta.description": { en: "Ryguasu: a multi-tenant SaaS backend for inventory, sales, and POS in Paraguay. Seven threat cards — isolation, concurrency, offline, backups — each with its defense and how it was verified.", es: "Ryguasu: backend SaaS multi-tenant de inventario, ventas y POS para el comercio chico de Paraguay. Siete fichas de amenaza — aislamiento, concurrencia, offline, backups — cada una con su defensa y cómo se probó." },
+  "meta.description": { en: "Ryguasu: inventory and POS backend in Java/Spring Boot with PostgreSQL RLS, concurrency and encrypted backups. Operations paused; engineering case study and historical evidence available.", es: "Ryguasu: backend de inventario y POS en Java/Spring Boot con PostgreSQL RLS, concurrencia y backups cifrados. Operación pausada; caso técnico y evidencia histórica disponibles." },
   "meta.ogTitle": { en: "Ryguasu — Backend Case Study · Enrique Chyrnia", es: "Ryguasu — Caso de estudio backend · Enrique Chyrnia" },
-  "meta.ogDescription": { en: "Multi-tenant SaaS backend for inventory, sales, and POS: seven threat→defense cards, each with how it was verified. Java, Spring Boot, PostgreSQL Row Level Security, encrypted backups.", es: "Backend SaaS multi-tenant de inventario, ventas y POS: siete fichas amenaza→defensa, cada una con cómo se verificó. Java, Spring Boot, Row Level Security en PostgreSQL, backups cifrados." },
+  "meta.ogDescription": { en: "Ryguasu: inventory and POS backend in Java/Spring Boot with PostgreSQL RLS, concurrency and encrypted backups. Operations paused; engineering case study and historical evidence available.", es: "Ryguasu: backend de inventario y POS en Java/Spring Boot con PostgreSQL RLS, concurrencia y backups cifrados. Operación pausada; caso técnico y evidencia histórica disponibles." },
   "meta.ogImageAlt": { en: "Enrique Chyrnia — Backend · APIs & Integration · Cloud systems", es: "Enrique Chyrnia — Backend · APIs e integraciones · Sistemas cloud" },
   "meta.ogLocale": { en: "en_US", es: "es_AR" },
   "meta.twitterTitle": { en: "Ryguasu — Backend Case Study · Enrique Chyrnia", es: "Ryguasu — Caso de estudio backend · Enrique Chyrnia" },
-  "meta.twitterDescription": { en: "Multi-tenant SaaS backend for inventory, sales, and POS: seven threat→defense cards, each with how it was verified. Java, Spring Boot, PostgreSQL Row Level Security, encrypted backups.", es: "Backend SaaS multi-tenant de inventario, ventas y POS: siete fichas amenaza→defensa, cada una con cómo se verificó. Java, Spring Boot, Row Level Security en PostgreSQL, backups cifrados." },
+  "meta.twitterDescription": { en: "Ryguasu: inventory and POS backend in Java/Spring Boot with PostgreSQL RLS, concurrency and encrypted backups. Operations paused; engineering case study and historical evidence available.", es: "Ryguasu: backend de inventario y POS en Java/Spring Boot con PostgreSQL RLS, concurrencia y backups cifrados. Operación pausada; caso técnico y evidencia histórica disponibles." },
 
   /* ===== topbar / nav ===== */
   "topbar.tid": { en: 'EC · ENRIQUE CHYRNIA <i>/ RYGUASU.PRT</i>', es: 'EC · ENRIQUE CHYRNIA <i>/ RYGUASU.PRT</i>' },
@@ -28,16 +30,13 @@ window.SiteI18n.dict = {
   "hero.type": { en: "<b>TYPE</b> PERSONAL PROJECT · MULTI-TENANT SAAS", es: "<b>TIPO</b> PROYECTO PERSONAL · SAAS MULTI-TENANT" },
   "hero.dateLabel": { en: "DATE", es: "FECHA" },
   "hero.sealAria": { en: "Ryguasu stamp: a hen", es: "Sello de Ryguasu: una gallina" },
-  "hero.stamp": { en: "Backend in production", es: "Backend en producción" },
+  "hero.stamp": { en: "Operations paused", es: "Operación pausada" },
   "hero.blead": {
     en: 'Ryguasu ("hen" in Guaraní) is an inventory, sales, and cash register system for the small retail of Paraguay: the minimarket, the corner store, the neighborhood butcher shop. Every business shares one backend and one database, and that forces you to take isolation seriously. On this page I don\'t list features: <b>I answer the questions I\'d ask a system that keeps other people\'s money</b>.',
     es: 'Ryguasu ("gallina" en Guaraní) es un sistema de inventario, ventas y caja para el comercio chico de Paraguay: el minimercado, la despensa, la carnicería del barrio. Todos los negocios comparten un backend y una base de datos, y eso obliga a tomarse el aislamiento en serio. En esta página no listo features: <b>respondo las preguntas que yo le haría a un sistema que guarda la plata de otra gente</b>.'
   },
   "hero.rolLabel": { en: "Role · Backend &amp; infrastructure", es: "Rol · Backend e infraestructura" },
-  "hero.rolP": {
-    en: "I designed the data model and the architecture, wrote the backend, the isolation between businesses and the encrypted backups, and I take care of the deploys and of checking that production stays healthy. The frontend and the visual design are my teammates' work, built on my API contracts.",
-    es: "Diseñé el modelo de datos y la arquitectura, escribí el backend, el aislamiento entre negocios y los backups cifrados, y me encargo de los deploys y de verificar que producción siga sana. El frontend y el diseño visual son de mis compañeros, construidos sobre mis contratos de API."
-  },
+  "hero.rolP": { en: "I designed the data model and architecture, wrote the backend, tenant isolation and encrypted backups, and handled deployments and production checks while the service was running. My teammates built the original frontend and visual design on my API contracts.", es: "Diseñé el modelo de datos y la arquitectura, escribí el backend, el aislamiento entre negocios y los backups cifrados, y me encargué de los despliegues y las verificaciones mientras el servicio estuvo operativo. Mis compañeros realizaron el frontend original y el diseño visual sobre mis contratos de API." },
   "hero.fact1": { en: "endpoints", es: "endpoints" },
   "hero.fact2": { en: "tables · 25 under RLS", es: "tablas · 25 bajo RLS" },
   "hero.fact3": { en: "backend tests", es: "tests de backend" },
@@ -46,20 +45,14 @@ window.SiteI18n.dict = {
   /* ===== 00 producto ===== */
   "s00.sheet": { en: "SHEET 00 · THE PRODUCT", es: "HOJA 00 · EL PRODUCTO" },
   "s00.title": { en: "First, the product", es: "Primero, el producto" },
-  "s00.p1": {
-    en: "A minimarket here keeps its inventory on paper or in a spreadsheet: nobody knows what the goods on the shelf really cost, prices move with the dollar, and the till leaves no history anyone can check. Ryguasu is a <b>subscription per branch</b> with a 14-day trial: the business loads its products — factory barcodes, internal codes or scale PLUs — and sells from a web POS that can take losing the internet.",
-    es: "Un minimercado acá lleva el inventario en papel o en una planilla: nadie sabe cuánto costó de verdad lo que está en góndola, los precios se mueven con el dólar y la caja no deja historia que se pueda revisar. Ryguasu es una <b>suscripción por sucursal</b> con 14 días de prueba: el negocio carga sus productos — códigos de fábrica, códigos internos o PLU de balanza — y vende desde un POS web que aguanta quedarse sin internet."
-  },
-  "s00.p2": {
-    en: "The backend does the boring, hard part: it recalculates the weighted average cost on every purchase, freezes price, cost and name into every sale line, and handles Guaraní as base with ARS/USD/BRL at each business's own rate. The demo tenant carries <b>4,551 sales over 183 days</b>, squared against its own reports.",
-    es: "El backend hace la parte aburrida y difícil: recalcula el costo promedio ponderado en cada compra, congela precio, costo y nombre en cada línea de venta, y maneja Guaraní como base con ARS/USD/BRL a la tasa de cada negocio. El tenant de demostración lleva <b>4.551 ventas en 183 días</b>, cuadradas contra sus propios reportes."
-  },
+  "s00.p1": { en: "I built Ryguasu for small retailers in Paraguay: product inventory, sales and a web POS, with a subscription model per branch and offline sync. The operational backend is currently paused; this page preserves the engineering work.", es: "Construí Ryguasu para comercios chicos de Paraguay: inventario, ventas y POS web, con un modelo de suscripción por sucursal y sincronización offline. El backend operativo está pausado; esta página conserva el trabajo de ingeniería." },
+  "s00.p2": { en: "The backend recalculates weighted average cost, freezes price, cost and name in each sale line, and handles Guaraní as base with ARS/USD/BRL at each business’s rate. The historical demo dataset used <b>4,551 sales over 183 days</b>; these are test data, not customer adoption figures.", es: "El backend recalcula el costo promedio ponderado, congela precio, costo y nombre en cada línea de venta, y maneja guaraníes como base con ARS/USD/BRL a la tasa de cada negocio. El conjunto de demostración histórico usó <b>4.551 ventas en 183 días</b>; son datos de prueba, no cifras de adopción comercial." },
   "s00.figAria": { en: "Enlarge the POS photo", es: "Ampliar la foto del POS" },
   "s00.figAlt": {
     en: "Ryguasu POS: quick-sale screen with a ticket loaded, total in Guaraníes and an offline indicator with queued sales",
     es: "POS de Ryguasu: pantalla de venta rápida con un ticket cargado, total en Guaraníes e indicador de sin conexión con ventas en cola"
   },
-  "s00.figTag": { en: "EXHIBIT A · POS in use, sale in progress", es: "ADJUNTO A · POS en uso, venta en curso" },
+  "s00.figTag": { en: "EXHIBIT A · historical POS screenshot", es: "ADJUNTO A · captura histórica del POS" },
   "s00.figZoom": { en: "click to enlarge", es: "click para ampliar" },
   "s00.figCap": {
     en: 'A ticket with products by code and by weight (scale), total in Gs. — and top right, <b class="soft">"Offline — 3 sales queued"</b>: the till keeps selling without internet.',
@@ -75,10 +68,7 @@ window.SiteI18n.dict = {
   /* ===== intro fichas ===== */
   "intro.sheet": { en: "CARDS 01–07 · THREAT / DEFENSE", es: "FICHAS 01–07 · AMENAZA / DEFENSA" },
   "intro.title": { en: "Seven ways to break it", es: "Siete maneras de romperlo" },
-  "intro.lede": {
-    en: 'A system like this isn\'t judged by the days when everything runs fine. I built these cards around the uncomfortable questions — the ones an interviewer would ask me, or reality would — and each one answers with the <b class="tred">threat</b>, the <b class="tok">defense that exists today</b> and how it was tested. The mistakes along the way are told too, <b>exactly as they happened</b>.',
-    es: 'A un sistema así no se lo juzga por los días en que todo anda bien. Armé estas fichas con las preguntas incómodas — las que me haría un entrevistador, o la realidad — y cada una responde con la <b class="tred">amenaza</b>, la <b class="tok">defensa que existe hoy</b> y cómo se probó. Los errores del camino también están contados, <b>tal cual pasaron</b>.'
-  },
+  "intro.lede": { en: "These seven cards document the engineering and its historical checks: each describes a <b class=\"tred\">threat</b>, the <b class=\"tok\">implemented defense</b> and how I tested it. They are retained as a case study while operations are paused.", es: "Estas siete fichas documentan la ingeniería y sus verificaciones históricas: cada una describe una <b class=\"tred\">amenaza</b>, la <b class=\"tok\">defensa implementada</b> y cómo la probé. Se conservan como caso técnico mientras la operación está pausada." },
 
   /* etiquetas compartidas de las fichas */
   "ficha.threat": { en: "Threat", es: "Amenaza" },
@@ -151,11 +141,8 @@ window.SiteI18n.dict = {
   },
   "f03.chip1": { en: "local sale", es: "venta local" },
   "f03.chip3": { en: "signed sync", es: "sync firmado" },
-  "f03.chipNote": {
-    en: "A stock conflict never produces negative stock: it gets flagged and waits for manual resolution through a dedicated endpoint. A queued sale is never lost to an expired window.",
-    es: "Un conflicto de stock jamás produce stock negativo: queda marcado y espera resolución manual por endpoint dedicado. Una venta encolada nunca se pierde por ventana vencida."
-  },
-  "f03.stamp": { en: "No sale lost", es: "Ninguna venta perdida" },
+  "f03.chipNote": { en: "A stock conflict is flagged for manual resolution. The later local checks also found pending issues in revenue totals, sync labels and retry handling; they are listed in the project status.", es: "Un conflicto de stock queda marcado para resolución manual. Las verificaciones locales posteriores también detectaron pendientes en los totales de facturación, las etiquetas de sincronización y los reintentos; están detallados en el estado del proyecto." },
+  "f03.stamp": { en: "Offline sync implemented", es: "Sync offline implementado" },
   "f03.verif": {
     en: '<b class="vt">Verification</b> — the sync suite: idempotent replay, injected conflicts, expired licenses inside and outside the grace window. <b>My part:</b> the sync protocol, the signed licenses and the conflict policy.',
     es: '<b class="vt">Verificación</b> — suite de sincronización: replay idempotente, conflictos inyectados, licencias vencidas dentro y fuera de gracia. <b>Mi parte:</b> el protocolo de sync, las licencias firmadas y la política de conflictos.'
@@ -274,34 +261,28 @@ window.SiteI18n.dict = {
     es: "GitHub Actions corre los tests con Testcontainers contra un Postgres real. Los runners de Linux agarraron un bug de precisión de timestamps que en macOS no se reproducía nunca — habría explotado recién en producción. Revisando el resto del código aparecieron 4 casos más del mismo problema."
   },
   "build.li4.b": { en: "Human in the loop", es: "Humano en el loop" },
-  "build.li4.span": {
-    en: "The project is developed with AI assistance, under one condition that isn't negotiable: no push, merge or deploy goes out without my confirmation. The whole infrastructure costs about 50 dollars a month.",
-    es: "El proyecto se desarrolla con asistencia de IA, con una condición que no se negocia: ningún push, merge ni deploy sale sin mi confirmación. Toda la infraestructura cuesta unos 50 dólares al mes."
-  },
+  "build.li4.span": { en: "I developed the project with AI assistance and reviewed decisions and releases myself. The backend previously ran on Fly.io with Cloudflare services; those hosting details describe the earlier deployment, not an active monthly service.", es: "Desarrollé el proyecto con asistencia de IA y revisé las decisiones y entregas. El backend estuvo desplegado en Fly.io con servicios de Cloudflare; esos detalles describen el despliegue anterior, no un servicio mensual activo." },
 
   /* ===== estado ===== */
   "estado.sheet": { en: "SHEET · PROJECT STATUS", es: "HOJA · ESTADO DEL PROYECTO" },
-  "estado.title": { en: "What's done, what's written, what's missing", es: "Qué está hecho, qué está escrito, qué falta" },
-  "estado.lede": {
-    en: "I prefer to separate what already runs in production from what's specified and not yet migrated. Mixing the two would be selling you something that doesn't exist.",
-    es: "Prefiero separar lo que ya corre en producción de lo que está escrito y todavía no migré. Mezclar las dos cosas sería venderte algo que no existe."
-  },
-  "estado.col1.h": { en: "[x] Implemented and verified", es: "[x] Implementado y verificado" },
-  "estado.col1.li1": { en: "· RLS on 25 tables · 42/42 adversarial", es: "· RLS en 25 tablas · 42/42 adversarial" },
+  "estado.title": { en: "Paused operation, implemented work and pending items", es: "Operación pausada, trabajo implementado y pendientes" },
+  "estado.lede": { en: "The backend servers are shut down. The site and the case study remain available. The cards above preserve historical evidence; this status also includes the later code and documentation reviewed in November 2026.", es: "Los servidores del backend están dados de baja. El sitio y el caso técnico siguen disponibles. Las fichas anteriores conservan evidencia histórica; este estado incluye también el código y la documentación posteriores revisados en noviembre de 2026." },
+  "estado.col1.h": { en: "[x] Implemented", es: "[x] Implementado" },
+  "estado.col1.li1": { en: "· Tenant isolation with PostgreSQL RLS", es: "· Aislamiento por negocio con PostgreSQL RLS" },
   "estado.col1.li2": { en: "· Idempotency and locks under a real race", es: "· Idempotencia y locks bajo carrera real" },
-  "estado.col1.li3": { en: "· Encrypted backups + restore drill 25/25", es: "· Backups cifrados + restore drill 25/25" },
+  "estado.col1.li3": { en: "· Encrypted backups and documented restore", es: "· Backups cifrados y restauración documentada" },
   "estado.col1.li4": { en: "· Offline sync with signed licenses", es: "· Offline sync con licencias firmadas" },
   "estado.col1.li5": { en: "· Multi-currency with frozen rates", es: "· Multi-moneda con tasas congeladas" },
   "estado.col1.li6": { en: "· Manual subscription payments (Phase 9)", es: "· Pago manual de suscripciones (Fase 9)" },
-  "estado.col1.li7": { en: "· Open-registration defense: per-IP rate limit, 30-day trial purge", es: "· Defensa del registro abierto: rate-limit por IP, purga de trials a 30 días" },
-  "estado.col2.h": { en: "[~] Specified, migrations pending", es: "[~] Especificado, migraciones pendientes" },
-  "estado.col2.li1": { en: "· Billing with versioned prices and payment snapshots (DEC-032/033/035/037)", es: "· Billing con precios versionados y snapshots de pago (DEC-032/033/035/037)" },
-  "estado.col2.li2": { en: "· Zero Trust over the staff panel — the separate app exists; the deploy behind Access is pending verification", es: "· Zero Trust sobre el panel staff — la app separada existe; el deploy tras Access está pendiente de verificación" },
-  "estado.col2.li3": { en: "· Full sale by weight: PLU and scale barcodes (spec 15)", es: "· Venta por peso completa: PLU y códigos de balanza (spec 15)" },
-  "estado.col3.h": { en: "[ ] Future, written as a rule", es: "[ ] Futuro, escrito como regla" },
-  "estado.col3.li1": { en: "· A separate staging before touching production with the first paying customer — hard rule, not good intention", es: "· Staging separado antes de tocar producción con el primer cliente pago — regla dura, no buena intención" },
-  "estado.col3.li2": { en: "· Public demo with a seeded tenant", es: "· Demo pública con tenant sembrado" },
-  "estado.col3.li3": { en: "· Access for AI agents via MCP (spec 19)", es: "· Acceso para agentes IA vía MCP (spec 19)" },
+  "estado.col1.li7": { en: "· MCP with scoped permissions and human approval", es: "· MCP con permisos acotados y aprobación humana" },
+  "estado.col2.h": { en: "[~] Documented issues still open", es: "[~] Problemas documentados abiertos" },
+  "estado.col2.li1": { en: "· Conflicted offline sales incorrectly included in revenue", es: "· Ventas offline en conflicto incluidas incorrectamente en la facturación" },
+  "estado.col2.li2": { en: "· Incorrect sync indicator in sales history", es: "· Indicador de sincronización incorrecto en el historial de ventas" },
+  "estado.col2.li3": { en: "· Retry offered for terminal offline errors", es: "· Reintento ofrecido para errores offline terminales" },
+  "estado.col3.h": { en: "[ ] Before resuming operations", es: "[ ] Antes de retomar la operación" },
+  "estado.col3.li1": { en: "· Address the open offline issues and run regression checks", es: "· Corregir los problemas offline abiertos y ejecutar regresiones" },
+  "estado.col3.li2": { en: "· Restore infrastructure and verify the deployed service", es: "· Restaurar la infraestructura y verificar el servicio desplegado" },
+  "estado.col3.li3": { en: "· Verify the complete user flow before offering access", es: "· Verificar el recorrido completo antes de ofrecer acceso" },
 
   /* ===== stack ===== */
   "stack.sheet": { en: "SHEET · TECHNICAL INVENTORY", es: "HOJA · INVENTARIO TÉCNICO" },
@@ -311,7 +292,7 @@ window.SiteI18n.dict = {
   /* ===== footer ===== */
   "footer.contacto": { en: "Contact", es: "Contacto" },
   "footer.p": { en: "If you're left with a question the cards don't answer, write me.", es: "Si te quedó una pregunta que las fichas no responden, escribime." },
-  "footer.small": { en: "Ryguasu is a proprietary product in active development. This page describes the engineering without exposing source code, credentials, internal URLs, schemas, or customer data.", es: "Ryguasu es un producto propietario en desarrollo activo. Esta página describe la ingeniería sin exponer código fuente, credenciales, URLs internas, esquemas ni datos de clientes." },
+  "footer.small": { en: "Ryguasu is a proprietary project with operations paused. This case study preserves the engineering work and historical verification without publishing source code, credentials, internal URLs or customer data.", es: "Ryguasu es un proyecto propietario con la operación pausada. Este caso conserva el trabajo de ingeniería y las verificaciones históricas sin publicar código fuente, credenciales, URLs internas ni datos de clientes." },
   "footer.row1": { en: "Enrique Chyrnia · Backend &amp; Infrastructure", es: "Enrique Chyrnia · Backend e infraestructura" },
   "footer.back": { en: "← Back to home", es: "← Volver al inicio" }
 };

@@ -569,7 +569,7 @@
       <div class="ficha">
         <div class="fhead">
           <span class="fnum" data-i18n="f07.num">CARD 07/07</span>
-          <h3 data-i18n="f07.q">What if the backup never ran — and nobody noticed?</h3>
+          <h3 data-i18n="f07.q">What if the backup stops running unnoticed?</h3>
         </div>
         <div class="frule">
           <span class="threat" data-i18n="ficha.threat">Threat</span>
@@ -577,7 +577,7 @@
           <span class="defense" data-i18n="ficha.defense">Proven defense</span>
         </div>
         <div class="fcols">
-          <p data-i18n="f07.threat">The scariest case isn't the backup failing: it's the backup quietly not running and nobody finding out. The machine died before reporting, and the "daily backup" hasn't existed for three weeks.</p>
+          <p data-i18n="f07.threat">If the backup stops running and the server dies before reporting it, days of missing backups can go unnoticed.</p>
           <p data-i18n="f07.defense"><b class="ink">Dead man's switch</b> (Healthchecks.io): the job pings when it ends well and when it ends badly — and the <b class="ink">absence of a ping is the alarm</b>. The "died before reporting" case is covered by design.</p>
         </div>
         <div class="drill">
@@ -607,8 +607,8 @@
       <ul class="build">
         <li><b data-i18n="build.li1.b">Spec-driven development · 35 specs</b><span data-i18n="build.li1.span">I work with SDD: every part of the system is specified before it's coded, and those 35 specs are the source of truth. The written API rules — an endpoint that deviates updates the contract in the same commit. If two specs contradict each other, I escalate it; I don't resolve it silently on my own.</span></li>
         <li><b data-i18n="build.li2.b">49 decisions with their why</b><span data-i18n="build.li2.span">ADR-style records: date, status, reasoning, and what supersedes them if they change. Research before code: bonus units ("12+1") were settled by reading IAS 2 — zero code changed, one document written.</span></li>
-        <li><b data-i18n="build.li3.b">CI saw what my machine didn't</b><span data-i18n="build.li3.span">GitHub Actions runs the tests with Testcontainers against a real Postgres. The Linux runners caught a timestamp-precision bug that never reproduced on macOS — it would have blown up only in production. Going over the rest of the code turned up 4 more cases of the same problem.</span></li>
-        <li><b data-i18n="build.li4.b">AI assistance and review</b><span data-i18n="build.li4.span">I developed the project with AI assistance and reviewed decisions and releases myself. The backend previously ran on Fly.io with Cloudflare services; those hosting details describe the earlier deployment, not an active monthly service.</span></li>
+        <li><b data-i18n="build.li3.b">Timestamp precision across operating systems</b><span data-i18n="build.li3.span">GitHub Actions runs the tests with Testcontainers against a real Postgres. The Linux runners caught a timestamp-precision bug that never reproduced on macOS — it would have blown up only in production. Going over the rest of the code turned up 4 more cases of the same problem.</span></li>
+        <li><b data-i18n="build.li4.b">AI assistance and review</b><span data-i18n="build.li4.span">I used AI assistance and reviewed the decisions and releases myself. The backend previously ran on Fly.io with Cloudflare services.</span></li>
       </ul>
     </section>
 

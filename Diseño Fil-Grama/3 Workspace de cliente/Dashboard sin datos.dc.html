@@ -27,7 +27,7 @@
   <div style="margin-bottom:26px; max-width:940px;">
     <div style="font-size:12px; font-weight:600; letter-spacing:1px; text-transform:uppercase; color:#8A95A6;">Fil-Grama · Alta fidelidad</div>
     <div style="font-size:21px; font-weight:600; color:#232A36; margin-top:6px;">Dashboard vacío — cliente sin datos aún</div>
-    <div style="font-size:14px; color:#647084; margin-top:6px; line-height:1.5;">Es un <span style="color:#3D4757; font-weight:500;">estado del Dashboard</span>, no una pantalla nueva: misma barra superior y breadcrumb. Reemplaza KPIs y gráficos por un bloque cálido —sin números ni charts vacíos— y lista las cuentas conectadas como señal de que todo está bien. Abajo, los estados «todas en error» y «carga inicial».</div>
+    <div style="font-size:14px; color:#647084; margin-top:6px; line-height:1.5;">Es un <span style="color:#3D4757; font-weight:500;">estado del Dashboard</span>, con la misma barra superior y navegación. Cuando no hay datos, muestra una explicación y las cuentas conectadas. También incluye estados de error de conexión y carga inicial.</div>
   </div>
 
   <!-- ============ AÚN SIN CAPTURA: DESKTOP + MÓVIL ============ -->
@@ -156,7 +156,7 @@
           <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M10.3 4.2 2.9 17.1A2 2 0 0 0 4.6 20h14.8a2 2 0 0 0 1.7-2.9L13.7 4.2a2 2 0 0 0-3.4 0Z" stroke="#C2603F" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 9.5v3.6" stroke="#C2603F" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="16.3" r="1" fill="#C2603F"/></svg>
         </div>
         <div style="font-size:19px; font-weight:600; color:#141921; margin-top:15px;">No estamos recibiendo datos de este cliente</div>
-        <div style="font-size:14px; color:#647084; line-height:1.6; max-width:460px; margin-top:9px;">Perdimos el acceso a todas sus cuentas, así que el job no puede capturar métricas. Es un problema de conexión, no de datos. Reconectá las cuentas para reanudar la captura.</div>
+        <div style="font-size:14px; color:#647084; line-height:1.6; max-width:460px; margin-top:9px;">No tenemos acceso a las cuentas y no podemos capturar sus métricas. Reconectalas para reanudar la captura.</div>
         <div onClick="{{ goReconnect }}" style="display:inline-flex; align-items:center; gap:8px; height:42px; padding:0 20px; background:{{ accent }}; color:#fff; border-radius:10px; font-size:14px; font-weight:600; cursor:pointer; margin-top:18px; box-shadow:0 4px 12px rgba(30,102,188,.2);">Ir a reconexión</div>
 
         <div style="width:100%; max-width:540px; border:1px solid #EDF0F4; border-radius:12px; margin-top:24px; overflow:hidden; text-align:left;">

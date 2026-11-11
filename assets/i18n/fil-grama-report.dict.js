@@ -48,7 +48,7 @@ window.SiteI18n.dict = {
   "s01.box3.span": { en: "Dashboards, comparison between accounts, PDF per client and date range.", es: "Dashboards, comparación entre cuentas y PDF por cliente y rango de fechas." },
   "s01.h3win": { en: "What the API returns, and what Fil-Grama kept", es: "Lo que devuelve la API y lo que guardó Fil-Grama" },
   "s01.notewin": { en: "Same account, same metric. The difference is whether somebody was writing it down.", es: "La misma cuenta y la misma métrica. La diferencia es si alguien la fue anotando." },
-  "s01.afterwin": { en: "This diagram illustrates the history retained by scheduled capture compared with a limited API window. It is an explanation of the design, not a live account or evidence of eleven months of production use.", es: "El diagrama ilustra el historial que conserva una captura programada frente a una ventana limitada de API. Explica el diseño; no es una cuenta en vivo ni evidencia de once meses de uso en producción." },
+  "s01.afterwin": {"en": "Illustrative account history comparing scheduled capture with the API’s limited window. These are example data, not eleven months of production use.", "es": "Historial ilustrativo que compara la captura programada con la ventana limitada de la API. Son datos de ejemplo, no once meses de uso en producción."},
 
   "win.btnApi": { en: "[ ] only the API", es: "[ ] solo la API" },
   "win.btnFull": { en: "[x] with Fil-Grama", es: "[x] con Fil-Grama" },
@@ -114,7 +114,7 @@ window.SiteI18n.dict = {
   "diag1.footer2": { en: "Conceptual, simplified diagram. It follows the backend's real modules, without infrastructure details.", es: "Diagrama conceptual, simplificado. Sigue los módulos reales del backend, sin detalles de infraestructura." },
 
   "s02.h3.tokens": { en: "Refresh token rotation", es: "Rotación de refresh tokens" },
-  "s02.note.tokens": { en: "If a stolen refresh token gets reused, the whole family goes down, not just that token.", es: "Si se reusa un refresh token robado, cae la familia entera, no ese token solo." },
+  "s02.note.tokens": {"en": "Reusing a stolen refresh token revokes its entire session family.", "es": "El reuso de un refresh token robado revoca toda su familia de sesiones."},
 
   "diag2.login": { en: "Login", es: "Login" },
   "diag2.access": { en: "Access (15 min)", es: "Access (15 min)" },
@@ -154,7 +154,7 @@ window.SiteI18n.dict = {
   "s03.sheet": { en: "SHEET 04/10 · ENGINEERING", es: "HOJA 04/10 · INGENIERÍA" },
   "s03.title": { en: "Backend details", es: "Detalles del backend" },
   "s03.li1.b": { en: "167+ tests", es: "167+ tests" },
-  "s03.li1.span": { en: "Includes e2e against a real Postgres with Testcontainers, not only mocks. They take longer to run and they caught things mocks never would have.", es: "Incluye e2e contra un Postgres real con Testcontainers, no solo mocks. Tardan más en correr y me agarraron cosas que con mocks no salían nunca." },
+  "s03.li1.span": {"en": "Includes end-to-end tests against PostgreSQL with Testcontainers. These take longer than mock-based tests and caught failures the mocks did not reproduce.", "es": "Incluye pruebas de extremo a extremo contra PostgreSQL con Testcontainers. Tardan más que las pruebas con mocks y detectaron fallos que los mocks no reproducían."},
   "s03.li2.b": { en: "Application sessions with token rotation", es: "Sesiones de la aplicación con rotación de tokens" },
   "s03.li2.span": { en: "The application’s own refresh tokens rotate on use. Reuse of a revoked token triggers <span class=\"hl\">revocation of its session family</span>. Social-network credentials are handled separately by the OAuth providers and AES-GCM encryption.", es: "Los refresh tokens propios de la aplicación rotan al usarse. El reuso de un token revocado dispara la <span class=\"hl\">revocación de su familia de sesión</span>. Las credenciales de redes sociales se manejan por separado con los proveedores OAuth y cifrado AES-GCM." },
   "s03.li3.b": { en: "OAuth tokens encrypted at rest", es: "Tokens OAuth cifrados en reposo" },
@@ -162,7 +162,7 @@ window.SiteI18n.dict = {
   "s03.li4.b": { en: "Errors in RFC 7807", es: "Errores en RFC 7807" },
   "s03.li4.span": { en: "One exception handler, the same <code>problem+json</code> shape everywhere. The frontend reads one format and nothing else.", es: "Un solo exception handler y la misma forma <code>problem+json</code> en todos lados. El frontend lee un formato y nada más." },
   "s03.li5.b": { en: "Multi-tenant from the model", es: "Multi-tenant desde el modelo" },
-  "s03.li5.span": { en: "14 tables with <code>client_id</code>. It took me a few passes to get the model right, and it's the reason going SaaS doesn't mean rewriting it.", es: "14 tablas con <code>client_id</code>. Me llevó varias pasadas dejar el modelo así, y es la razón de que pasar a SaaS no signifique reescribirlo." },
+  "s03.li5.span": {"en": "The 14 tables use <code>client_id</code>. I revised the model over several iterations so tenant support could build on that separation.", "es": "Las 14 tablas usan <code>client_id</code>. Revisé el modelo en varias iteraciones para que el soporte multi-tenant pudiera aprovechar esa separación."},
 
   "s04.sheet": { en: "SHEET 05/10 · INTEGRATIONS", es: "HOJA 05/10 · INTEGRACIONES" },
   "s04.title": {"en": "TikTok and Meta integrations", "es": "Integraciones con TikTok y Meta"},

@@ -469,7 +469,7 @@
             <div class="tape l"></div>
             <div class="tape r"></div>
             <div class="sl" data-i18n="slip.label">Pasted from the terminal</div>
-            <div class="sb" data-i18n="slip.body">86 unit tests · 18 integration tests · 0 failures<br><span class="ox">three branches in parallel, merged in one go</span> — the conflict I expected in the config never happened, and I still checked it by hand</div>
+            <div class="sb" data-i18n="slip.body">86 unit tests · 18 integration tests · 0 failures<br>Three parallel branches merged together. I checked the configuration merge even though the expected conflict did not occur.</div>
           </div>
         </div>
 
@@ -514,11 +514,11 @@
           <span class="st" data-i18n="st.4">Approved</span><i>·</i>
           <span class="st" data-i18n="st.5">Sent back</span>
         </div>
-        <p class="acap" data-i18n="st.cap">Every jump is written down with who caused it and when. Nothing changes state without leaving a trace.</p>
+        <p class="acap" data-i18n="st.cap">Each state transition records who caused it and when.</p>
 
         <p class="h3" data-i18n="s03.h3">Integration with the identity provider</p>
         <p class="note" data-i18n="s03.p1">Identity verification runs with an external provider, and the platform talks to it through one interface. The provider's answer comes in by webhook, signed; if the signature doesn't check out, the request doesn't get in. What the provider returns is copied into our own storage in two steps, so a half-finished copy rolls back instead of leaving a record pointing at nothing.</p>
-        <p class="note" style="margin-top:26px" data-i18n="s03.p2">Phone numbers are normalised before they're stored, ages are validated on the server, and duplicate emails come back as a business error with its own code — not as a crash.</p>
+        <p class="note" style="margin-top:26px" data-i18n="s03.p2">The server normalizes phone numbers and validates age. A duplicate email returns a business error with a stable code.</p>
 
         <div class="tags">
           <span data-i18n="s03.t1">State modelling</span><span data-i18n="s03.t2">Server-side validation</span><span data-i18n="s03.t3">Upload and validation</span><span data-i18n="s03.t4">Drafts with expiry</span><span data-i18n="s03.t5">OpenAPI contracts</span><span data-i18n="s03.t6">Signed webhooks</span><span data-i18n="s03.t7">Two-phase copy with rollback</span><span data-i18n="s03.t8">Error catalogue</span>

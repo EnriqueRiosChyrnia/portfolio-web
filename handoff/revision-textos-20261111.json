@@ -1,0 +1,97 @@
+{
+  "date": "2026-11-11",
+  "skill": "humanizer 4.0.0",
+  "mainPages": [
+    {
+      "file": "index.html",
+      "translationEntries": 92,
+      "changed": 1,
+      "missing": [],
+      "fallbackErrors": []
+    },
+    {
+      "file": "experiencia-backend-plataforma.html",
+      "translationEntries": 300,
+      "changed": 3,
+      "missing": [],
+      "fallbackErrors": []
+    },
+    {
+      "file": "ryguasu.html",
+      "translationEntries": 152,
+      "changed": 4,
+      "missing": [],
+      "fallbackErrors": []
+    },
+    {
+      "file": "fil-grama-report.html",
+      "translationEntries": 234,
+      "changed": 4,
+      "missing": [],
+      "fallbackErrors": []
+    },
+    {
+      "file": "emurv.html",
+      "translationEntries": 292,
+      "changed": 64,
+      "missing": [],
+      "fallbackErrors": []
+    }
+  ],
+  "designViewsReviewed": 55,
+  "embeddedDemoReviewed": "assets/emurv/emurv-demo.html",
+  "designAndDemoFilesChanged": [
+    "Diseño Fil-Grama/1 Acceso/Aceptar invitación - wireframe.dc.html",
+    "Diseño Fil-Grama/1 Acceso/Aceptar invitación.dc.html",
+    "Diseño Fil-Grama/1 Acceso/Elegí qué cuentas conectar.dc.html",
+    "Diseño Fil-Grama/1 Acceso/Prerrequisitos de Meta.dc.html",
+    "Diseño Fil-Grama/1 Acceso/Recuperar contraseña - wireframe.dc.html",
+    "Diseño Fil-Grama/1 Acceso/Recuperar contraseña.dc.html",
+    "Diseño Fil-Grama/2 Clientes/Resumen de agencia - wireframe.dc.html",
+    "Diseño Fil-Grama/3 Workspace de cliente/Audiencia - wireframe.dc.html",
+    "Diseño Fil-Grama/3 Workspace de cliente/Audiencia.dc.html",
+    "Diseño Fil-Grama/3 Workspace de cliente/Dashboard comparación - wireframe.dc.html",
+    "Diseño Fil-Grama/3 Workspace de cliente/Dashboard sin datos.dc.html",
+    "Diseño Fil-Grama/3 Workspace de cliente/Dashboard.dc.html",
+    "Diseño Fil-Grama/3 Workspace de cliente/Detalle de cuenta.dc.html",
+    "Diseño Fil-Grama/3 Workspace de cliente/Etiquetas y metas - wireframe.dc.html",
+    "Diseño Fil-Grama/3 Workspace de cliente/Marca - wireframe.dc.html",
+    "Diseño Fil-Grama/3 Workspace de cliente/Reporte historial y programación - wireframe.dc.html",
+    "Diseño Fil-Grama/4 Administración/Notificaciones y salud - wireframe.dc.html",
+    "Diseño Fil-Grama/4 Administración/Organización - wireframe.dc.html",
+    "Diseño Fil-Grama/4 Administración/Organización.dc.html",
+    "Diseño Fil-Grama/4 Administración/Salud de cuentas.dc.html",
+    "Diseño Fil-Grama/4 Administración/Sincronización.dc.html",
+    "Diseño Fil-Grama/5 Plataforma/Panel de plataforma - wireframe.dc.html",
+    "Diseño Fil-Grama/6 Autogestionado/Autogestionado - wireframe.dc.html",
+    "Diseño Fil-Grama/6 Autogestionado/Dashboard (mi marca).dc.html",
+    "Diseño Fil-Grama/6 Autogestionado/Mi cuenta y suscripción.dc.html",
+    "Diseño Fil-Grama/6 Autogestionado/Primera vez.dc.html",
+    "Diseño Fil-Grama/Auditoría de diseño.dc.html",
+    "Diseño Fil-Grama/Mapa de navegación.dc.html",
+    "assets/emurv/emurv-demo.html"
+  ],
+  "checks": {
+    "htmlDictionaryKeys": "passed",
+    "changedEnglishFallbacks": "passed",
+    "scriptsStylesLinksIds": "preserved for edited design and main HTML files",
+    "desktop": "five pages, EN and ES, no empty translations or horizontal overflow",
+    "mobile": "five pages, ES, 390px, no horizontal overflow",
+    "demo": "assemble, step, run; Hola mundo exits with code 0",
+    "designRuntime": "invitation screen renders",
+    "remainingConversationResidue": []
+  },
+  "preserved": [
+    "assembly programs",
+    "benchmark values",
+    "test result tables",
+    "accounts and metric fixtures",
+    "pause status",
+    "OAuth verification limits"
+  ],
+  "scopeNotes": [
+    "Editorial review; no new benchmark or backend tests.",
+    "Short labels and valid technical descriptions retained when no change was needed.",
+    "El runtime del bundle registró un error de MutationObserver durante la carga del iframe; después se verificaron ensamblado, paso y ejecución. No se afirma consola libre de errores."
+  ]
+}

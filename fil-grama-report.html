@@ -453,7 +453,7 @@
         <div class="winband" data-i18n="win.band">— no record · outside the API window —</div>
         </div>
       </div>
-      <p class="note" style="margin-top:26px" data-i18n="s01.afterwin">This diagram illustrates the history retained by scheduled capture compared with a limited API window. It is an explanation of the design, not a live account or evidence of eleven months of production use.</p>
+      <p class="note" style="margin-top:26px" data-i18n="s01.afterwin">Illustrative account history comparing scheduled capture with the API’s limited window. These are example data, not eleven months of production use.</p>
     </section>
 
     <!-- ============ 02 EL JOB DIARIO ============ -->
@@ -527,7 +527,7 @@
       </div>
 
       <p class="h3" data-i18n="s02.h3.tokens">Refresh token rotation</p>
-      <p class="note" data-i18n="s02.note.tokens">If a stolen refresh token gets reused, the whole family goes down, not just that token.</p>
+      <p class="note" data-i18n="s02.note.tokens">Reusing a stolen refresh token revokes its entire session family.</p>
       <div class="panel" style="margin-top:26px">
         <svg class="diagram" viewBox="0 0 1080 210" role="img" aria-label="Diagram of refresh token rotation with reuse detection" data-i18n-attr="aria-label:diag2.aria">
           <defs>
@@ -580,11 +580,11 @@
       <div class="pgh"><span><img class="qmark" src="assets/filgrama/marca/codorniz.png" alt="" loading="lazy" decoding="async"><b>FIL-GRAMA.PRT</b></span><span data-i18n="s03.sheet">SHEET 04/10 · ENGINEERING</span><span>BLUEBAR · 132 COL</span></div>
       <h2 class="title"><span class="tn">04</span><span data-i18n="s03.title">Backend details</span></h2>
       <ul class="ls">
-        <li><span class="n">001</span><div><b data-i18n="s03.li1.b">167+ tests</b><span class="d" data-i18n="s03.li1.span">Includes e2e against a real Postgres with Testcontainers, not only mocks. They take longer to run and they caught things mocks never would have.</span></div></li>
+        <li><span class="n">001</span><div><b data-i18n="s03.li1.b">167+ tests</b><span class="d" data-i18n="s03.li1.span">Includes end-to-end tests against PostgreSQL with Testcontainers. These take longer than mock-based tests and caught failures the mocks did not reproduce.</span></div></li>
         <li><span class="n">002</span><div><b data-i18n="s03.li2.b">Application sessions with token rotation</b><span class="d" data-i18n="s03.li2.span">The application’s own refresh tokens rotate on use. Reuse of a revoked token triggers <span class="hl">revocation of its session family</span>. Social-network credentials are handled separately by the OAuth providers and AES-GCM encryption.</span></div></li>
         <li><span class="n">003</span><div><b data-i18n="s03.li3.b">OAuth tokens encrypted at rest</b><span class="d" data-i18n="s03.li3.span">AES-GCM. They never sit in the database in plain text and they never come back out through the API.</span></div></li>
         <li><span class="n">004</span><div><b data-i18n="s03.li4.b">Errors in RFC 7807</b><span class="d" data-i18n="s03.li4.span">One exception handler, the same <code>problem+json</code> shape everywhere. The frontend reads one format and nothing else.</span></div></li>
-        <li><span class="n">005</span><div><b data-i18n="s03.li5.b">Multi-tenant from the model</b><span class="d" data-i18n="s03.li5.span">14 tables with <code>client_id</code>. It took me a few passes to get the model right, and it's the reason going SaaS doesn't mean rewriting it.</span></div></li>
+        <li><span class="n">005</span><div><b data-i18n="s03.li5.b">Multi-tenant from the model</b><span class="d" data-i18n="s03.li5.span">The 14 tables use <code>client_id</code>. I revised the model over several iterations so tenant support could build on that separation.</span></div></li>
       </ul>
     </section>
 

@@ -251,10 +251,7 @@
       es: "401 sin credenciales · 200 con las buenas · 401 con las malas"
     },
     "slip.label": { en: "Pasted from the terminal", es: "Pegado del terminal" },
-    "slip.body": {
-      en: "86 unit tests · 18 integration tests · 0 failures<br><span class=\"ox\">three branches in parallel, merged in one go</span> — the conflict I expected in the config never happened, and I still checked it by hand",
-      es: "86 pruebas unitarias · 18 de integración · 0 fallos<br><span class=\"ox\">tres ramas en paralelo, mergeadas de una</span> — el conflicto que yo esperaba en la config no pasó nomás, igual lo revisé a mano"
-    },
+    "slip.body": {"en": "86 unit tests · 18 integration tests · 0 failures<br>Three parallel branches merged together. I checked the configuration merge even though the expected conflict did not occur.", "es": "86 pruebas unitarias · 18 de integración · 0 fallos<br>Integré tres ramas trabajadas en paralelo. Revisé la unión de la configuración aunque no se produjo el conflicto que esperaba."},
 
     /* ── 03 ── */
     "s03.piece": { en: "piece 04 of 07", es: "pieza 04 de 07" },
@@ -274,19 +271,13 @@
     "st.3": { en: "Verifying", es: "En verificación" },
     "st.4": { en: "Approved", es: "Aprobado" },
     "st.5": { en: "Sent back", es: "Devuelto" },
-    "st.cap": {
-      en: "Every jump is written down with who caused it and when. Nothing changes state without leaving a trace.",
-      es: "Cada salto queda escrito con quién lo provocó y cuándo. Nada cambia de estado sin dejar rastro."
-    },
+    "st.cap": {"en": "Each state transition records who caused it and when.", "es": "Cada cambio de estado registra quién lo provocó y cuándo."},
     "s03.h3": {"en": "Integration with the identity provider", "es": "Integración con el proveedor de identidad"},
     "s03.p1": {
       en: "Identity verification runs with an external provider, and the platform talks to it through one interface. The provider's answer comes in by webhook, signed; if the signature doesn't check out, the request doesn't get in. What the provider returns is copied into our own storage in two steps, so a half-finished copy rolls back instead of leaving a record pointing at nothing.",
       es: "La verificación de identidad corre con un proveedor externo, y la plataforma le habla por una sola interfaz. La respuesta del proveedor llega por webhook, firmada; si la firma no cierra, el pedido no entra. Lo que devuelve el proveedor se copia a nuestro propio storage en dos pasos, así una copia a medias se revierte en vez de dejar un registro apuntando a nada."
     },
-    "s03.p2": {
-      en: "Phone numbers are normalised before they're stored, ages are validated on the server, and duplicate emails come back as a business error with its own code — not as a crash.",
-      es: "Los teléfonos se normalizan antes de guardarse, la edad se valida en el servidor, y un email repetido vuelve como error de negocio con su propio código — no como una caída."
-    },
+    "s03.p2": {"en": "The server normalizes phone numbers and validates age. A duplicate email returns a business error with a stable code.", "es": "El servidor normaliza los teléfonos y valida la edad. Un email duplicado devuelve un error de negocio con un código estable."},
     "s03.t1": { en: "State modelling", es: "Modelado de estados" },
     "s03.t2": { en: "Server-side validation", es: "Validación en el servidor" },
     "s03.t3": { en: "Upload and validation", es: "Subida y validación" },

@@ -655,3 +655,7 @@ Auditoría del estado de app al 10/11 contrastada con código y registros de nav
 ## Preferencia de redacción ·11/11/2026
 
 Enrique pide usar Humanizer para evitar prosa artificial. Skill instalada en `~/.codex/skills/humanizer/SKILL.md`; aplicar junto con `handoff/VOZ.md`. Revisión de portada y caso laboral, con ajustes de introducciones y títulos de Ryguasu y Fil-Grama, en EN/ES. EmuRV no forma parte de esta pasada. Cambiar prosa sin alterar datos, estados, interfaces ni comportamiento.
+
+## Revisión completa de prosa ·11/11/2026
+
+Humanizer aplicado a las cinco páginas, sus títulos, diagramas, leyendas y metadatos EN/ES. Revisadas también las 55 vistas de diseño de Fil-Grama y la ayuda de la demo web de EmuRV. Se retiran restos de conversación de diseño; se conservan etiquetas correctas, código, datos de ejemplo y resultados técnicos. EmuRV usa el nombre de carrera confirmado por el titular: Ingeniería Informática. Registro de alcance y comprobaciones: `handoff/revision-textos-20261111.json`. La preferencia global de Humanizer para proyectos, tareas y estudio vive en `~/.codex/AGENTS.md`. Sin publicación.

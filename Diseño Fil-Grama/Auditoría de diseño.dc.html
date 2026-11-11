@@ -30,11 +30,11 @@
         <div style="font-size:27px; font-weight:600; color:#141921; letter-spacing:-.4px; margin-top:2px;">Auditoría de las 23 pantallas</div>
       </div>
     </div>
-    <div style="font-size:14px; color:#647084; margin-top:12px; max-width:720px; line-height:1.6;">Revisión a fondo del código de cada pantalla y su render, contra la spec (capa 07 — principios UX) y prácticas actuales de interfaces analíticas. Objetivo: diseño lindo y rápido, sin información duplicada, con el detalle correcto en el lugar correcto.</div>
+    <div style="font-size:14px; color:#647084; margin-top:12px; max-width:720px; line-height:1.6;">Revisión del código y la presentación de cada pantalla frente a la especificación y los principios de UX. Se busca reducir la información duplicada y facilitar el acceso al detalle.</div>
 
     <!-- lo que está bien -->
     <div style="background:#fff; border:1px solid #E9EDF2; border-radius:14px; padding:22px 26px; margin-top:28px;">
-      <div style="font-size:15px; font-weight:600; color:#141921;">Lo que ya está fuerte — no tocar</div>
+      <div style="font-size:15px; font-weight:600; color:#141921;">Componentes que se conservan</div>
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px 26px; margin-top:14px;">
         <div style="font-size:13px; color:#3D4757; line-height:1.55;">· <b style="font-weight:600;">Estados vacío / carga / error</b> ejemplares (Detalle de cuenta, Gestionar redes, Reporte, Dashboard sin datos): skeletons, copy cálido y siempre una salida.</div>
         <div style="font-size:13px; color:#3D4757; line-height:1.55;">· <b style="font-weight:600;">Lenguaje humano</b> consistente, popovers ⓘ con glosario, honestidad con TikTok («no comparable»).</div>
@@ -45,7 +45,7 @@
 
     <!-- los 3 problemas de fondo -->
     <div style="font-size:18px; font-weight:600; color:#141921; margin:34px 0 6px; letter-spacing:-.2px;">Los tres problemas de fondo</div>
-    <div style="font-size:13px; color:#647084; margin-bottom:16px;">Todo lo demás son síntomas de estos tres. Resolverlos primero ordena el resto.</div>
+    <div style="font-size:13px; color:#647084; margin-bottom:16px;">Los hallazgos se agrupan en los siguientes problemas.</div>
 
     <div style="display:flex; flex-direction:column; gap:14px;">
       <div style="background:#fff; border:1px solid #E9EDF2; border-radius:14px; padding:20px 24px;">
@@ -109,7 +109,7 @@
     </div>
 
     <!-- quick wins -->
-    <div style="font-size:18px; font-weight:600; color:#141921; margin:36px 0 14px; letter-spacing:-.2px;">Quick wins — una pasada de una tarde</div>
+    <div style="font-size:18px; font-weight:600; color:#141921; margin:36px 0 14px; letter-spacing:-.2px;">Correcciones puntuales</div>
     <div style="background:#fff; border:1px solid #E9EDF2; border-radius:14px; padding:20px 24px;">
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:9px 28px;">
         <sc-for list="{{ quickWins }}" as="q" hint-placeholder-count="8">
@@ -122,8 +122,8 @@
     </div>
 
     <!-- prácticas modernas -->
-    <div style="font-size:18px; font-weight:600; color:#141921; margin:36px 0 6px; letter-spacing:-.2px;">Prácticas modernas que suman (sin romper la calma)</div>
-    <div style="font-size:13px; color:#647084; margin-bottom:14px;">Seleccionadas por encajar con «divulgación progresiva» y una herramienta interna chica — nada de features por moda.</div>
+    <div style="font-size:18px; font-weight:600; color:#141921; margin:36px 0 6px; letter-spacing:-.2px;">Mejoras de interacción</div>
+    <div style="font-size:13px; color:#647084; margin-bottom:14px;">Propuestas de divulgación progresiva adecuadas para una herramienta interna pequeña.</div>
     <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
       <sc-for list="{{ practices }}" as="p" hint-placeholder-count="6">
         <div style="background:#fff; border:1px solid #E9EDF2; border-radius:12px; padding:16px 18px;">
@@ -138,7 +138,7 @@
       <span style="font-size:11px; font-weight:700; letter-spacing:1px; text-transform:uppercase; color:#fff; background:#1E66BC; border-radius:6px; padding:4px 9px;">Parte 2</span>
       <span style="font-size:18px; font-weight:600; color:#141921; letter-spacing:-.2px;">El código real del frontend (carpeta «filgrama»)</span>
     </div>
-    <div style="font-size:13px; color:#647084; margin-bottom:16px; max-width:760px; line-height:1.6;">React + Vite + TS, API tipada generada (orval), e2e con Playwright. Sorpresa positiva: <b style="font-weight:600; color:#3D4757;">el código va adelante de los mockups</b> en varias decisiones de sistema — la sincronización pendiente es en ambas direcciones.</div>
+    <div style="font-size:13px; color:#647084; margin-bottom:16px; max-width:760px; line-height:1.6;">React + Vite + TypeScript, API tipada generada con Orval y pruebas e2e con Playwright. <b style="font-weight:600; color:#3D4757;">Diferencias entre la implementación y los diseños</b> Hay decisiones implementadas que todavía deben reflejarse en las vistas de diseño.</div>
 
     <div style="background:#fff; border:1px solid #E9EDF2; border-radius:14px; padding:20px 24px;">
       <div style="font-size:14px; font-weight:600; color:#1F7A50;">Lo que el código ya resolvió (y los mockups todavía no)</div>

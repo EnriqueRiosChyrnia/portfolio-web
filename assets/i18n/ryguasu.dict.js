@@ -209,11 +209,8 @@ window.SiteI18n.dict = {
 
   /* ===== ficha 07 — silencio / restore ===== */
   "f07.num": { en: "CARD 07/07", es: "FICHA 07/07" },
-  "f07.q": { en: "What if the backup never ran — and nobody noticed?", es: "¿Y si el backup nunca corrió — y nadie lo notó?" },
-  "f07.threat": {
-    en: 'The scariest case isn\'t the backup failing: it\'s the backup quietly not running and nobody finding out. The machine died before reporting, and the "daily backup" hasn\'t existed for three weeks.',
-    es: 'Lo que más miedo da no es que el backup falle: es que deje de correr y nadie se entere. La máquina murió antes de avisar, y el "backup diario" lleva tres semanas sin existir.'
-  },
+  "f07.q": {"en": "What if the backup stops running unnoticed?", "es": "¿Y si el backup deja de ejecutarse sin avisar?"},
+  "f07.threat": {"en": "If the backup stops running and the server dies before reporting it, days of missing backups can go unnoticed.", "es": "Si el backup deja de ejecutarse y el servidor falla antes de avisar, pueden pasar días sin que se detecte la ausencia de copias."},
   "f07.defense": {
     en: '<b class="ink">Dead man\'s switch</b> (Healthchecks.io): the job pings when it ends well and when it ends badly — and the <b class="ink">absence of a ping is the alarm</b>. The "died before reporting" case is covered by design.',
     es: '<b class="ink">Dead man\'s switch</b> (Healthchecks.io): el job hace ping al terminar bien y al terminar mal — y la <b class="ink">ausencia de ping es la alarma</b>. El caso "murió antes de avisar" está cubierto por diseño.'
@@ -248,13 +245,13 @@ window.SiteI18n.dict = {
     en: 'ADR-style records: date, status, reasoning, and what supersedes them if they change. Research before code: bonus units ("12+1") were settled by reading IAS 2 — zero code changed, one document written.',
     es: 'Registros estilo ADR: fecha, estado, razonamiento, y quién las supera si cambian. Investigar antes de codear: las unidades bonificadas ("12+1") se resolvieron leyendo IAS 2 — cero código cambiado, un documento escrito.'
   },
-  "build.li3.b": { en: "CI saw what my machine didn't", es: "El CI vio lo que mi máquina no" },
+  "build.li3.b": {"en": "Timestamp precision across operating systems", "es": "Precisión de timestamps entre sistemas operativos"},
   "build.li3.span": {
     en: "GitHub Actions runs the tests with Testcontainers against a real Postgres. The Linux runners caught a timestamp-precision bug that never reproduced on macOS — it would have blown up only in production. Going over the rest of the code turned up 4 more cases of the same problem.",
     es: "GitHub Actions corre los tests con Testcontainers contra un Postgres real. Los runners de Linux agarraron un bug de precisión de timestamps que en macOS no se reproducía nunca — habría explotado recién en producción. Revisando el resto del código aparecieron 4 casos más del mismo problema."
   },
   "build.li4.b": {"en": "AI assistance and review", "es": "Asistencia de IA y revisión"},
-  "build.li4.span": { en: "I developed the project with AI assistance and reviewed decisions and releases myself. The backend previously ran on Fly.io with Cloudflare services; those hosting details describe the earlier deployment, not an active monthly service.", es: "Desarrollé el proyecto con asistencia de IA y revisé las decisiones y entregas. El backend estuvo desplegado en Fly.io con servicios de Cloudflare; esos detalles describen el despliegue anterior, no un servicio mensual activo." },
+  "build.li4.span": {"en": "I used AI assistance and reviewed the decisions and releases myself. The backend previously ran on Fly.io with Cloudflare services.", "es": "Usé asistencia de IA y revisé las decisiones y las entregas. El backend estuvo desplegado en Fly.io con servicios de Cloudflare."},
 
   /* ===== estado ===== */
   "estado.sheet": { en: "SHEET · PROJECT STATUS", es: "HOJA · ESTADO DEL PROYECTO" },

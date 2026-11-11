@@ -213,6 +213,48 @@
     section{break-inside:avoid-page}
     .anexo,.box,.slipwrap,.tbl{break-inside:avoid}
   }
+
+  /* Redrawn functional exhibits: no product screenshots or internal data. */
+  .work-exhibit{scroll-margin-top:76px;margin-top:39px;padding-top:26px;border-top:2px solid var(--ink)}
+  .exhibit-label{font:600 11px/26px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ox)}
+  .exhibit-title{font:700 27px/32px var(--disp);margin:0 0 13px}
+  .exhibit-note{font-size:13px;color:var(--faint);margin:13px 0 26px;max-width:74ch}
+  .screen-story{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:26px}
+  .screen-story figure{margin:0;min-width:0}
+  .mini-phone{border:1.5px solid var(--ink);border-radius:20px;background:var(--slip);padding:12px;box-shadow:4px 5px 0 var(--edge);font:12px/20px var(--mono);min-height:312px;position:relative}
+  .phone-speaker{width:40px;height:4px;background:var(--ink);border-radius:5px;margin:0 auto 15px}
+  .phone-title{display:block;font:700 17px/22px var(--disp);padding-bottom:10px;border-bottom:1px solid var(--hair)}
+  .phone-kicker{display:block;color:var(--faint);font-size:10px;letter-spacing:.06em;text-transform:uppercase;margin-top:13px}
+  .phone-card{border:1px solid var(--hair);padding:10px;margin-top:10px;background:var(--vellum)}
+  .phone-card b{display:block;font-size:12px;line-height:20px}
+  .phone-choice{display:flex;gap:6px;margin:12px 0}
+  .phone-choice span{padding:3px 8px;border:1px solid var(--hair);font-size:10px}
+  .phone-choice .selected{background:var(--ink);color:var(--slip)}
+  .phone-action{display:block;margin-top:13px;background:var(--ink);color:var(--slip);padding:8px;text-align:center;font-size:11px;font-weight:600}
+  .phone-action.quiet{background:var(--vellum);color:var(--soft);border:1px dashed var(--hair)}
+  .phone-status{display:inline-block;border:1px solid var(--ox);color:var(--ox);padding:0 6px;font-size:10px;margin-top:10px}
+  .phone-map{position:relative;margin-top:12px;border:1px solid var(--hair);background:var(--vellum)}
+  .phone-map svg{display:block;width:100%;height:134px}
+  .phone-map svg .street{stroke:var(--edge);stroke-width:12;fill:none}
+  .phone-map svg .route{stroke:var(--ox);stroke-width:4;fill:none;stroke-linejoin:round}
+  .screen-story figcaption{font-size:13px;line-height:22px;margin-top:18px}
+  .screen-story figcaption b{display:block;font:700 16px/26px var(--disp)}
+  .engineering-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:26px}
+  .engineering-grid figure{margin:0;padding:16px;border:1px solid var(--hair);background:var(--vellum);min-width:0}
+  .engineering-grid h4{font:700 21px/26px var(--disp);margin:0 0 13px}
+  .flow-node{padding:9px 12px;border:1px solid var(--hair);font:12px/20px var(--mono);background:var(--slip)}
+  .flow-node.strong{border-left:3px solid var(--ox)}
+  .flow-arrow{text-align:center;font:16px/24px var(--mono);color:var(--ox)}
+  .flow-split{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .flow-outcome{padding:8px;border:1px solid var(--hair);font:11px/18px var(--mono)}
+  .flow-caption{font-size:13px;line-height:22px;margin-top:13px}
+  .engineering-grid details{margin-top:13px;border-top:1px dashed var(--hair);padding-top:9px;font-size:13px;line-height:22px}
+  .engineering-grid summary{cursor:pointer;font:600 12px/24px var(--mono)}
+  .engineering-grid summary:focus-visible{outline:2px solid var(--ox);outline-offset:3px}
+  .evidence-line{margin-top:20px;padding-left:14px;border-left:2px solid var(--ox);font-size:12.5px;line-height:22px;color:var(--faint)}
+  @media(max-width:760px){.screen-story,.engineering-grid{grid-template-columns:1fr}.screen-story{gap:26px}.mini-phone{max-width:290px;margin:auto;min-height:0}.screen-story figcaption{max-width:48ch}.exhibit-title{font-size:25px}}
+  @media print{.screen-story{grid-template-columns:repeat(3,minmax(0,1fr))}.engineering-grid{grid-template-columns:1fr 1fr}.screen-story figure,.engineering-grid figure{break-inside:avoid}.mini-phone{box-shadow:none}.work-exhibit{break-before:auto}}
+
 </style>
 </head>
 <body>
@@ -297,20 +339,22 @@
         <div class="titlerow"><span class="title"><span class="tn">02</span><span data-i18n="modules.title">From business rules to the mobile interface</span></span></div>
         <p class="mrole" data-i18n="modules.role">Functional implementation · backend and mobile</p>
         <p class="lede" data-i18n="modules.lede">These are the product areas I built end to end. My responsibility covered the API, state transitions, persistence and a functional interface; the final visual refinement was a shared effort with my teammate.</p>
+        <p class="exhibit-note"><a href="#recorridos" data-i18n="ex.jump">Explore the product flows</a> · <a href="#ingenieria-entrega" data-i18n="eng.jump">See the engineering decisions</a></p>
         <div class="two">
           <div>
             <h3 class="h3" data-i18n="modules.commerce.title">Commerce hiring</h3>
             <p class="note" data-i18n="modules.commerce.text">I built publishing and application flows, hiring, attendance and work completion, chat, history and wallet views. The backend validates ownership and transitions, and preserves the agreed economic terms. The mobile interface connects those rules into a usable flow.</p>
             <h3 class="h3" data-i18n="modules.scheduled.title">Scheduled services</h3>
-            <p class="note" data-i18n="modules.scheduled.text">I implemented scheduling, applications and confirmations, history and repeat bookings. Immediate and future work share availability checks and concurrency controls. In the mobile app I connected dates, locations, maps and navigation using React Native/Expo.</p>
+            <p class="note" data-i18n="modules.scheduled.text">I implemented scheduling, applications, confirmations, history and repeat bookings. Immediate and future work share availability checks and concurrency controls; common mobile components preserve context between these flows.</p>
           </div>
           <div>
             <h3 class="h3" data-i18n="modules.payments.title">Payments and electronic invoicing</h3>
             <p class="note" data-i18n="modules.payments.text">I integrated <b>Payway and Bancard</b> for checkout and card management, with idempotency, webhooks, reconciliation and controlled retries. For invoicing I implemented <b>Koape in Paraguay and TusFacturas in Argentina</b>: preparation, asynchronous processing, status tracking and fiscal document retrieval.</p>
             <h3 class="h3" data-i18n="modules.delivery.title">Compatible releases</h3>
-            <p class="note" data-i18n="modules.delivery.text">I prepared backend and mobile releases with migrations, regression tests, artifact inspection and monitoring. I used Expo/EAS for native builds and OTA updates, checking runtime compatibility. Publication, delivery to a device and a real payment are verified separately.</p>
+            <p class="note" data-i18n="modules.delivery.text">I prepared backend releases, native Android/iOS builds and Expo/EAS OTA updates. Regression checks, artifact inspection and runtime compatibility connect implementation to distribution.</p>
           </div>
         </div>
+<div class="work-exhibit" id="recorridos"><div class="exhibit-label" data-i18n="ex.label">EXHIBIT · PRODUCT FLOWS</div><h3 class="exhibit-title" data-i18n="ex.title">The same rules, connected across the app</h3><p class="exhibit-note" data-i18n="ex.note">Redrawn functional illustrations with fictional data, not screenshots or a live app. They explain my implementation; the final visual refinement was a teammate’s contribution.</p><div class="screen-story"><figure><div class="mini-phone"><div class="phone-speaker" aria-hidden="true"></div><b class="phone-title" data-i18n="ex.schedule.title">Request a service</b><div class="phone-choice"><span  data-i18n="ex.schedule.now">Now</span><span class="selected" data-i18n="ex.schedule.later">Another day</span></div><span class="phone-kicker" data-i18n="ex.schedule.when">When and where</span><div class="phone-card"><b  data-i18n="ex.schedule.slot">Tomorrow · 09:00</b><span  data-i18n="ex.schedule.duration">2 hours · saved address</span></div><span class="phone-status" data-i18n="ex.schedule.status">Confirmed service</span><span class="phone-action" data-i18n="ex.schedule.action">View location on map</span></div><figcaption><b  data-i18n="ex.schedule.cap">01 · Scheduling without starting over</b><span  data-i18n="ex.schedule.desc">Shared dates, locations and history connect immediate work, future bookings and repeat hiring.</span></figcaption></figure><figure><div class="mini-phone"><div class="phone-speaker" aria-hidden="true"></div><b class="phone-title" data-i18n="ex.map.title">Service location</b><div class="phone-map"><svg viewBox="0 0 210 134" aria-hidden="true"><path class="street" d="M0 30H210M0 100H210M50 0V134M155 0V134"/><path class="route" d="M50 100V30H155V68"/><circle cx="50" cy="100" r="7" fill="#3f2d1d"/><circle cx="155" cy="68" r="8" fill="#8f3a20"/><circle cx="155" cy="68" r="3" fill="#fcf7eb"/></svg></div><span class="phone-kicker" data-i18n="ex.map.location">Authorized destination</span><span class="phone-action" data-i18n="ex.map.action">Route from real GPS</span><span class="phone-kicker" data-i18n="ex.map.stop">Close → stop navigation</span></div><figcaption><b  data-i18n="ex.map.cap">02 · Location on demand</b><span  data-i18n="ex.map.desc">Opening the map activates the required resources. Leaving or backgrounding stops GPS and voice, and cancels route work.</span></figcaption></figure><figure><div class="mini-phone"><div class="phone-speaker" aria-hidden="true"></div><b class="phone-title" data-i18n="ex.wallet.title">Payment status</b><span class="phone-status" data-i18n="ex.wallet.status">Pending confirmation</span><div class="phone-card"><b  data-i18n="ex.wallet.card">Existing payment attempt</b><span  data-i18n="ex.wallet.message">Check its status before creating another.</span></div><span class="phone-action quiet" data-i18n="ex.wallet.action">Checking payment…</span><span class="phone-kicker" data-i18n="ex.wallet.retry">Retry only when allowed</span></div><figcaption><b  data-i18n="ex.wallet.cap">03 · Recover instead of duplicating</b><span  data-i18n="ex.wallet.desc">The wallet resumes a pending operation, checks its status in the foreground and uses the backend’s decision to enable a retry.</span></figcaption></figure></div></div><div class="work-exhibit" id="ingenieria-entrega"><div class="exhibit-label" data-i18n="eng.label">EXHIBIT · ENGINEERING DECISIONS</div><h3 class="exhibit-title" data-i18n="eng.title">What makes these flows dependable</h3><div class="engineering-grid"><figure><h4  data-i18n="eng.pay.title">One attempt, one tracked outcome</h4><div class="flow-node" data-i18n="eng.pay.pending">Resume the pending attempt</div><div class="flow-arrow" aria-hidden="true">↓</div><div class="flow-node strong" data-i18n="eng.pay.check">Check backend + payment provider status</div><div class="flow-arrow" aria-hidden="true">↓</div><div class="flow-split"><div class="flow-outcome" data-i18n="eng.pay.wait">Unresolved → keep waiting</div><div class="flow-outcome" data-i18n="eng.pay.result">Resolved → show outcome / allowed retry</div></div><figcaption class="flow-caption" data-i18n="eng.pay.desc">I connected state recovery, progressive checks and backend retry controls. An expired link alone does not prove that no payment occurred.</figcaption><details><summary  data-i18n="eng.pay.more">The boundary I protected</summary><p  data-i18n="eng.pay.detail">Idempotency, webhooks and reconciliation remain authoritative. The UI does not clear a pending operation on a timer or infer a safe retry from a network error.</p></details></figure><figure><h4  data-i18n="eng.release.title">From source to compatible delivery</h4><div class="flow-node" data-i18n="eng.release.test">Source → contracts + regression checks</div><div class="flow-arrow" aria-hidden="true">↓</div><div class="flow-split"><div class="flow-outcome" data-i18n="eng.release.backend">Backend → migrations + monitoring</div><div class="flow-outcome" data-i18n="eng.release.mobile">Android / iOS → build or compatible OTA</div></div><div class="flow-arrow" aria-hidden="true">↓</div><div class="flow-node strong" data-i18n="eng.release.artifact">Inspect published manifests, bundles and assets</div><figcaption class="flow-caption" data-i18n="eng.release.desc">I checked what was packaged and served, preserving runtime compatibility and separating backend deployment from mobile distribution.</figcaption><details><summary  data-i18n="eng.release.more">What publication proves</summary><p  data-i18n="eng.release.detail">A published update is not proof of installation or a completed real payment. The records distinguish distribution, device reception and physical functional QA.</p></details></figure></div><p class="evidence-line" data-i18n="eng.evidence">Evidence: November 2026 implementation and release records, with focused mobile and backend checks. End-to-end GPS, voice and payment checks on physical devices remain a separate validation.</p></div>
       </section>
 
       <!-- 03 -->

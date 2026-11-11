@@ -647,3 +647,7 @@ Verificación local: cuatro páginas en EN/ES, escritorio 1200px y móvil 390px;
 ## Ajuste editorial del 11/11/2026
 
 En la misma rama local: aviso de operación pausada y fecha de las evidencias concentrados en la cabecera de cada caso. Se reducen repeticiones en introducciones, capturas y pies, conservando los límites de OAuth, datos de prueba y problemas pendientes. Enrique aclara que realizó también el frontend de sus proyectos personales; la participación del compañero en el pulido visual se refiere solo a Chambito. HTML EN y diccionarios EN/ES sincronizados. Sin publicación.
+
+## Caso laboral ampliado ·11/11/2026
+
+Auditoría del estado de app al 10/11 contrastada con código y registros de navegación agendada, recuperación de billetera y OTA en dev, en lectura. Se afinan textos existentes y se agregan en la pieza 02 tres ilustraciones funcionales redibujadas (agenda, mapa, pago) y dos flujos de ingeniería (recuperación y distribución). Datos ficticios, sin capturas ni código interno. Mantener traducción EN/ES, distinción publicación/recepción/QA física y atribución del refinamiento visual al compañero. Sin cambios a la app ni a los proyectos personales.

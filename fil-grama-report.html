@@ -460,7 +460,7 @@
     <div class="tear" aria-hidden="true"></div>
     <section id="job" data-screen-label="02 Job diario">
       <div class="pgh"><span><img class="qmark" src="assets/filgrama/marca/codorniz.png" alt="" loading="lazy" decoding="async"><b>FIL-GRAMA.PRT</b></span><span data-i18n="s02b.sheet">SHEET 02/10 · THE DAILY JOB</span><span>BLUEBAR · 132 COL</span></div>
-      <h2 class="title"><span class="tn">02</span><span data-i18n="s02b.title">The morning round</span></h2>
+      <h2 class="title"><span class="tn">02</span><span data-i18n="s02b.title">Daily metric capture</span></h2>
       <div class="ronda">
         <div>
           <p class="lede" data-i18n="s02b.lede">One pass per account, once a day, six in the morning Asunción time. Every result gets written down, the failures too: which account, which error, at what time. An account that fails doesn't get retried in a loop; it's recorded in <code>sync_account_results</code> and the run keeps going.</p>
@@ -489,7 +489,7 @@
     <div class="tear" aria-hidden="true"></div>
     <section id="arquitectura" data-screen-label="03 Arquitectura">
       <div class="pgh"><span><img class="qmark" src="assets/filgrama/marca/codorniz.png" alt="" loading="lazy" decoding="async"><b>FIL-GRAMA.PRT</b></span><span data-i18n="s02.sheet">SHEET 03/10 · ARCHITECTURE</span><span>BLUEBAR · 132 COL</span></div>
-      <h2 class="title"><span class="tn">03</span><span data-i18n="s02.title">Modular backend, contract as the source of truth</span></h2>
+      <h2 class="title"><span class="tn">03</span><span data-i18n="s02.title">Backend modules and API contracts</span></h2>
       <p class="lede" data-i18n="s02.lede">Backend in Java with Spring Boot, split by domain: auth, clients, accounts, OAuth, Meta integration, metrics, sync, reports, media, storage. Postgres with versioned migrations. The React frontend doesn't hand-write its calls to the API — they're generated from the contract with Orval, so a change in the backend shows up as a type error while I'm working and not as a bug in production.</p>
 
       <div class="panel">
@@ -592,9 +592,9 @@
     <div class="tear" aria-hidden="true"></div>
     <section id="integraciones" data-screen-label="05 Integraciones">
       <div class="pgh"><span><img class="qmark" src="assets/filgrama/marca/codorniz.png" alt="" loading="lazy" decoding="async"><b>FIL-GRAMA.PRT</b></span><span data-i18n="s04.sheet">SHEET 05/10 · INTEGRATIONS</span><span>BLUEBAR · 132 COL</span></div>
-      <h2 class="title"><span class="tn">05</span><span data-i18n="s04.title">TikTok and Meta: implementation and verification scope</span></h2>
+      <h2 class="title"><span class="tn">05</span><span data-i18n="s04.title">TikTok and Meta integrations</span></h2>
       <div class="stamprow"><span class="stamp amber" aria-hidden="true" data-i18n="s04.stamp">OAuth integrations</span></div>
-      <p class="lede" data-i18n="s04.lede">I implemented both integrations, from authorization to metric capture. Their verification and approval scope is detailed below.</p>
+      <p class="lede" data-i18n="s04.lede">I implemented authorization and metric capture for both integrations. TikTok was tested in sandbox; Meta’s last recorded status was App Review pending.</p>
       <div style="margin-top:26px">
         <div class="logrow"><span class="lbl" data-i18n="s04.tiktok.lbl">TikTok — OAuth + metrics</span><span class="dots"></span><span class="st pend" data-i18n="s04.tiktok.st">[~] tested in sandbox</span></div>
         <p class="note" style="margin:0 0 26px" data-i18n="s04.tiktok.note">I implemented OAuth with PKCE, token refresh, metric capture and a QR-based connection flow, validated in sandbox environments. Production access to third-party accounts remains unverified.</p>
@@ -645,7 +645,7 @@
     <div class="tear" aria-hidden="true"></div>
     <section id="recorrido" data-screen-label="08 Recorrido">
       <div class="pgh"><span><img class="qmark" src="assets/filgrama/marca/codorniz.png" alt="" loading="lazy" decoding="async"><b>FIL-GRAMA.PRT</b></span><span data-i18n="s07.sheet">SHEET 08/10 · TOUR</span><span>BLUEBAR · 132 COL</span></div>
-      <h2 class="title"><span class="tn">08</span><span data-i18n="s07.title">The screens, browsable</span></h2>
+      <h2 class="title"><span class="tn">08</span><span data-i18n="s07.title">Explore the screens</span></h2>
       <p class="lede" data-i18n="s07.lede">A selection out of the 50 screens I designed: analytics, comparison between accounts, posts, reports, platform. Each card opens the real screen, desktop and mobile.</p>
       <div class="tour-grid" id="tourHeroGrid"></div>
 
@@ -667,7 +667,7 @@
     <div class="tear" aria-hidden="true"></div>
     <section id="pantallas" data-screen-label="09 Producto">
       <div class="pgh"><span><img class="qmark" src="assets/filgrama/marca/codorniz.png" alt="" loading="lazy" decoding="async"><b>FIL-GRAMA.PRT</b></span><span data-i18n="s08.sheet">SHEET 09/10 · PRODUCT</span><span>BLUEBAR · 132 COL</span></div>
-      <h2 class="title"><span class="tn">09</span><span data-i18n="s08.title">The product I built</span></h2>
+      <h2 class="title"><span class="tn">09</span><span data-i18n="s08.title">Application screens</span></h2>
       <div class="stamprow"><span class="stamp green" aria-hidden="true" data-i18n="s08.stamp">Implemented application</span></div>
       <p class="lede" data-i18n="s08.lede">The client dashboard, post detail, account comparison and PDF report generator: interfaces I designed and implemented for the application.</p>
       <div class="shots">

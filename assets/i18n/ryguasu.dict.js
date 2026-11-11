@@ -30,10 +30,7 @@ window.SiteI18n.dict = {
   "hero.dateLabel": { en: "DATE", es: "FECHA" },
   "hero.sealAria": { en: "Ryguasu stamp: a hen", es: "Sello de Ryguasu: una gallina" },
   "hero.stamp": { en: "Operations paused", es: "Operación pausada" },
-  "hero.blead": {
-    en: 'Ryguasu ("hen" in Guaraní) is an inventory, sales, and cash register system for the small retail of Paraguay: the minimarket, the corner store, the neighborhood butcher shop. Every business shares one backend and one database, and that forces you to take isolation seriously. On this page I don\'t list features: <b>I answer the questions I\'d ask a system that keeps other people\'s money</b>.',
-    es: 'Ryguasu ("gallina" en Guaraní) es un sistema de inventario, ventas y caja para el comercio chico de Paraguay: el minimercado, la despensa, la carnicería del barrio. Todos los negocios comparten un backend y una base de datos, y eso obliga a tomarse el aislamiento en serio. En esta página no listo features: <b>respondo las preguntas que yo le haría a un sistema que guarda la plata de otra gente</b>.'
-  },
+  "hero.blead": {"en": "Ryguasu (\"hen\" in Guaraní) is an inventory, sales and cash-register system for small retailers in Paraguay. The businesses share a backend and database. I used tenant isolation to keep each business’s stock, sales and balances separate.", "es": "Ryguasu (\"gallina\" en guaraní) es un sistema de inventario, ventas y caja para comercios chicos de Paraguay. Los negocios comparten un backend y una base de datos. Implementé el aislamiento por negocio para mantener separados sus productos, ventas y saldos."},
   "hero.rolLabel": { en: "Role · Backend &amp; infrastructure", es: "Rol · Backend e infraestructura" },
   "hero.rolP": { en: "I designed the data model and architecture, built the backend and frontend, implemented tenant isolation and encrypted backups, and handled infrastructure, deployments and production checks.", es: "Diseñé el modelo de datos y la arquitectura, construí el backend y el frontend, implementé el aislamiento entre negocios y los backups cifrados, y me encargué de la infraestructura, los despliegues y las verificaciones en producción." },
   "hero.fact1": { en: "endpoints", es: "endpoints" },
@@ -240,10 +237,7 @@ window.SiteI18n.dict = {
   /* ===== cómo se construye ===== */
   "build.sheet": { en: "SHEET · HOW IT'S BUILT", es: "HOJA · CÓMO SE CONSTRUYE" },
   "build.title": { en: "Why those defenses exist", es: "Por qué esas defensas existen" },
-  "build.lede": {
-    en: "None of the above came out of one inspired night. It came out of working with written specs, decisions recorded with their why, and one fixed rule: nothing reaches production without a human approving it.",
-    es: "Nada de lo de arriba salió de una noche inspirada. Salió de trabajar con specs escritas, decisiones anotadas con su porqué, y una regla fija: nada llega a producción sin que un humano lo apruebe."
-  },
+  "build.lede": {"en": "I specified the system before implementation, recorded the technical decisions and reviewed releases before deployment.", "es": "Especifiqué el sistema antes de implementarlo, registré las decisiones técnicas y revisé las entregas antes de desplegar."},
   "build.li1.b": { en: "Spec-driven development · 35 specs", es: "Spec-driven development · 35 specs" },
   "build.li1.span": {
     en: "I work with SDD: every part of the system is specified before it's coded, and those 35 specs are the source of truth. The written API rules — an endpoint that deviates updates the contract in the same commit. If two specs contradict each other, I escalate it; I don't resolve it silently on my own.",
@@ -259,7 +253,7 @@ window.SiteI18n.dict = {
     en: "GitHub Actions runs the tests with Testcontainers against a real Postgres. The Linux runners caught a timestamp-precision bug that never reproduced on macOS — it would have blown up only in production. Going over the rest of the code turned up 4 more cases of the same problem.",
     es: "GitHub Actions corre los tests con Testcontainers contra un Postgres real. Los runners de Linux agarraron un bug de precisión de timestamps que en macOS no se reproducía nunca — habría explotado recién en producción. Revisando el resto del código aparecieron 4 casos más del mismo problema."
   },
-  "build.li4.b": { en: "Human in the loop", es: "Humano en el loop" },
+  "build.li4.b": {"en": "AI assistance and review", "es": "Asistencia de IA y revisión"},
   "build.li4.span": { en: "I developed the project with AI assistance and reviewed decisions and releases myself. The backend previously ran on Fly.io with Cloudflare services; those hosting details describe the earlier deployment, not an active monthly service.", es: "Desarrollé el proyecto con asistencia de IA y revisé las decisiones y entregas. El backend estuvo desplegado en Fly.io con servicios de Cloudflare; esos detalles describen el despliegue anterior, no un servicio mensual activo." },
 
   /* ===== estado ===== */

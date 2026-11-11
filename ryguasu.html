@@ -316,7 +316,7 @@
         <div>
           <h1 class="bname" data-snap="1">Ryguasu</h1>
           <p class="project-status" role="note" data-snap="1" data-i18n="hero.status"><b>Operations paused.</b> Backend servers shut down; the website and case study remain available. Screenshots and verification results document the July 2026 implementation.</p>
-          <p class="blead" data-snap="1" data-i18n="hero.blead">Ryguasu ("hen" in Guaraní) is an inventory, sales, and cash register system for the small retail of Paraguay: the minimarket, the corner store, the neighborhood butcher shop. Every business shares one backend and one database, and that forces you to take isolation seriously. On this page I don't list features: <b>I answer the questions I'd ask a system that keeps other people's money</b>.</p>
+          <p class="blead" data-snap="1" data-i18n="hero.blead">Ryguasu ("hen" in Guaraní) is an inventory, sales and cash-register system for small retailers in Paraguay. The businesses share a backend and database. I used tenant isolation to keep each business’s stock, sales and balances separate.</p>
           <div class="rol" data-snap="1">
             <b class="rl" data-i18n="hero.rolLabel">Role · Backend &amp; infrastructure</b>
             <p data-i18n="hero.rolP">I designed the data model and architecture, built the backend and frontend, implemented tenant isolation and encrypted backups, and handled infrastructure, deployments and production checks.</p>
@@ -603,12 +603,12 @@
     <section id="construccion" class="alt-blue" data-screen-label="Cómo se construye">
       <div class="pgh"><span><b>RYGUASU.PRT</b></span><span data-i18n="build.sheet">SHEET · HOW IT'S BUILT</span><span>GREENBAR · 132 COL</span></div>
       <h2 class="title" data-i18n="build.title">Why those defenses exist</h2>
-      <p style="margin:0 0 26px;max-width:74ch" data-i18n="build.lede">None of the above came out of one inspired night. It came out of working with written specs, decisions recorded with their why, and one fixed rule: nothing reaches production without a human approving it.</p>
+      <p style="margin:0 0 26px;max-width:74ch" data-i18n="build.lede">I specified the system before implementation, recorded the technical decisions and reviewed releases before deployment.</p>
       <ul class="build">
         <li><b data-i18n="build.li1.b">Spec-driven development · 35 specs</b><span data-i18n="build.li1.span">I work with SDD: every part of the system is specified before it's coded, and those 35 specs are the source of truth. The written API rules — an endpoint that deviates updates the contract in the same commit. If two specs contradict each other, I escalate it; I don't resolve it silently on my own.</span></li>
         <li><b data-i18n="build.li2.b">49 decisions with their why</b><span data-i18n="build.li2.span">ADR-style records: date, status, reasoning, and what supersedes them if they change. Research before code: bonus units ("12+1") were settled by reading IAS 2 — zero code changed, one document written.</span></li>
         <li><b data-i18n="build.li3.b">CI saw what my machine didn't</b><span data-i18n="build.li3.span">GitHub Actions runs the tests with Testcontainers against a real Postgres. The Linux runners caught a timestamp-precision bug that never reproduced on macOS — it would have blown up only in production. Going over the rest of the code turned up 4 more cases of the same problem.</span></li>
-        <li><b data-i18n="build.li4.b">Human in the loop</b><span data-i18n="build.li4.span">I developed the project with AI assistance and reviewed decisions and releases myself. The backend previously ran on Fly.io with Cloudflare services; those hosting details describe the earlier deployment, not an active monthly service.</span></li>
+        <li><b data-i18n="build.li4.b">AI assistance and review</b><span data-i18n="build.li4.span">I developed the project with AI assistance and reviewed decisions and releases myself. The backend previously ran on Fly.io with Cloudflare services; those hosting details describe the earlier deployment, not an active monthly service.</span></li>
       </ul>
     </section>
 

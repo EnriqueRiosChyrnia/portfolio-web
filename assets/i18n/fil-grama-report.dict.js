@@ -68,7 +68,7 @@ window.SiteI18n.dict = {
   "win.band": { en: "— no record · outside the API window —", es: "— sin registro · fuera de la ventana de la API —" },
 
   "s02b.sheet": { en: "SHEET 02/10 · THE DAILY JOB", es: "HOJA 02/10 · EL JOB DIARIO" },
-  "s02b.title": { en: "The morning round", es: "La ronda de la mañana" },
+  "s02b.title": {"en": "Daily metric capture", "es": "Captura diaria de métricas"},
   "s02b.lede": { en: "One pass per account, once a day, six in the morning Asunción time. Every result gets written down, the failures too: which account, which error, at what time. An account that fails doesn't get retried in a loop; it's recorded in <code>sync_account_results</code> and the run keeps going.", es: "Una pasada por cuenta, una vez al día, seis de la mañana hora de Asunción. Cada resultado queda anotado, los que fallan también: qué cuenta, qué error, a qué hora. La cuenta que falla no se reintenta en loop; queda registrada en <code>sync_account_results</code> y la corrida sigue." },
   "s02b.birdAlt": { en: "Fil-Grama's blue quail", es: "La codorniz azul de Fil-Grama" },
   "s02b.birdCap": { en: "This is the product's real loading indicator", es: "Este es el indicador de carga real del producto" },
@@ -84,7 +84,7 @@ window.SiteI18n.dict = {
   "job.r6": { en: "done · 3 accounts · 0 errors · written to sync_runs", es: "fin · 3 cuentas · 0 errores · anotado en sync_runs" },
 
   "s02.sheet": { en: "SHEET 03/10 · ARCHITECTURE", es: "HOJA 03/10 · ARQUITECTURA" },
-  "s02.title": { en: "Modular backend, contract as the source of truth", es: "Backend modular, el contrato como fuente de verdad" },
+  "s02.title": {"en": "Backend modules and API contracts", "es": "Módulos del backend y contratos de API"},
   "s02.lede": { en: "Backend in Java with Spring Boot, split by domain: auth, clients, accounts, OAuth, Meta integration, metrics, sync, reports, media, storage. Postgres with versioned migrations. The React frontend doesn't hand-write its calls to the API — they're generated from the contract with Orval, so a change in the backend shows up as a type error while I'm working and not as a bug in production.", es: "Backend en Java con Spring Boot, separado por dominio: auth, clientes, cuentas, OAuth, integración Meta, métricas, sync, reportes, media, storage. Postgres con migraciones versionadas. El frontend en React no escribe a mano las llamadas a la API: se generan del contrato con Orval, así un cambio en el backend me salta como error de tipos mientras trabajo y no como bug en producción." },
 
   "diag1.aria": { en: "Conceptual diagram of Fil-Grama's architecture", es: "Diagrama conceptual de la arquitectura de Fil-Grama" },
@@ -165,9 +165,9 @@ window.SiteI18n.dict = {
   "s03.li5.span": { en: "14 tables with <code>client_id</code>. It took me a few passes to get the model right, and it's the reason going SaaS doesn't mean rewriting it.", es: "14 tablas con <code>client_id</code>. Me llevó varias pasadas dejar el modelo así, y es la razón de que pasar a SaaS no signifique reescribirlo." },
 
   "s04.sheet": { en: "SHEET 05/10 · INTEGRATIONS", es: "HOJA 05/10 · INTEGRACIONES" },
-  "s04.title": { en: "TikTok and Meta: implementation and verification scope", es: "TikTok y Meta: implementación y alcance de verificación" },
+  "s04.title": {"en": "TikTok and Meta integrations", "es": "Integraciones con TikTok y Meta"},
   "s04.stamp": { en: "OAuth integrations", es: "Integraciones OAuth" },
-  "s04.lede": { en: "I implemented both integrations, from authorization to metric capture. Their verification and approval scope is detailed below.", es: "Implementé ambas integraciones, desde la autorización hasta la captura de métricas. El alcance de las pruebas y aprobaciones se detalla a continuación." },
+  "s04.lede": {"en": "I implemented authorization and metric capture for both integrations. TikTok was tested in sandbox; Meta’s last recorded status was App Review pending.", "es": "Implementé la autorización y la captura de métricas de ambas integraciones. TikTok se probó en sandbox; el último estado registrado de Meta tenía App Review pendiente."},
   "s04.tiktok.lbl": { en: "TikTok — OAuth + metrics", es: "TikTok — OAuth + métricas" },
   "s04.tiktok.st": { en: "[~] tested in sandbox", es: "[~] probado en sandbox" },
   "s04.tiktok.note": { en: "I implemented OAuth with PKCE, token refresh, metric capture and a QR-based connection flow, validated in sandbox environments. Production access to third-party accounts remains unverified.", es: "Implementé OAuth con PKCE, refresh de tokens, captura de métricas y un flujo de conexión por QR, validado en entornos de sandbox. El acceso productivo a cuentas de terceros sigue sin verificar." },
@@ -198,7 +198,7 @@ window.SiteI18n.dict = {
   "s06.box3.span": { en: "Cloudflare R2 in the earlier deployment · MinIO for local development", es: "Cloudflare R2 en el despliegue anterior · MinIO para desarrollo local" },
 
   "s07.sheet": { en: "SHEET 08/10 · TOUR", es: "HOJA 08/10 · RECORRIDO" },
-  "s07.title": { en: "The screens, browsable", es: "Las pantallas, para recorrer" },
+  "s07.title": {"en": "Explore the screens", "es": "Recorrer las pantallas"},
   "s07.lede": { en: "A selection out of the 50 screens I designed: analytics, comparison between accounts, posts, reports, platform. Each card opens the real screen, desktop and mobile.", es: "Una selección de las 50 pantallas que diseñé: analítica, comparación entre cuentas, publicaciones, reportes, plataforma. Cada tarjeta abre la pantalla real, en escritorio y en móvil." },
   "s07.h3": { en: "From wireframe to high fidelity", es: "Del wireframe a la alta fidelidad" },
   "s07.note": { en: "The same screen, Audience, before and after the visual pass.", es: "La misma pantalla, Audiencia, antes y después de la pasada visual." },
@@ -208,7 +208,7 @@ window.SiteI18n.dict = {
   "s07.era2.cap": { en: "<b>Phase 2 · High fidelity</b> — palette, type and components applied.", es: "<b>Fase 2 · Alta fidelidad</b> — paleta, tipografía y componentes aplicados." },
 
   "s08.sheet": { en: "SHEET 09/10 · PRODUCT", es: "HOJA 09/10 · PRODUCTO" },
-  "s08.title": { en: "The product I built", es: "El producto que construí" },
+  "s08.title": {"en": "Application screens", "es": "Pantallas de la aplicación"},
   "s08.stamp": { en: "Implemented application", es: "Aplicación implementada" },
   "s08.lede": { en: "The client dashboard, post detail, account comparison and PDF report generator: interfaces I designed and implemented for the application.", es: "Dashboard del cliente, detalle de publicación, comparación de cuentas y generador de reportes PDF: interfaces que diseñé e implementé para la aplicación." },
   "s08.fig1.alt": { en: "Client dashboard in Fil-Grama with reach, interactions, engagement and follower metrics", es: "Dashboard de cliente en Fil-Grama con métricas de alcance, interacciones, engagement y seguidores" },

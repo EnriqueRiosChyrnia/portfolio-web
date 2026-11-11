@@ -651,3 +651,7 @@ En la misma rama local: aviso de operación pausada y fecha de las evidencias co
 ## Caso laboral ampliado ·11/11/2026
 
 Auditoría del estado de app al 10/11 contrastada con código y registros de navegación agendada, recuperación de billetera y OTA en dev, en lectura. Se afinan textos existentes y se agregan en la pieza 02 tres ilustraciones funcionales redibujadas (agenda, mapa, pago) y dos flujos de ingeniería (recuperación y distribución). Datos ficticios, sin capturas ni código interno. Mantener traducción EN/ES, distinción publicación/recepción/QA física y atribución del refinamiento visual al compañero. Sin cambios a la app ni a los proyectos personales.
+
+## Preferencia de redacción ·11/11/2026
+
+Enrique pide usar Humanizer para evitar prosa artificial. Skill instalada en `~/.codex/skills/humanizer/SKILL.md`; aplicar junto con `handoff/VOZ.md`. Revisión de portada y caso laboral, con ajustes de introducciones y títulos de Ryguasu y Fil-Grama, en EN/ES. EmuRV no forma parte de esta pasada. Cambiar prosa sin alterar datos, estados, interfaces ni comportamiento.

@@ -1,6 +1,6 @@
 window.SiteI18n = window.SiteI18n || {};
 window.SiteI18n.dict = {
-    "s04.statusNote": { en: "Ryguasu and Fil-Grama have paused operations. Their websites and these engineering case studies remain available; the screenshots document earlier versions.", es: "Ryguasu y Fil-Grama tienen la operación pausada. Sus webs y estos casos técnicos siguen disponibles; las capturas documentan versiones anteriores." },
+  "s04.statusNote": { en: "Ryguasu and Fil-Grama have paused operations. Their websites and engineering case studies remain available.", es: "Ryguasu y Fil-Grama tienen la operación pausada. Sus webs y casos técnicos siguen disponibles." },
   "meta.title": { en: "Enrique Chyrnia — Full Stack · Backend & Cloud", es: "Enrique Chyrnia — Full Stack · Backend y Cloud" },
   "meta.description": { en: "Full Stack developer focused on backend and cloud. Mobile product modules, payments and electronic invoicing at Mas Que Bien Service.", es: "Desarrollador Full Stack con foco en backend y cloud. Módulos móviles, pagos y facturación electrónica en Mas Que Bien Service." },
   "meta.ogTitle": { en: "Enrique Chyrnia — Full Stack · Backend & Cloud", es: "Enrique Chyrnia — Full Stack · Backend y Cloud" },
@@ -86,10 +86,9 @@ window.SiteI18n.dict = {
   "s04.stamp": { en: "Operations paused", es: "Operación pausada" },
   "s04.noteFull": { en: "Social media analytics for agencies: scheduled metric capture, account history, dashboards and PDF reports. <span class=\"hl\">I designed, built and deployed the product</span>: Java/Spring Boot, React/TypeScript, OAuth integrations, Vultr and Cloudflare.", es: "Analítica de redes sociales para agencias: captura programada de métricas, historial por cuenta, dashboards y reportes PDF. <span class=\"hl\">Diseñé, construí y desplegué el producto</span>: Java/Spring Boot, React/TypeScript, integraciones OAuth, Vultr y Cloudflare." },
   "s04.jgo": { en: "View project →", es: "Ver proyecto →" },
-
-  "s04b.jrole": { en: "Personal project · backend & infrastructure", es: "Proyecto propio · backend e infraestructura" },
+  "s04b.jrole": { en: "Personal project · full development", es: "Proyecto propio · desarrollo integral" },
   "s04b.stamp": { en: "Operations paused", es: "Operación pausada" },
-  "s04b.noteFull": { en: "Inventory, sales and POS for small retailers in Paraguay. <span class=\"hl\">I designed and built the backend and its infrastructure</span>: tenant isolation with PostgreSQL RLS, idempotency, concurrency, offline sync and encrypted backups with a documented restore. My teammates built the original frontend and visual design.", es: "Inventario, ventas y POS para comercios de Paraguay. <span class=\"hl\">Diseñé y construí el backend y su infraestructura</span>: aislamiento por negocio con PostgreSQL RLS, idempotencia, concurrencia, sincronización offline y backups cifrados con restauración documentada. Mis compañeros realizaron el frontend original y el diseño visual." },
+  "s04b.noteFull": { en: "Inventory, sales and POS for small retailers in Paraguay. <span class=\"hl\">I designed and built the backend, frontend and infrastructure</span>: tenant isolation with PostgreSQL RLS, idempotency, concurrency, offline sync and encrypted backups with a documented restore.", es: "Inventario, ventas y POS para comercios chicos de Paraguay. <span class=\"hl\">Diseñé y construí el backend, el frontend y la infraestructura</span>: aislamiento con PostgreSQL RLS, idempotencia, concurrencia, sincronización offline y backups cifrados con restauración documentada." },
   "s04b.tag3": { en: "Multi-tenant SaaS", es: "SaaS multi-tenant" },
   "s04b.jgo": { en: "View project →", es: "Ver proyecto →" },
   "s04c.jrole": { en: "Undergraduate thesis · whole system", es: "Trabajo final de grado · sistema completo" },

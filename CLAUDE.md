@@ -390,8 +390,7 @@ inventario, ventas y punto de venta** para comercio minorista chico de Paraguay 
 panaderías, carnicerías). La página está enfocada 100% en **backend, infraestructura y
 decisiones técnicas**.
 
-Rol declarado: backend e infraestructura de Enrique; frontend y diseño visual son de compañeros
-de equipo sobre sus contratos de API. **No inventar autoría más allá de esto.**
+Autoría aclarada por Enrique el 11/11/2026: también realizó el frontend de Ryguasu. La distinción entre frontend funcional propio y pulido visual de un compañero corresponde únicamente a Chambito. El caso de Ryguasu conserva su foco en ingeniería backend.
 
 **Rediseño 2026-07 (origen: `handoff/ryguasu-1d.html`, diseñado en Claude Design).** El formato
 es "informe de amenazas": en vez de hojas temáticas, **7 fichas amenaza→defensa→verificación**
@@ -644,3 +643,7 @@ Propuesta en rama `codex/portfolio-trabajo-20261109`, sin publicar. Se conserva 
 - Base de contenido: auditoría y CV del 09/11 en `../actualizacion-2026-11-09/`; las rutas locales son contexto de trabajo, no contenido público. No publicar ni fusionar esta propuesta sin indicación del usuario.
 
 Verificación local: cuatro páginas en EN/ES, escritorio 1200px y móvil 390px; sin desbordes horizontales, traducciones vacías ni imágenes fallidas. Claves y fallbacks EN sincronizados; scripts existentes conservados salvo la fecha del encabezado, ahora formateada con `America/Asuncion` para no saltar al día UTC siguiente. El aviso de pausa de Fil-Grama precede a la mascota en móvil.
+
+## Ajuste editorial del 11/11/2026
+
+En la misma rama local: aviso de operación pausada y fecha de las evidencias concentrados en la cabecera de cada caso. Se reducen repeticiones en introducciones, capturas y pies, conservando los límites de OAuth, datos de prueba y problemas pendientes. Enrique aclara que realizó también el frontend de sus proyectos personales; la participación del compañero en el pulido visual se refiere solo a Chambito. HTML EN y diccionarios EN/ES sincronizados. Sin publicación.

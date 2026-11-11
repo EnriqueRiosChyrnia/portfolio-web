@@ -4,8 +4,7 @@
  */
 window.SiteI18n = window.SiteI18n || {};
 window.SiteI18n.dict = {
-    "hero.evidenceDate": { en: "Engineering snapshot: July 2026. These counts and test results are historical, not a fresh run.", es: "Foto de ingeniería: julio de 2026. Los conteos y resultados de pruebas son históricos, no una ejecución nueva." },
-    "hero.status": { en: "<b>Operations paused \u00b7 November 2026.</b> Backend servers shut down. The website and case study remain available; screenshots and checks are historical.", es: "<b>Operación pausada · noviembre de 2026.</b> Servidores del backend dados de baja. La web y el caso técnico siguen disponibles; las capturas y pruebas son históricas." },
+  "hero.status": { en: "<b>Operations paused.</b> Backend servers shut down; the website and case study remain available. Screenshots and verification results document the July 2026 implementation.", es: "<b>Operación pausada.</b> Los servidores backend están dados de baja; la web y el caso técnico siguen disponibles. Las capturas y los resultados de verificación corresponden a la implementación de julio de 2026." },
 
   /* ===== meta ===== */
   "meta.title": { en: "Ryguasu — Backend Case Study · Enrique Chyrnia", es: "Ryguasu — Caso de estudio backend · Enrique Chyrnia" },
@@ -36,7 +35,7 @@ window.SiteI18n.dict = {
     es: 'Ryguasu ("gallina" en Guaraní) es un sistema de inventario, ventas y caja para el comercio chico de Paraguay: el minimercado, la despensa, la carnicería del barrio. Todos los negocios comparten un backend y una base de datos, y eso obliga a tomarse el aislamiento en serio. En esta página no listo features: <b>respondo las preguntas que yo le haría a un sistema que guarda la plata de otra gente</b>.'
   },
   "hero.rolLabel": { en: "Role · Backend &amp; infrastructure", es: "Rol · Backend e infraestructura" },
-  "hero.rolP": { en: "I designed the data model and architecture, wrote the backend, tenant isolation and encrypted backups, and handled deployments and production checks while the service was running. My teammates built the original frontend and visual design on my API contracts.", es: "Diseñé el modelo de datos y la arquitectura, escribí el backend, el aislamiento entre negocios y los backups cifrados, y me encargué de los despliegues y las verificaciones mientras el servicio estuvo operativo. Mis compañeros realizaron el frontend original y el diseño visual sobre mis contratos de API." },
+  "hero.rolP": { en: "I designed the data model and architecture, built the backend and frontend, implemented tenant isolation and encrypted backups, and handled infrastructure, deployments and production checks.", es: "Diseñé el modelo de datos y la arquitectura, construí el backend y el frontend, implementé el aislamiento entre negocios y los backups cifrados, y me encargué de la infraestructura, los despliegues y las verificaciones en producción." },
   "hero.fact1": { en: "endpoints", es: "endpoints" },
   "hero.fact2": { en: "tables · 25 under RLS", es: "tablas · 25 bajo RLS" },
   "hero.fact3": { en: "backend tests", es: "tests de backend" },
@@ -45,14 +44,14 @@ window.SiteI18n.dict = {
   /* ===== 00 producto ===== */
   "s00.sheet": { en: "SHEET 00 · THE PRODUCT", es: "HOJA 00 · EL PRODUCTO" },
   "s00.title": { en: "First, the product", es: "Primero, el producto" },
-  "s00.p1": { en: "I built Ryguasu for small retailers in Paraguay: product inventory, sales and a web POS, with a subscription model per branch and offline sync. The operational backend is currently paused; this page preserves the engineering work.", es: "Construí Ryguasu para comercios chicos de Paraguay: inventario, ventas y POS web, con un modelo de suscripción por sucursal y sincronización offline. El backend operativo está pausado; esta página conserva el trabajo de ingeniería." },
-  "s00.p2": { en: "The backend recalculates weighted average cost, freezes price, cost and name in each sale line, and handles Guaraní as base with ARS/USD/BRL at each business’s rate. The historical demo dataset used <b>4,551 sales over 183 days</b>; these are test data, not customer adoption figures.", es: "El backend recalcula el costo promedio ponderado, congela precio, costo y nombre en cada línea de venta, y maneja guaraníes como base con ARS/USD/BRL a la tasa de cada negocio. El conjunto de demostración histórico usó <b>4.551 ventas en 183 días</b>; son datos de prueba, no cifras de adopción comercial." },
+  "s00.p1": { en: "I built Ryguasu for small retailers in Paraguay: product inventory, sales and a web POS, with a subscription model per branch and offline sync.", es: "Construí Ryguasu para comercios chicos de Paraguay: inventario, ventas y POS web, con un modelo de suscripción por sucursal y sincronización offline." },
+  "s00.p2": { en: "The backend recalculates weighted average cost, freezes price, cost and name in each sale line, and handles Guaraní as base with ARS/USD/BRL at each business’s rate. I validated the reports with a demo dataset of <b>4,551 sales over 183 days</b>.", es: "El backend recalcula el costo promedio ponderado, congela precio, costo y nombre en cada línea de venta, y maneja guaraníes como base con ARS/USD/BRL a la tasa de cada negocio. Validé los reportes con un conjunto de prueba de <b>4.551 ventas en 183 días</b>." },
   "s00.figAria": { en: "Enlarge the POS photo", es: "Ampliar la foto del POS" },
   "s00.figAlt": {
     en: "Ryguasu POS: quick-sale screen with a ticket loaded, total in Guaraníes and an offline indicator with queued sales",
     es: "POS de Ryguasu: pantalla de venta rápida con un ticket cargado, total en Guaraníes e indicador de sin conexión con ventas en cola"
   },
-  "s00.figTag": { en: "EXHIBIT A · historical POS screenshot", es: "ADJUNTO A · captura histórica del POS" },
+  "s00.figTag": { en: "EXHIBIT A · web POS", es: "ADJUNTO A · POS web" },
   "s00.figZoom": { en: "click to enlarge", es: "click para ampliar" },
   "s00.figCap": {
     en: 'A ticket with products by code and by weight (scale), total in Gs. — and top right, <b class="soft">"Offline — 3 sales queued"</b>: the till keeps selling without internet.',
@@ -68,7 +67,7 @@ window.SiteI18n.dict = {
   /* ===== intro fichas ===== */
   "intro.sheet": { en: "CARDS 01–07 · THREAT / DEFENSE", es: "FICHAS 01–07 · AMENAZA / DEFENSA" },
   "intro.title": { en: "Seven ways to break it", es: "Siete maneras de romperlo" },
-  "intro.lede": { en: "These seven cards document the engineering and its historical checks: each describes a <b class=\"tred\">threat</b>, the <b class=\"tok\">implemented defense</b> and how I tested it. They are retained as a case study while operations are paused.", es: "Estas siete fichas documentan la ingeniería y sus verificaciones históricas: cada una describe una <b class=\"tred\">amenaza</b>, la <b class=\"tok\">defensa implementada</b> y cómo la probé. Se conservan como caso técnico mientras la operación está pausada." },
+  "intro.lede": { en: "Seven engineering challenges: each card describes a <b class=\"tred\">threat</b>, the <b class=\"tok\">defense I implemented</b> and how I tested it.", es: "Siete desafíos de ingeniería: cada ficha describe una <b class=\"tred\">amenaza</b>, la <b class=\"tok\">defensa que implementé</b> y cómo la probé." },
 
   /* etiquetas compartidas de las fichas */
   "ficha.threat": { en: "Threat", es: "Amenaza" },
@@ -265,8 +264,8 @@ window.SiteI18n.dict = {
 
   /* ===== estado ===== */
   "estado.sheet": { en: "SHEET · PROJECT STATUS", es: "HOJA · ESTADO DEL PROYECTO" },
-  "estado.title": { en: "Paused operation, implemented work and pending items", es: "Operación pausada, trabajo implementado y pendientes" },
-  "estado.lede": { en: "The backend servers are shut down. The site and the case study remain available. The cards above preserve historical evidence; this status also includes the later code and documentation reviewed in November 2026.", es: "Los servidores del backend están dados de baja. El sitio y el caso técnico siguen disponibles. Las fichas anteriores conservan evidencia histórica; este estado incluye también el código y la documentación posteriores revisados en noviembre de 2026." },
+  "estado.title": { en: "Implemented work and next steps", es: "Trabajo implementado y próximos pasos" },
+  "estado.lede": { en: "Implemented capabilities and the issues to resolve before resuming operations, based on the code and documentation reviewed in November 2026.", es: "Capacidades implementadas y problemas por resolver antes de retomar la operación, según el código y la documentación revisados en noviembre de 2026." },
   "estado.col1.h": { en: "[x] Implemented", es: "[x] Implementado" },
   "estado.col1.li1": { en: "· Tenant isolation with PostgreSQL RLS", es: "· Aislamiento por negocio con PostgreSQL RLS" },
   "estado.col1.li2": { en: "· Idempotency and locks under a real race", es: "· Idempotencia y locks bajo carrera real" },
@@ -292,7 +291,7 @@ window.SiteI18n.dict = {
   /* ===== footer ===== */
   "footer.contacto": { en: "Contact", es: "Contacto" },
   "footer.p": { en: "If you're left with a question the cards don't answer, write me.", es: "Si te quedó una pregunta que las fichas no responden, escribime." },
-  "footer.small": { en: "Ryguasu is a proprietary project with operations paused. This case study preserves the engineering work and historical verification without publishing source code, credentials, internal URLs or customer data.", es: "Ryguasu es un proyecto propietario con la operación pausada. Este caso conserva el trabajo de ingeniería y las verificaciones históricas sin publicar código fuente, credenciales, URLs internas ni datos de clientes." },
+  "footer.small": { en: "Ryguasu is my own project. This case study presents the engineering without publishing source code, credentials, internal URLs or customer data.", es: "Ryguasu es un proyecto propio. Este caso presenta la ingeniería sin publicar código fuente, credenciales, URLs internas ni datos de clientes." },
   "footer.row1": { en: "Enrique Chyrnia · Backend &amp; Infrastructure", es: "Enrique Chyrnia · Backend e infraestructura" },
   "footer.back": { en: "← Back to home", es: "← Volver al inicio" }
 };

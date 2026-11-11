@@ -374,7 +374,7 @@
         <div class="herotxt">
           <h1 class="bname">Fil-Grama</h1>
           <p class="brole" data-i18n="hero.brole">Social media analytics for agencies. Instagram, Facebook and TikTok in one place, with the history the networks don't keep for you.</p>
-          <p class="project-status" role="note" data-i18n="hero.status"><b>Operations paused · November 2026.</b> Backend server shut down. The landing page, frontend and case study remain available; live capture is paused.</p>
+          <p class="project-status" role="note" data-i18n="hero.status"><b>Operations paused.</b> Backend server shut down; the landing page, frontend and case study remain available. Screenshots and test results document the July 2026 implementation.</p>
         </div>
         <div class="heroqua">
           <img src="assets/filgrama/marca/codorniz.png" alt="The blue quail, Fil-Grama's symbol" data-i18n-attr="alt:hero.quailAlt" loading="lazy" decoding="async">
@@ -382,7 +382,7 @@
         </div>
       </div>
 
-      <p class="note" style="margin:26px 0 0" data-i18n="hero.blead">I implemented a scheduled job to capture account metrics and keep an independent history for dashboards, account comparisons and PDF reports. This case explains that implementation; the job is not running while the backend is paused.</p>
+      <p class="note" style="margin:26px 0 0" data-i18n="hero.blead">I implemented scheduled metric capture and an independent account history to power dashboards, account comparisons and PDF reports.</p>
       <div class="rol">
         <b class="rl" data-i18n="hero.rolLabel">Role · Founder &amp; Developer</b>
         <p data-i18n="hero.rolP">I designed the data model, architecture and interfaces, wrote the backend and frontend, implemented the TikTok and Meta integrations, and deployed the infrastructure on Vultr and Cloudflare.</p>
@@ -392,9 +392,8 @@
         <span><b>14</b> <span data-i18n="hero.fact2">multi-tenant tables</span></span><i>|</i>
         <span><b>50</b> <span data-i18n="hero.fact3">screens designed</span></span><i>|</i>
         <span><b>3</b> <span data-i18n="hero.fact4">networks integrated</span></span><i>|</i>
-        <span class="hl" data-i18n="hero.fact5"><b>Operations paused</b> · case study available</span>
+        <span class="hl" data-i18n="hero.fact5"><b>End-to-end</b> product development</span>
       </div>
-      <p class="small" data-i18n="hero.evidenceDate">Implementation snapshot: July 2026. Counts, screenshots and test results below are historical.</p>
     </header>
 
     <!-- ============ 01 PROBLEMA + LA VENTANA ============ -->
@@ -594,11 +593,11 @@
     <section id="integraciones" data-screen-label="05 Integraciones">
       <div class="pgh"><span><img class="qmark" src="assets/filgrama/marca/codorniz.png" alt="" loading="lazy" decoding="async"><b>FIL-GRAMA.PRT</b></span><span data-i18n="s04.sheet">SHEET 05/10 · INTEGRATIONS</span><span>BLUEBAR · 132 COL</span></div>
       <h2 class="title"><span class="tn">05</span><span data-i18n="s04.title">TikTok and Meta: implementation and verification scope</span></h2>
-      <div class="stamprow"><span class="stamp amber" aria-hidden="true" data-i18n="s04.stamp">Historical checks</span></div>
-      <p class="lede" data-i18n="s04.lede">Both integrations have code and tests. Operations are paused; the notes below describe the recorded verification scope and do not claim current production approval or live access to third-party accounts.</p>
+      <div class="stamprow"><span class="stamp amber" aria-hidden="true" data-i18n="s04.stamp">OAuth integrations</span></div>
+      <p class="lede" data-i18n="s04.lede">I implemented both integrations, from authorization to metric capture. Their verification and approval scope is detailed below.</p>
       <div style="margin-top:26px">
-        <div class="logrow"><span class="lbl" data-i18n="s04.tiktok.lbl">TikTok — OAuth + metrics</span><span class="dots"></span><span class="st pend" data-i18n="s04.tiktok.st">[~] historical sandbox</span></div>
-        <p class="note" style="margin:0 0 26px" data-i18n="s04.tiktok.note">I implemented OAuth with PKCE, token refresh, metric capture and a QR-based connection flow. The recorded validation used sandbox environments. Operations are paused, and current approval for third-party accounts has not been verified.</p>
+        <div class="logrow"><span class="lbl" data-i18n="s04.tiktok.lbl">TikTok — OAuth + metrics</span><span class="dots"></span><span class="st pend" data-i18n="s04.tiktok.st">[~] tested in sandbox</span></div>
+        <p class="note" style="margin:0 0 26px" data-i18n="s04.tiktok.note">I implemented OAuth with PKCE, token refresh, metric capture and a QR-based connection flow, validated in sandbox environments. Production access to third-party accounts remains unverified.</p>
         <div class="logrow"><span class="lbl" data-i18n="s04.meta.lbl">Meta — Instagram / Facebook</span><span class="dots"></span><span class="st pend" data-i18n="s04.meta.st">[PEND] approval unverified</span></div>
         <p class="note" style="margin:0" data-i18n="s04.meta.note">OAuth and metric-reading code is implemented. The last recorded status had App Review pending and development use with test accounts. No current approval or live operation was verified in this update.</p>
       </div>
@@ -610,12 +609,12 @@
       <div class="pgh"><span><img class="qmark" src="assets/filgrama/marca/codorniz.png" alt="" loading="lazy" decoding="async"><b>FIL-GRAMA.PRT</b></span><span data-i18n="s05.sheet">SHEET 06/10 · STATUS</span><span>BLUEBAR · 132 COL</span></div>
       <h2 class="title"><span class="tn">06</span><span data-i18n="s05.title">Where it stands</span></h2>
       <div class="stamprow"><span class="stamp red" aria-hidden="true" data-i18n="s05.stamp">Operations paused</span></div>
-      <p class="lede" data-i18n="s05.lede">I shut down the backend server. The landing page and frontend remain published, but live capture, login and report generation depend on that backend. I am keeping the product design and implementation available as a technical case study.</p>
+      <p class="lede" data-i18n="s05.lede">The product includes account management, scheduled capture, dashboards and PDF reports. Resuming these features requires restoring the backend and checking the integrations.</p>
       <div class="card" style="margin-top:26px">
         <div class="ch" data-i18n="s05.cardHead">Status reviewed · November 2026</div>
         <div class="cb">
-          <div class="cr"><span class="m mid">[~]</span><span data-i18n="s05.chk1">Operations paused — backend server shut down.</span></div>
-          <div class="cr"><span class="m ok">[x]</span><span data-i18n="s05.chk2">OAuth integrations implemented; historical sandbox verification scope.</span></div>
+          <div class="cr"><span class="m mid">[~]</span><span data-i18n="s05.chk1">Backend hosting to restore before resuming the service.</span></div>
+          <div class="cr"><span class="m ok">[x]</span><span data-i18n="s05.chk2">OAuth integrations implemented and tested in sandbox.</span></div>
           <div class="cr"><span class="m mid">[~]</span><span data-i18n="s05.chk3">Meta approval not reverified; last record pending.</span></div>
           <div class="cr"><span class="m mid">[~]</span><span data-i18n="s05.chk4">PDF report generation implemented; backend required.</span></div>
           <div class="cr"><span class="m no">[ ]</span><span data-i18n="s05.chk5">Content publishing remains outside the verified scope.</span></div>
@@ -631,8 +630,8 @@
       <h2 class="title"><span class="tn">07</span><span data-i18n="s06.title">How I deployed it</span></h2>
       <div class="two">
         <div>
-          <p class="lede" data-i18n="s06.lede">I deployed <b>the backend on a Vultr VPS</b>, with Docker Compose, Caddy and PostgreSQL, and <b>the frontend on Cloudflare Pages</b>. The backend server is now shut down; the frontend remains published.</p>
-          <p class="note" style="margin-top:26px" data-i18n="s06.note">This section records the earlier infrastructure: a local Cloudflare tunnel for development and Cloudflare R2 for files. It does not describe an active backend, a running backup schedule or recurring costs verified today.</p>
+          <p class="lede" data-i18n="s06.lede">I deployed <b>the backend on a Vultr VPS</b>, with Docker Compose, Caddy and PostgreSQL, and <b>the frontend on Cloudflare Pages</b>.</p>
+          <p class="note" style="margin-top:26px" data-i18n="s06.note">I used a Cloudflare tunnel for local development, Cloudflare R2 for files and MinIO for local S3-compatible storage.</p>
         </div>
         <div>
           <div class="box"><b class="bt" data-i18n="s06.box1.bt">Previous backend deployment</b><span>VPS Vultr · Docker Compose · Caddy · PostgreSQL</span></div>
@@ -668,9 +667,9 @@
     <div class="tear" aria-hidden="true"></div>
     <section id="pantallas" data-screen-label="09 Producto">
       <div class="pgh"><span><img class="qmark" src="assets/filgrama/marca/codorniz.png" alt="" loading="lazy" decoding="async"><b>FIL-GRAMA.PRT</b></span><span data-i18n="s08.sheet">SHEET 09/10 · PRODUCT</span><span>BLUEBAR · 132 COL</span></div>
-      <h2 class="title"><span class="tn">09</span><span data-i18n="s08.title">Historical product screenshots</span></h2>
-      <div class="stamprow"><span class="stamp green" aria-hidden="true" data-i18n="s08.stamp">Historical screenshots</span></div>
-      <p class="lede" data-i18n="s08.lede">Screenshots from the implemented application before operations were paused: the client dashboard, post detail, account comparison and report generator. They document the product; they are not a live demo.</p>
+      <h2 class="title"><span class="tn">09</span><span data-i18n="s08.title">The product I built</span></h2>
+      <div class="stamprow"><span class="stamp green" aria-hidden="true" data-i18n="s08.stamp">Implemented application</span></div>
+      <p class="lede" data-i18n="s08.lede">The client dashboard, post detail, account comparison and PDF report generator: interfaces I designed and implemented for the application.</p>
       <div class="shots">
         <div class="fig">
           <img src="assets/filgrama/dashboard-cliente.jpg" alt="Client dashboard in Fil-Grama with reach, interactions, engagement and follower metrics" data-i18n-attr="alt:s08.fig1.alt" loading="lazy" decoding="async">
@@ -689,7 +688,7 @@
           <div class="cap" data-i18n="s08.fig4.cap"><b>Fig. 04</b> — Automated report: KPIs by network with the change against the previous period, exported to PDF or Markdown.</div>
         </div>
       </div>
-      <p class="small" style="margin-top:26px" data-i18n="s08.small">These screenshots used Oh My Bunny, my own venture, as a test account. The displayed figures belong to that historical test data, not to a current commercial customer or live service.</p>
+      <p class="small" style="margin-top:26px" data-i18n="s08.small">I used Oh My Bunny, my own venture, as the test account for these screenshots.</p>
     </section>
 
     <!-- ============ 10 STACK ============ -->
@@ -715,7 +714,7 @@
       <p style="max-width:60ch;margin:0" data-i18n="footer.p">Write me if you need backend, API integration or cloud infrastructure work.</p>
       <a class="mail" href="mailto:www.enririos@gmail.com">www.enririos@gmail.com</a>
         <a class="mail" href="https://www.linkedin.com/in/enrique-rios4/" target="_blank" rel="noopener">linkedin.com/in/enrique-rios4</a>
-      <p class="small" style="margin:26px 0 0;max-width:76ch" data-i18n="footer.small">Fil-Grama is my own project, with operations paused. The frontend, design walkthrough and engineering case study remain available. Screenshots and checks are historical; no live backend is offered here.</p>
+      <p class="small" style="margin:26px 0 0;max-width:76ch" data-i18n="footer.small">Fil-Grama is my own project: product design, backend, frontend and deployment. This case study includes the design walkthrough and implemented application.</p>
       <div class="foot-row">
         <span data-i18n="footer.row1">Enrique Chyrnia · Founder &amp; Developer</span>
         <a href="index.html" data-i18n="footer.back">← Back to home</a>

@@ -315,11 +315,11 @@
       <div class="hero-grid">
         <div>
           <h1 class="bname" data-snap="1">Ryguasu</h1>
-          <p class="project-status" role="note" data-snap="1" data-i18n="hero.status"><b>Operations paused · November 2026.</b> Backend servers shut down. The website and case study remain available; screenshots and checks are historical.</p>
+          <p class="project-status" role="note" data-snap="1" data-i18n="hero.status"><b>Operations paused.</b> Backend servers shut down; the website and case study remain available. Screenshots and verification results document the July 2026 implementation.</p>
           <p class="blead" data-snap="1" data-i18n="hero.blead">Ryguasu ("hen" in Guaraní) is an inventory, sales, and cash register system for the small retail of Paraguay: the minimarket, the corner store, the neighborhood butcher shop. Every business shares one backend and one database, and that forces you to take isolation seriously. On this page I don't list features: <b>I answer the questions I'd ask a system that keeps other people's money</b>.</p>
           <div class="rol" data-snap="1">
             <b class="rl" data-i18n="hero.rolLabel">Role · Backend &amp; infrastructure</b>
-            <p data-i18n="hero.rolP">I designed the data model and architecture, wrote the backend, tenant isolation and encrypted backups, and handled deployments and production checks while the service was running. My teammates built the original frontend and visual design on my API contracts.</p>
+            <p data-i18n="hero.rolP">I designed the data model and architecture, built the backend and frontend, implemented tenant isolation and encrypted backups, and handled infrastructure, deployments and production checks.</p>
           </div>
         </div>
         <div class="hero-side">
@@ -342,7 +342,6 @@
         <span><b>170+</b> <span data-i18n="hero.fact3">backend tests</span></span><i>|</i>
         <span><b>49</b> <span data-i18n="hero.fact4">decisions documented</span></span>
       </div>
-      <p class="small" data-i18n="hero.evidenceDate">Engineering snapshot: July 2026. These counts and test results are historical, not a fresh run.</p>
     </header>
 
     <!-- ============ 00 PRODUCTO ============ -->
@@ -352,15 +351,15 @@
       <h2 class="title"><span class="tn">00</span><span data-i18n="s00.title">First, the product</span></h2>
       <div class="two">
         <div>
-          <p class="lede" data-i18n="s00.p1">I built Ryguasu for small retailers in Paraguay: product inventory, sales and a web POS, with a subscription model per branch and offline sync. The operational backend is currently paused; this page preserves the engineering work.</p>
-          <p class="note" style="margin:26px 0 0" data-i18n="s00.p2">The backend recalculates weighted average cost, freezes price, cost and name in each sale line, and handles Guaraní as base with ARS/USD/BRL at each business’s rate. The historical demo dataset used <b>4,551 sales over 183 days</b>; these are test data, not customer adoption figures.</p>
+          <p class="lede" data-i18n="s00.p1">I built Ryguasu for small retailers in Paraguay: product inventory, sales and a web POS, with a subscription model per branch and offline sync.</p>
+          <p class="note" style="margin:26px 0 0" data-i18n="s00.p2">The backend recalculates weighted average cost, freezes price, cost and name in each sale line, and handles Guaraní as base with ARS/USD/BRL at each business’s rate. I validated the reports with a demo dataset of <b>4,551 sales over 183 days</b>.</p>
         </div>
         <figure class="photo-fig" data-snap="1">
           <div class="photo" id="posPhoto" role="button" tabindex="0" aria-label="Enlarge the POS photo" data-i18n-attr="aria-label:s00.figAria">
             <div class="tape" aria-hidden="true"></div>
             <img src="assets/ryguasu/pos-almacen-san-roque-2x.png" alt="Ryguasu POS: quick-sale screen with a ticket loaded, total in Guaraníes and an offline indicator with queued sales" data-i18n-attr="alt:s00.figAlt" loading="lazy">
             <div class="photo-meta">
-              <span class="tag" data-i18n="s00.figTag">EXHIBIT A · historical POS screenshot</span>
+              <span class="tag" data-i18n="s00.figTag">EXHIBIT A · web POS</span>
               <span class="zoom" data-i18n="s00.figZoom">click to enlarge</span>
             </div>
           </div>
@@ -386,7 +385,7 @@
     <section id="preguntas" style="padding:0 0 26px" data-screen-label="Intro preguntas">
       <div class="pgh"><span><b>RYGUASU.PRT</b></span><span data-i18n="intro.sheet">CARDS 01–07 · THREAT / DEFENSE</span><span>GREENBAR · 132 COL</span></div>
       <h2 class="title" data-i18n="intro.title">Seven ways to break it</h2>
-      <p style="margin:0 0 26px;max-width:74ch" data-i18n="intro.lede">These seven cards document the engineering and its historical checks: each describes a <b class="tred">threat</b>, the <b class="tok">implemented defense</b> and how I tested it. They are retained as a case study while operations are paused.</p>
+      <p style="margin:0 0 26px;max-width:74ch" data-i18n="intro.lede">Seven engineering challenges: each card describes a <b class="tred">threat</b>, the <b class="tok">defense I implemented</b> and how I tested it.</p>
     </section>
 
     <!-- ============ FICHA 01 — AISLAMIENTO ============ -->
@@ -617,8 +616,8 @@
     <div class="tear" aria-hidden="true"></div>
     <section id="estado" data-screen-label="Estado del proyecto">
       <div class="pgh"><span><b>RYGUASU.PRT</b></span><span data-i18n="estado.sheet">SHEET · PROJECT STATUS</span><span>GREENBAR · 132 COL</span></div>
-      <h2 class="title" data-i18n="estado.title">Paused operation, implemented work and pending items</h2>
-      <p class="note" style="margin:0 0 26px;max-width:74ch" data-i18n="estado.lede">The backend servers are shut down. The site and the case study remain available. The cards above preserve historical evidence; this status also includes the later code and documentation reviewed in November 2026.</p>
+      <h2 class="title" data-i18n="estado.title">Implemented work and next steps</h2>
+      <p class="note" style="margin:0 0 26px;max-width:74ch" data-i18n="estado.lede">Implemented capabilities and the issues to resolve before resuming operations, based on the code and documentation reviewed in November 2026.</p>
       <div class="status">
         <div class="scol">
           <div class="sh ok" data-i18n="estado.col1.h">[x] Implemented</div>
@@ -675,7 +674,7 @@
       <p style="max-width:60ch" data-i18n="footer.p">If you're left with a question the cards don't answer, write me.</p>
       <a class="mail" href="mailto:www.enririos@gmail.com">www.enririos@gmail.com</a>
         <a class="mail" href="https://www.linkedin.com/in/enrique-rios4/" target="_blank" rel="noopener">linkedin.com/in/enrique-rios4</a>
-      <p class="small" style="margin:26px 0 0;max-width:76ch" data-i18n="footer.small">Ryguasu is a proprietary project with operations paused. This case study preserves the engineering work and historical verification without publishing source code, credentials, internal URLs or customer data.</p>
+      <p class="small" style="margin:26px 0 0;max-width:76ch" data-i18n="footer.small">Ryguasu is my own project. This case study presents the engineering without publishing source code, credentials, internal URLs or customer data.</p>
       <div class="foot-row">
         <span data-i18n="footer.row1">Enrique Chyrnia · Backend &amp; Infrastructure</span>
         <a href="index.html" data-i18n="footer.back">← Back to home</a>

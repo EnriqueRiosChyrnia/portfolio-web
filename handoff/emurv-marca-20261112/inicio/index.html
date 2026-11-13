@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>EmuRV · Animación de inicio</title>
+  <link rel="stylesheet" href="inicio.css">
+  <script type="module" src="review.js"></script>
+</head>
+<body>
+  <header class="topbar"><a href="../">← Marca de EmuRV</a><span>Opción A / Paso</span></header>
+  <main>
+    <header class="heading"><div><p class="eyebrow">Marca / A · Paso</p><h1>Inicio de EmuRV</h1></div><p>La R se traza, la V se une y aparece el nombre. Debajo queda tu crédito completo.</p></header>
+    <div class="appearance"><fieldset class="segmented"><legend class="sr-only">Fondo de la animación</legend><label><input type="radio" name="theme" value="dark" checked><span>Oscuro</span></label><label><input type="radio" name="theme" value="paper"><span>Papel</span></label></fieldset><label class="reduced"><input id="reduce" type="checkbox">Reducir movimiento</label></div>
+    <section class="preview" aria-label="Reproductor de la animación de EmuRV">
+      <div class="stage-wrap" data-theme="dark"><div id="stage" class="stage"><div class="fallback"><img src="../simbolos/a-paso.svg" alt="EmuRV"><p>Creado por<br>Enrique Emmanuel Rios Chyrnia</p></div></div><button id="skip" type="button" class="skip">Omitir intro</button></div>
+      <div class="transport"><div class="actions"><button id="replay" type="button">↻ Repetir</button><button id="pause" type="button">Pausar</button><button id="open" type="button" class="primary">Simular apertura ↗</button></div><span id="time" class="time" aria-hidden="true">0,0 / 5,4 s</span></div>
+      <label class="timeline-label" for="timeline">Recorrer la animación</label><input id="timeline" type="range" min="0" max="5400" step="10" value="0" aria-valuetext="0 segundos">
+      <div class="chapters" aria-label="Momentos de la animación"><button type="button" data-time="1000">01 <span>Trazo</span></button><button type="button" data-time="2000">02 <span>Unión</span></button><button type="button" data-time="3050">03 <span>Nombre</span></button><button type="button" data-time="4500">04 <span>Autor</span></button></div>
+      <p id="notice" class="notice" role="status">La animación se reproduce una vez. Podés repetirla o recorrer sus momentos.</p>
+    </section>
+    <div class="notes"><p>La secuencia completa dura 5,4 segundos y se puede omitir desde el comienzo. «Simular apertura» la muestra sin los controles de revisión.</p><p>Esta propuesta es para abrir EmuRV. Todavía no está integrada en la aplicación; el botón Ejecutar de tus programas conserva su comportamiento.</p></div>
+    <footer><a href="animacion-emurv.gif">Ver animación en GIF</a><a href="animacion-emurv.mp4">Video MP4</a><a href="README.md">Diseño y archivos</a><span>Creado por Enrique Emmanuel Rios Chyrnia</span></footer>
+  </main>
+  <dialog id="startup-dialog" aria-label="Simulación de la pantalla de inicio de EmuRV"><div class="simulation" data-theme="dark"><div id="simulation-stage" class="stage"></div><button id="simulation-skip" type="button" class="skip" autofocus>Omitir intro · Esc</button></div></dialog>
+</body>
+</html>

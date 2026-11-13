@@ -59,7 +59,7 @@ Hecho verificado · confianza alta:
 
 La auditoría de los logotipos conserva advertencias por los ángulos de los glifos originales de Bricolage Grotesque en B; no se alteraron para ajustarlos a una cuadrícula geométrica. También señala la longitud de A/B y la precisión de las transformaciones tipográficas. Se incluyen símbolos separados; las versiones apiladas se prepararán para la opción elegida. La R dibujada de D recibió un último ajuste de diagonal a 60° y se regeneraron los SVG y las láminas.
 
-Pendiente: la elección del titular y el ajuste de la dirección elegida. Los símbolos son conceptos; no se entrega todavía un set definitivo de iconos ni una búsqueda de marcas registradas. La implementación en el portafolio, la app o la demo queda para después de la elección.
+Hecho verificado · confianza alta: Enrique eligió A / Paso el 12/11/2026 y pidió una animación de la marca, con «Creado por Enrique Emmanuel Rios Chyrnia» debajo. La animación y el reproductor están en `inicio/`; su alcance y comprobaciones se registran en `inicio/README.md`. Las otras propuestas se conservan como antecedentes. Todavía no se entrega un set definitivo de iconos ni una búsqueda de marcas registradas. La aplicación de escritorio y el caso público conservan su implementación anterior.
 
 ## Reconstrucción
 

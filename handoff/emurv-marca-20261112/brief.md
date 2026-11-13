@@ -29,4 +29,4 @@ Puntuación de diseño propia, no medición objetiva: claridad / distinción / s
 
 Cuatro conceptos en SVG, con símbolo y nombre; comparación PNG; comparador local con el hero real del portafolio; una ilustración de portada elaborada con Canvas Design y la marca actual. Se revisan tamaño, color, una tinta y fondo oscuro. Las figuras pequeñas son pruebas de concepto, no un paquete definitivo de iconos.
 
-El logotipo seleccionado podrá recibir ajuste óptico final, variantes horizontal y apilada, iconos y una guía de uso. Todavía no hay una dirección aprobada. No se reemplaza el logo de la app, la demo ni el caso de estudio en esta ronda.
+Hecho verificado · confianza alta: después de esta exploración, Enrique eligió A / Paso y pidió una animación con su crédito completo. La entrega se continúa en `inicio/`; las otras tres opciones se conservan como antecedentes. No se reemplaza el logo de la app, la demo ni el caso de estudio en esta ronda.

@@ -1,12 +1,13 @@
-import { applyFrame, renderFrame, DURATION } from './scene.js';
+import { applyFrame, renderFrame, DURATION, VARIANTS } from './scene.js';
 
 let instance=0;
 
 /** Reproductor autónomo. No ensambla programas ni consulta el backend. */
 export class EmuRVIntro {
-  constructor(container, {theme='dark', reducedMotion=false, onUpdate=()=>{}, onComplete=()=>{}}={}) {
+  constructor(container, {theme='dark', variant='trazo', reducedMotion=false, onUpdate=()=>{}, onComplete=()=>{}}={}) {
     this.container=container;
     this.theme=theme;
+    this.variant=VARIANTS[variant]?variant:'trazo';
     this.reducedMotion=reducedMotion;
     this.onUpdate=onUpdate;
     this.onComplete=onComplete;
@@ -27,7 +28,7 @@ export class EmuRVIntro {
     this.resize.observe(container);
   }
   isReduced(){return this.reducedMotion||this.media.matches;}
-  options(){return {theme:this.theme,portrait:this.portrait,id:this.id};}
+  options(){return {theme:this.theme,variant:this.variant,portrait:this.portrait,id:this.id};}
   mount(){
     this.container.innerHTML=renderFrame(this.time,this.options());
     this.nodes=new Map([...this.container.querySelectorAll('[data-node]')].map(node=>[node.dataset.node,node]));
@@ -62,6 +63,7 @@ export class EmuRVIntro {
     this.onComplete({reason,time:DURATION});
   }
   setTheme(theme){this.theme=theme==='paper'?'paper':'dark';this.mount();}
+  setVariant(variant){this.pause();this.variant=VARIANTS[variant]?variant:'trazo';this.mount();}
   setReducedMotion(reduced){this.reducedMotion=Boolean(reduced);if(this.isReduced())this.finish('reduced-motion');else this.paint();}
   destroy(){this.stopClock();this.resize.disconnect();this.media.removeEventListener('change',this.handlePreference);document.removeEventListener('visibilitychange',this.handleVisibility);this.container.replaceChildren();}
 }

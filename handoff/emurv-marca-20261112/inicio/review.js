@@ -1,5 +1,5 @@
 import { EmuRVIntro } from './player.js';
-import { DURATION } from './scene.js';
+import { VARIANTS } from './scene.js';
 
 const stage=document.getElementById('stage');
 const timeline=document.getElementById('timeline');
@@ -10,9 +10,10 @@ const notice=document.getElementById('notice');
 const params=new URLSearchParams(location.search);
 const initialTheme=params.get('theme')==='paper'?'paper':'dark';
 let theme=initialTheme;
+let variant=VARIANTS[params.get('variant')]?params.get('variant'):'trazo';
 
 const intro=new EmuRVIntro(stage,{
-  theme,
+  theme,variant,
   onUpdate(state){
     timeline.value=state.time;
     const seconds=(state.time/1000).toFixed(1).replace('.',',');
@@ -29,9 +30,27 @@ const intro=new EmuRVIntro(stage,{
 });
 
 function remember(){
-  const next=new URLSearchParams({theme,t:Math.round(intro.time)});
+  const next=new URLSearchParams({theme,variant,t:Math.round(intro.time)});
   history.replaceState(null,'','?'+next);
 }
+function updateVariantUI(){
+  const selected=VARIANTS[variant];
+  document.querySelector(`input[name="variant"][value="${variant}"]`).checked=true;
+  document.getElementById('concept-description').textContent=selected.description;
+  document.querySelectorAll('[data-time] span').forEach((span,i)=>{span.textContent=selected.phases[i];});
+  const prefix=variant==='trazo'?'animacion-emurv':`animacion-${variant}`;
+  document.getElementById('gif-link').href=prefix+'.gif';
+  document.getElementById('video-link').href=prefix+'.mp4';
+}
+document.querySelectorAll('input[name="variant"]').forEach(input=>input.addEventListener('change',()=>{
+  variant=input.value;
+  intro.setVariant(variant);
+  updateVariantUI();
+  notice.textContent='La animación se reproduce una vez.';
+  intro.replay();
+  history.replaceState(null,'','?'+new URLSearchParams({theme,variant}));
+}));
+updateVariantUI();
 document.querySelector(`input[name="theme"][value="${theme}"]`).checked=true;
 document.querySelector('.stage-wrap').dataset.theme=theme;
 document.getElementById('replay').addEventListener('click',()=>{notice.textContent='La animación se reproduce una vez.';intro.replay();});
@@ -67,7 +86,7 @@ open.addEventListener('click',()=>{
   dialog.querySelector('.simulation').dataset.theme=theme;
   dialog.showModal();
   simulation=new EmuRVIntro(document.getElementById('simulation-stage'),{
-    theme,reducedMotion:reduce.checked,
+    theme,variant,reducedMotion:reduce.checked,
     onComplete({reason}){if(reason!=='reduced-motion')closeSimulation();}
   });
   simulation.play();

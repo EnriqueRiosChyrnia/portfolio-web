@@ -10,9 +10,27 @@ Inferencia · confianza moderada: se interpretó «cuando se ejecuta el programa
 
 El reproductor permite repetir, pausar, recorrer cuatro momentos y elegir fondo oscuro o papel. «Simular apertura» abre una pantalla de inicio sin controles de edición y la cierra al terminar. Se puede omitir con el botón o Escape; el foco vuelve al control que abrió la simulación.
 
+## Tres alternativas · 13/11/2026
+
+Hecho verificado · confianza alta: a pedido de Enrique se sumaron dos alternativas sobre el mismo logo A y crédito. Las tres se eligen directamente sobre el reproductor; la variante, el fondo y el momento de revisión quedan en la URL.
+
+| Alternativa | Movimiento de entrada | Enlace |
+|---|---|---|
+| 1 · Trazo | Contornos, relleno y unión de las letras; primera propuesta | `?variant=trazo` |
+| 2 · Ensamble | Tres secciones de la R y la V llegan de distintas direcciones, con un pequeño asentamiento; las letras del nombre se reúnen | `?variant=ensamble` |
+| 3 · Cursor | Un cursor revela el monograma de izquierda a derecha y otro barrido descubre el nombre | `?variant=cursor` |
+
+Las tres duran 5,4 s, conservan fondo oscuro/papel, composición móvil, omisión y movimiento reducido. Su estado final oscuro coincide píxel por píxel. La primera animación se comparó antes/después en 0, 600, 1950, 2900 y 5400 ms: los cinco renders coinciden. No se sustituyeron sus archivos GIF/MP4.
+
+Los nuevos archivos son `animacion-ensamble.gif/.mp4`, `animacion-cursor.gif/.mp4`, `secuencia-ensamble.png` y `secuencia-cursor.png`. Los cuadros de revisión se guardan en `pruebas/ensamble/` y `pruebas/cursor/`.
+
+Hecho verificado · confianza alta: se probaron selección, fases, enlaces de descarga, persistencia de Cursor al recargar, fondo papel, omisión y movimiento reducido. La simulación recibió las cuatro piezas de Ensamble y no produjo IDs duplicados. El comparador se revisó a 390 y 1200 px CSS, sin desbordes horizontales y sin errores de consola en los recorridos probados. Capturas: `pruebas/comparador-movil-20261113.jpg` y `pruebas/comparador-escritorio-20261113.jpg`.
+
+La guía [sonido-elevenlabs.md](sonido-elevenlabs.md) contiene un prompt por variante, tres efectos separados opcionales y parámetros de SFX v3 verificados contra documentación oficial el 13/11/2026. Cada prompt incluye su duración y cumple el límite de 450 caracteres indicado por la guía de producto. Todavía no se generó ni se integró audio.
+
 El SVG y su secuencia son funcionales en el navegador. Todavía no están conectados al arranque de Tauri ni se modificó la aplicación de escritorio. No se publicó la propuesta ni se cambió el CV aprobado.
 
-## Movimiento
+## Movimiento de la primera propuesta
 
 Opinión · confianza alta: conviene construir la entrada desde los contornos del monograma elegido y permitir omitirla desde el comienzo. La duración propuesta es 5,4 segundos. Una versión más breve para aperturas posteriores puede conservar la resolución del logo sin repetir todo el trazado; todavía no se implementó esa política.
 
@@ -75,3 +93,5 @@ DYLD_FALLBACK_LIBRARY_PATH=/opt/homebrew/lib /private/tmp/emurv-motion-render/bi
 ```
 
 Ese entorno temporal se puede recrear; no es una dependencia del reproductor ni de la aplicación.
+
+Para exportar una alternativa, agregar `--variant ensamble` o `--variant cursor` al comando de exportación. Sin ese argumento se reconstruye Trazo.

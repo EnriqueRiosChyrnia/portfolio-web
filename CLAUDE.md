@@ -667,3 +667,7 @@ Hecho verificado · confianza alta: el titular autorizó instalar y usar Logo De
 ## Opción A elegida y animación de inicio ·12/11/2026
 
 Hecho verificado · confianza alta: Enrique eligió A / Paso y pidió la animación con el crédito exacto «Creado por Enrique Emmanuel Rios Chyrnia». Revisión y fuentes en `handoff/emurv-marca-20261112/inicio/`, enlazada desde la galería de marca. Secuencia SVG de 5,4 s con trazado, relleno, unión, nombre y autor; dos fondos, pausa, búsqueda temporal, omisión y movimiento reducido. Incluye GIF, MP4 y lámina de momentos. Inferencia comunicada: se trata de abrir EmuRV, no de cada pulsación de Ejecutar. Sigue como propuesta funcional local; no se editó ni instaló la app de Tauri y no se publicó el portafolio. Consultar `inicio/README.md` antes de integrar, especialmente la coordinación con el estado listo/error de la app.
+
+## Alternativas de animación y sonido ·13/11/2026
+
+Hecho verificado · confianza alta: el usuario pidió dos alternativas más y prompts de ElevenLabs con duración. La misma entrada `handoff/emurv-marca-20261112/inicio/` permite elegir Trazo, Ensamble y Cursor. Se conserva A, el crédito, la duración de 5,4 s y el cierre; se agregan GIF/MP4 y láminas de las dos nuevas. Prompts y referencias oficiales de SFX v3 en `inicio/sonido-elevenlabs.md`. La influencia de 65 % es una sugerencia propia; las marcas temporales no garantizan sincronía exacta. Sin generación ni integración de audio y sin cambios a Tauri ni publicación.

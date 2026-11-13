@@ -98,5 +98,10 @@
     "archivo": "marca/emurv-logotipo.svg",
     "fuente": "handoff/emurv-marca-20261112/logotipos/a-paso-nombre.svg",
     "sha256": "8e6bb9b2b895bd73b9f5b285f17b9a393a54114b2021594605151c431a63d022"
+  },
+  {
+    "archivo": "marca/emurv-icono-app.svg",
+    "fuente": "EmuRV-TFG, adaptación del isotipo A para icono de escritorio",
+    "sha256": "2fb1683c74de1f54f86403e340fa646ef7d702be529a4d410e07171af5501949"
   }
 ]

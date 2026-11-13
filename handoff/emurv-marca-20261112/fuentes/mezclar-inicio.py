@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Une las exportaciones visuales con los MP3 confirmados por Enrique."""
+"""Une las exportaciones visuales con sus pistas vigentes."""
 import json
 import subprocess
 from pathlib import Path
@@ -8,7 +8,7 @@ ROOT=Path(__file__).resolve().parents[1]/'inicio'
 VOLUME=.65
 for variant in ['trazo','ensamble','cursor']:
     prefix='animacion-emurv' if variant=='trazo' else f'animacion-{variant}'
-    audio=ROOT/'audio'/f'{variant}.mp3'
+    audio=ROOT/'audio'/('ensamble-industrial.wav' if variant=='ensamble' else f'{variant}.mp3')
     info=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','json',str(audio)]))
     if abs(float(info['format']['duration'])-5.4)>.05:
         raise ValueError(f'Revisar duración de {audio.name} antes de mezclar.')

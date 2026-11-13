@@ -4,6 +4,8 @@ export const DURATION=base.DURATION, CREDIT=base.CREDIT;
 export const VARIANTS={...base.VARIANTS,ensamble:{...base.VARIANTS.ensamble,description:'Seis piezas de cortes rectos se deslizan por sus guías y encajan. Cada contacto tiene su propio efecto mecánico.'}};
 export const phaseAt=base.phaseAt;
 const contacts=[850,1180,1510,1840,2170,2500];
+const clamp=v=>Math.max(0,Math.min(1,v));
+const smooth=v=>{v=clamp(v);return v*v*(3-2*v);};
 const offsets=[[-145,0],[145,0],[-100,-100],[110,110],[-110,110],[75,-150]];
 export function frameAt(time,options={}){
  const s=base.frameAt(time,options);
@@ -16,6 +18,12 @@ export function frameAt(time,options={}){
   const travel=1-(p*p*(3-2*p));
   s.plan['industrial'+i]={opacity:p>0&&s.time<2600?1:0,transform:`translate(${offsets[i][0]*travel} ${offsets[i][1]*travel})`};
  }
+ // V: guided approach, alignment hold, then a short press-fit stroke.
+ const approach=smooth((s.time-1800)/480),press=smooth((s.time-2390)/110);
+ const distance=s.time<2280?1-approach*(1-0.047):s.time<2390?0.047:0.047*(1-press);
+ s.plan.industrial5.transform=`translate(${75*distance} ${-150*distance}) rotate(${s.time<2390?2.5*(1-approach):0} 163 196)`;
+ s.plan.coupling={opacity:smooth((s.time-2120)/110)*(1-smooth((s.time-2500)/140))};
+ s.plan.contactFlash={opacity:smooth((s.time-2480)/20)*(1-smooth((s.time-2500)/120))};
  return s;
 }
 export function renderFrame(time,options={}){
@@ -32,7 +40,8 @@ export function renderFrame(time,options={}){
   const v=s.plan['industrial'+i];
   pieces+=`<g data-node="industrial${i}" opacity="${v.opacity}" transform="${v.transform}"><g ${i<5?`clip-path="url(#${id}-industrial${i})"`:''}><path d="${d}" fill="${i<5?s.purple:s.secondary}" fill-rule="evenodd"/></g></g>`;
  }
- const layer=`<defs>${defs}</defs><g data-node="industrialMark" transform="${s.plan.mark.transform}"><g transform="translate(-6 0)">${pieces}</g></g>`;
+ const coupling=`<g data-node="coupling" opacity="${s.plan.coupling.opacity}" fill="none" stroke="${s.secondary}" stroke-width="1.2"><path d="M140 173l5 3 -2 5 5 3 -2 5 5 3 -2 5 5 3"/><path d="M153 173l5 3 -2 5 5 3 -2 5 5 3"/></g><g data-node="contactFlash" opacity="${s.plan.contactFlash.opacity}" fill="none" stroke="${s.secondary}" stroke-width="1.5"><path d="M132 195h-12 M164 217v10 M175 180l8 -8"/></g>`;
+ const layer=`<defs>${defs}</defs><g data-node="industrialMark" transform="${s.plan.mark.transform}"><g transform="translate(-6 0)">${pieces}${coupling}</g></g>`;
  s.plan.industrialMark={transform:s.plan.mark.transform};
  return svg.replace('</svg>',layer+'</svg>');
 }

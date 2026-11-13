@@ -1,5 +1,5 @@
-import { applyFrame, renderFrame, DURATION, VARIANTS } from './scene.js?v=industrial-1';
-import { IntroAudio, SOUNDTRACKS, DEFAULT_VOLUME } from './audio.js?v=20261113-industrial-1';
+import { applyFrame, renderFrame, DURATION, VARIANTS } from './scene.js?v=encastre-2';
+import { IntroAudio, SOUNDTRACKS, DEFAULT_VOLUME } from './audio.js?v=20261113-encastre-2';
 
 let instance=0;
 

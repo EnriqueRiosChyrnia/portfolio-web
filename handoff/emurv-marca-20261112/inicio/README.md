@@ -131,3 +131,7 @@ Ensamble ahora utiliza cinco recortes diagonales de la R y la V, con movimiento 
 Fuentes reproducibles: `fuentes/montar-industrial.py` prepara la mezcla a partir de las copias, `fuentes/exportar-inicio.py --variant ensamble` exporta los cuadros. La nueva pista es `audio/ensamble-industrial.wav`. Al reconstruir el MP4 con sonido debe utilizarse esta pista, no el antiguo audio completo de Ensamble.
 
 En navegador se comprobaron seis piezas y su contenedor, reproducción de la nueva pista, pausa conjunta y ausencia de errores de consola. La muestra observada fue audio 1,487 s frente a deslizador 1,480 s. Captura: `pruebas/industrial-20261113.jpg`. Sigue como revisión local, sin integración ni instalación en Tauri.
+
+## Encastre de la V ·13/11/2026
+
+Hecho verificado · confianza alta: se agregó acercamiento guiado de la V, alineación detenida entre 2,28 y 2,39 s y presión corta hasta el contacto de 2,50 s. Un perfil dentado transitorio y pequeñas marcas de presión señalan la unión; desaparecen antes del estado final. Se conserva el sonido de cierre ubicado en 2,50 s y el logo completo. Se verificaron por código la posición constante durante la pausa y desplazamiento cero al contacto; en navegador el perfil aparece, la secuencia termina y no registra errores de consola. Captura en `pruebas/encastre-20261113.jpg`. GIF y MP4 regenerados, sin publicar ni modificar Tauri.

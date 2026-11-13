@@ -679,3 +679,7 @@ Hecho verificado · confianza alta: Enrique prefiere provisionalmente Ensamble y
 ## Ensamble mecánico ·13/11/2026
 
 Enrique rechazó el carácter suave y pidió maquinaria/ingeniería con sonidos individuales. Se montaron cuatro efectos cortos de Descargas y seis contactos compartidos con la nueva animación rígida de cortes diagonales. Registro y reconstrucción en `handoff/emurv-marca-20261112/inicio/README.md`. Comparador mantiene la entrada y ofrece los MP4 anteriores como referencia. Sin Tauri ni publicación.
+
+## Paquete reutilizable de EmuRV ·13/11/2026
+
+El usuario aprobó el encastre y pidió guardar animación, alternativas y sonidos renombrados en el proyecto del CV. Exportaciones reunidas en `recursos/emurv/`, con README y manifiesto SHA-256. Los efectos tienen nombres descriptivos; fuentes editables y reproductor siguen en el paquete canónico `handoff/emurv-marca-20261112/`. No se descartaron alternativas ni se modificaron originales de Descargas. ZIP de entrega generado fuera del repositorio, en la carpeta CV. Sin publicación ni cambios al CV aprobado.

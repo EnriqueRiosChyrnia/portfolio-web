@@ -690,3 +690,10 @@ El usuario aprobó el encastre y pidió guardar animación, alternativas y sonid
 En la rama de revisión, `emurv.html` usa el imagotipo A / Paso conservado en `recursos/emurv/marca/`. El descriptor es «Entorno educativo RISC-V» en español y «RISC-V learning environment» en inglés. El hero conserva la autoría y las cifras técnicas. El papel continuo, las perforaciones y la grilla de 26 px siguen vigentes; el escritorio usa tinta `#262A20`, la barra `#151612` y las bandas toman el púrpura `#7A5FD8`. Para texto y controles sobre papel se usa `#6041B5` por contraste.
 
 La vista opcional de la animación usa el MP4 aprobado de Ensamble mecánico (5,4 s). Se abre con `details`/`summary`, reproduce únicamente mediante los controles nativos y pausa al cerrar. No hay reproducción automática, tampoco cuando se prefiere movimiento reducido. El póster estático está en `assets/emurv/intro-poster.svg`. El paquete original de recursos se conserva sin cambios. Traducciones EN/ES sincronizadas; sintaxis, claves y 16 recursos HTTP comprobados. Revisión visual en navegador pendiente en esta entrega. Sin publicación ni integración a `dev` del CV.
+
+
+### Caché y marca de la demo ·13/11/2026
+
+La revisión en navegador detectó un diccionario anterior en caché. El caso carga `core.js`, `emurv.dict.js` y el iframe de la demo con `?v=marca-20261113-2` para sincronizar esta entrega. Si se vuelven a cambiar esos recursos, actualizar su versión en la página.
+
+La demo conserva su intérprete y los mismos límites. El toolbar, Acerca de y la miniatura inicial usan A / Paso; el tema Educativo usa fondo `#151612`, panel `#20211c`, texto `#F7F4E6` y secundario `#AAA99B`. Las demás variantes de tema siguen disponibles. Se comprobó que los scripts del template son idénticos al original salvo los valores de color de `TEMA_BASE`; sintaxis del script y claves EN/ES correctas.

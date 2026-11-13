@@ -1,7 +1,7 @@
 export const DEFAULT_VOLUME=0.65;
 export const SOUNDTRACKS={
   trazo:new URL('./audio/trazo.mp3',import.meta.url).href,
-  ensamble:new URL('./audio/ensamble.mp3',import.meta.url).href,
+  ensamble:new URL('./audio/ensamble-industrial.wav',import.meta.url).href,
   cursor:new URL('./audio/cursor.mp3',import.meta.url).href
 };
 

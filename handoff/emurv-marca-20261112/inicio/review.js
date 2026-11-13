@@ -1,6 +1,6 @@
-import { EmuRVIntro } from './player.js?v=20261113-audio';
-import { VARIANTS } from './scene.js';
-import { DEFAULT_VOLUME, SOUNDTRACKS } from './audio.js?v=20261113-audio';
+import { EmuRVIntro } from './player.js?v=20261113-industrial-1';
+import { VARIANTS } from './scene.js?v=industrial-1';
+import { DEFAULT_VOLUME, SOUNDTRACKS } from './audio.js?v=20261113-industrial-1';
 
 const stage=document.getElementById('stage');
 const timeline=document.getElementById('timeline');

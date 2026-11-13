@@ -675,3 +675,7 @@ Hecho verificado · confianza alta: el usuario pidió dos alternativas más y pr
 ## Audio de las animaciones ·13/11/2026
 
 Hecho verificado · confianza alta: Enrique prefiere provisionalmente Ensamble y confirmó la correspondencia de los tres MP3 de Descargas: #1 a Trazo, #4 a Ensamble, #3 a Cursor. Copias exactas en `handoff/emurv-marca-20261112/inicio/audio/`, con hashes y origen. Reproductor con sonido, volumen y coordinación del tiempo de audio con los cuadros SVG; inicio mediante gesto del usuario, pausa/seek/omisión y control de solapamiento con la simulación. Ensamble queda predeterminada sin query de variante. Se agregan tres MP4 con AAC estéreo, conservando los videos mudos, GIF y originales de Descargas. Fuentes y alcance en `inicio/README.md`; reconstrucción de mezcla en `fuentes/mezclar-inicio.py`. No se editó ni instaló Tauri ni se publicó el portafolio.
+
+## Ensamble mecánico ·13/11/2026
+
+Enrique rechazó el carácter suave y pidió maquinaria/ingeniería con sonidos individuales. Se montaron cuatro efectos cortos de Descargas y seis contactos compartidos con la nueva animación rígida de cortes diagonales. Registro y reconstrucción en `handoff/emurv-marca-20261112/inicio/README.md`. Comparador mantiene la entrada y ofrece los MP4 anteriores como referencia. Sin Tauri ni publicación.

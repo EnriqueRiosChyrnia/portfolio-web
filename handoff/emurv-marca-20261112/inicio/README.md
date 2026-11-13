@@ -121,3 +121,13 @@ DYLD_FALLBACK_LIBRARY_PATH=/opt/homebrew/lib /private/tmp/emurv-motion-render/bi
 Ese entorno temporal se puede recrear; no es una dependencia del reproductor ni de la aplicación.
 
 Para exportar una alternativa, agregar `--variant ensamble` o `--variant cursor` al comando de exportación. Sin ese argumento se reconstruye Trazo.
+
+## Ensamble mecánico por piezas ·13/11/2026
+
+Hecho verificado · confianza alta: se importaron los cuatro efectos de Descargas, asociados por sus duraciones únicas de 0,7/0,3/0,5/0,9 s a desplazamiento, encaje pequeño, encaje grande y cierre. Los originales se conservaron; copias en `audio/piezas/`. Se construyó una mezcla de 5,4 s con seis contactos en 0,85; 1,18; 1,51; 1,84; 2,17 y 2,50 s. Cada desplazamiento comienza 0,7 s antes del contacto; se reutilizan los encajes y se reserva el cierre para la última pieza. El montaje tiene fundidos cortos y limitación de pico. Los acentos se colocan en los contactos nominales; no se afirma que la percepción auditiva de cada transitorio haya sido validada por escucha.
+
+Ensamble ahora utiliza cinco recortes diagonales de la R y la V, con movimiento recto y frenado sin rebote. Desde 2,6 s se resuelve el símbolo completo para eliminar las juntas de rasterizado. El crédito se conserva. `scene-base.js` mantiene las otras animaciones y la construcción anterior; `scene.js` añade la variante mecánica. Se conservaron los MP4 anteriores con sufijo `-anterior`.
+
+Fuentes reproducibles: `fuentes/montar-industrial.py` prepara la mezcla a partir de las copias, `fuentes/exportar-inicio.py --variant ensamble` exporta los cuadros. La nueva pista es `audio/ensamble-industrial.wav`. Al reconstruir el MP4 con sonido debe utilizarse esta pista, no el antiguo audio completo de Ensamble.
+
+En navegador se comprobaron seis piezas y su contenedor, reproducción de la nueva pista, pausa conjunta y ausencia de errores de consola. La muestra observada fue audio 1,487 s frente a deslizador 1,480 s. Captura: `pruebas/industrial-20261113.jpg`. Sigue como revisión local, sin integración ni instalación en Tauri.

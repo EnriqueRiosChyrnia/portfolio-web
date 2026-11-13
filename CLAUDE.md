@@ -697,3 +697,7 @@ La vista opcional de la animación usa el MP4 aprobado de Ensamble mecánico (5,
 La revisión en navegador detectó un diccionario anterior en caché. El caso carga `core.js`, `emurv.dict.js` y el iframe de la demo con `?v=marca-20261113-2` para sincronizar esta entrega. Si se vuelven a cambiar esos recursos, actualizar su versión en la página.
 
 La demo conserva su intérprete y los mismos límites. El toolbar, Acerca de y la miniatura inicial usan A / Paso; el tema Educativo usa fondo `#151612`, panel `#20211c`, texto `#F7F4E6` y secundario `#AAA99B`. Las demás variantes de tema siguen disponibles. Se comprobó que los scripts del template son idénticos al original salvo los valores de color de `TEMA_BASE`; sintaxis del script y claves EN/ES correctas.
+
+## Presentación automática de EmuRV ·13/11/2026
+
+El usuario retiró el bloque desplegable del video. Al abrir `emurv.html` se reproduce Ensamble mecánico a pantalla completa y al terminar aparece el caso. `assets/emurv/inicio-pagina.js` reutiliza el reproductor SVG y audio canónicos del handoff. El sonido se intenta automáticamente; si el navegador lo bloquea, la animación continúa sin sonido. Movimiento reducido muestra el contenido directamente. Escape, errores y un límite de tiempo liberan la página; no hay botón de omisión ni reproductor permanente. La versión de recursos pasa a `inicio-20261113-3`. Se conserva la rama de revisión sin publicar ni integrar a dev del CV.

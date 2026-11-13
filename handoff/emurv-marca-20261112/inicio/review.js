@@ -1,5 +1,6 @@
-import { EmuRVIntro } from './player.js';
+import { EmuRVIntro } from './player.js?v=20261113-audio';
 import { VARIANTS } from './scene.js';
+import { DEFAULT_VOLUME, SOUNDTRACKS } from './audio.js?v=20261113-audio';
 
 const stage=document.getElementById('stage');
 const timeline=document.getElementById('timeline');
@@ -7,13 +8,21 @@ const time=document.getElementById('time');
 const pause=document.getElementById('pause');
 const reduce=document.getElementById('reduce');
 const notice=document.getElementById('notice');
+const sound=document.getElementById('sound');
+const volume=document.getElementById('volume');
+const audioStatus=document.getElementById('audio-status');
 const params=new URLSearchParams(location.search);
 const initialTheme=params.get('theme')==='paper'?'paper':'dark';
 let theme=initialTheme;
-let variant=VARIANTS[params.get('variant')]?params.get('variant'):'trazo';
+let variant=VARIANTS[params.get('variant')]?params.get('variant'):'ensamble';
+let soundEnabled=true;
+let soundVolume=DEFAULT_VOLUME;
+function reportAudio(state){
+  audioStatus.textContent={ready:'Audio listo',starting:'Preparando audio…',playing:'Reproduciendo con sonido',paused:'Audio en pausa',muted:'Sin sonido',ended:'Audio finalizado',blocked:'Pulsá Reproducir para habilitar el sonido',error:'No se pudo reproducir el audio'}[state]||'';
+}
 
 const intro=new EmuRVIntro(stage,{
-  theme,variant,
+  theme,variant,soundEnabled,volume:soundVolume,onAudioState:reportAudio,
   onUpdate(state){
     timeline.value=state.time;
     const seconds=(state.time/1000).toFixed(1).replace('.',',');
@@ -40,7 +49,8 @@ function updateVariantUI(){
   document.querySelectorAll('[data-time] span').forEach((span,i)=>{span.textContent=selected.phases[i];});
   const prefix=variant==='trazo'?'animacion-emurv':`animacion-${variant}`;
   document.getElementById('gif-link').href=prefix+'.gif';
-  document.getElementById('video-link').href=prefix+'.mp4';
+  document.getElementById('video-link').href=prefix+'-con-sonido.mp4';
+  document.getElementById('audio-link').href=SOUNDTRACKS[variant];
 }
 document.querySelectorAll('input[name="variant"]').forEach(input=>input.addEventListener('change',()=>{
   variant=input.value;
@@ -54,6 +64,18 @@ updateVariantUI();
 document.querySelector(`input[name="theme"][value="${theme}"]`).checked=true;
 document.querySelector('.stage-wrap').dataset.theme=theme;
 document.getElementById('replay').addEventListener('click',()=>{notice.textContent='La animación se reproduce una vez.';intro.replay();});
+sound.addEventListener('change',()=>{
+  soundEnabled=sound.checked;
+  intro.setSoundEnabled(soundEnabled);
+  if(simulation)simulation.setSoundEnabled(soundEnabled);
+  document.getElementById('replay').textContent=soundEnabled?'↻ Repetir con sonido':'↻ Repetir';
+});
+volume.addEventListener('input',()=>{
+  soundVolume=Number(volume.value)/100;
+  intro.setVolume(soundVolume);
+  if(simulation)simulation.setVolume(soundVolume);
+  document.getElementById('volume-value').textContent=volume.value+' %';
+});
 pause.addEventListener('click',()=>{
   if(intro.playing){intro.pause();notice.textContent='Animación pausada. Podés continuar o volver al comienzo.';}
   else {notice.textContent='La animación se reproduce una vez.';intro.play();}
@@ -86,7 +108,7 @@ open.addEventListener('click',()=>{
   dialog.querySelector('.simulation').dataset.theme=theme;
   dialog.showModal();
   simulation=new EmuRVIntro(document.getElementById('simulation-stage'),{
-    theme,variant,reducedMotion:reduce.checked,
+    theme,variant,reducedMotion:reduce.checked,soundEnabled,volume:soundVolume,onAudioState:reportAudio,
     onComplete({reason}){if(reason!=='reduced-motion')closeSimulation();}
   });
   simulation.play();
@@ -96,4 +118,4 @@ dialog.addEventListener('cancel',event=>{event.preventDefault();closeSimulation(
 
 if(reduce.checked)intro.finish('reduced-motion');
 else if(params.has('t'))intro.seek(Number(params.get('t')));
-else intro.play();
+else {intro.seek(5400);audioStatus.textContent='Audio listo · iniciá la reproducción para escucharlo';}

@@ -1,6 +1,6 @@
 # Sonido para las tres animaciones de EmuRV
 
-Documentación consultada el 13/11/2026. Los siguientes textos son propuestas de diseño sonoro; todavía no se generaron, escucharon ni integraron audios.
+Documentación consultada el 13/11/2026. Estos textos se prepararon como propuestas de diseño sonoro. Después, Enrique entregó tres MP3 y confirmó su asignación a Trazo, Ensamble y Cursor; ya están incorporados al reproductor y a las exportaciones MP4. El registro de archivos está en `audio/origen.json` y la integración se describe en `README.md`.
 
 ## Modelo y configuración
 

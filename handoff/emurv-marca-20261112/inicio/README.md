@@ -26,7 +26,33 @@ Los nuevos archivos son `animacion-ensamble.gif/.mp4`, `animacion-cursor.gif/.mp
 
 Hecho verificado · confianza alta: se probaron selección, fases, enlaces de descarga, persistencia de Cursor al recargar, fondo papel, omisión y movimiento reducido. La simulación recibió las cuatro piezas de Ensamble y no produjo IDs duplicados. El comparador se revisó a 390 y 1200 px CSS, sin desbordes horizontales y sin errores de consola en los recorridos probados. Capturas: `pruebas/comparador-movil-20261113.jpg` y `pruebas/comparador-escritorio-20261113.jpg`.
 
-La guía [sonido-elevenlabs.md](sonido-elevenlabs.md) contiene un prompt por variante, tres efectos separados opcionales y parámetros de SFX v3 verificados contra documentación oficial el 13/11/2026. Cada prompt incluye su duración y cumple el límite de 450 caracteres indicado por la guía de producto. Todavía no se generó ni se integró audio.
+La guía [sonido-elevenlabs.md](sonido-elevenlabs.md) contiene un prompt por variante, tres efectos separados opcionales y parámetros de SFX v3 verificados contra documentación oficial el 13/11/2026. Cada prompt incluye su duración y cumple el límite de 450 caracteres indicado por la guía de producto. Se preparó antes de recibir los audios; su incorporación se registra a continuación.
+
+## Audios incorporados y Ensamble preferida ·13/11/2026
+
+Hecho verificado · confianza alta: Enrique indicó que los audios estaban en Descargas y que, por el momento, prefería Ensamble. Confirmó expresamente este orden de archivos:
+
+| Variante | MP3 recibido | Copia local |
+|---|---|---|
+| Trazo | `Duration_5.4_seconds_#1-1794567189225.mp3` | `audio/trazo.mp3` |
+| Ensamble | `Duration_5.4_seconds_#4-1794567225251.mp3` | `audio/ensamble.mp3` |
+| Cursor | `Duration_5.4_seconds_#3-1794567256312.mp3` | `audio/cursor.mp3` |
+
+Se copiaron los tres archivos sin modificar sus bytes ni mover los originales. Son MP3 estéreo a 48 kHz, de 5,4 segundos. Los nombres de origen y hashes SHA-256 están en `audio/origen.json`. Los metadatos no identifican el modelo usado para generarlos; la guía de SFX v3 es la recomendación previa, no una verificación del modelo efectivo de los MP3.
+
+Ensamble es la selección predeterminada cuando la URL no indica otra variante y se marca «Preferida por ahora». Las otras opciones siguen disponibles. El reproductor incorpora sonido, volumen regulable y enlaces al MP3 original y al MP4 con audio de cada opción.
+
+La revisión comienza detenida con el logo y el crédito visibles. Repetir, Reproducir y Simular apertura inician el audio mediante una acción del usuario. La animación usa el tiempo del audio mientras este está activo. Pausar, buscar un punto, omitir, cambiar de variante, reducir movimiento o salir de la simulación coordina la pista correspondiente. La simulación pausa el reproductor de fondo para evitar superposición. Si el navegador bloquea o falla el audio, se informa en el estado y la animación puede continuar.
+
+Opinión · confianza moderada: se dejó un volumen inicial de 65 %, ajustable. No se normalizó ni se cambió la velocidad de los MP3 originales. Los nuevos MP4 usan el mismo nivel, con video H.264 conservado y audio AAC estéreo; los 40 ms adicionales del contenedor visual quedan al final, sin acelerar la pista.
+
+Archivos nuevos: `audio.js`, `audio/`, `animacion-emurv-con-sonido.mp4`, `animacion-ensamble-con-sonido.mp4` y `animacion-cursor-con-sonido.mp4`. Las exportaciones sin sonido siguen conservadas. Los GIF no admiten audio. Para reconstruir los videos con sonido después de exportar las animaciones, ejecutar `python3 handoff/emurv-marca-20261112/fuentes/mezclar-inicio.py` desde la raíz del portafolio.
+
+La integración continúa dentro de la propuesta local. La aplicación de escritorio y el portafolio publicado no se modificaron.
+
+Hecho verificado · confianza alta: se probaron reproducción, pausa conjunta, búsqueda a 3,05 s, silencio, volumen, cambio a la pista de Cursor y detención por movimiento reducido. En una muestra de reproducción se observaron 1,533 s de audio frente a 1,530 s en el deslizador; es una comprobación puntual, no una garantía para todas las plataformas. La simulación mantuvo una sola pista activa; Escape retiró su elemento de audio, detuvo el sonido y devolvió el foco. Al completar la secuencia quedaron 5,4 s en la vista y el audio detenido.
+
+La entrada sin variante selecciona Ensamble y no reproduce sonido automáticamente. Se revisó a 390 y 1200 px CSS, sin desborde horizontal ni errores de consola en los recorridos probados. Capturas: `pruebas/audio-movil-20261113.jpg` y `pruebas/audio-escritorio-20261113.jpg`. Se versionaron las referencias JS/CSS de esta entrega para que la caché del navegador no mezcle el reproductor anterior con la interfaz de audio.
 
 El SVG y su secuencia son funcionales en el navegador. Todavía no están conectados al arranque de Tauri ni se modificó la aplicación de escritorio. No se publicó la propuesta ni se cambió el CV aprobado.
 
@@ -44,7 +70,7 @@ Opinión · confianza alta: conviene construir la entrada desde los contornos de
 | 3,3–4,15 s | Aparecen «Creado por» y el nombre completo |
 | 4,15–5,4 s | Se mantiene el estado final para leerlo |
 
-Los trazos de construcción desaparecen al asentarse el logo. Se conservan las proporciones de A; en fondo oscuro el negro del monograma se sustituye por el crema para mantenerlo visible. El púrpura se conserva en ambas superficies. No se agregó sonido.
+Los trazos de construcción desaparecen al asentarse el logo. Se conservan las proporciones de A; en fondo oscuro el negro del monograma se sustituye por el crema para mantenerlo visible. El púrpura se conserva en ambas superficies. La pista se incorporó en la etapa de audio documentada arriba.
 
 La variante móvil usa una composición vertical y amplía el crédito. La preferencia `prefers-reduced-motion` muestra directamente el estado final, sin reproducir la secuencia. La revisión tiene además un control manual para probarlo. No hay porcentajes de carga ni estados de inicio inventados: es una animación de marca, independiente de la disponibilidad real del backend.
 

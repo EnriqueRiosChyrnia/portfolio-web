@@ -1,10 +1,11 @@
 import { applyFrame, renderFrame, DURATION, VARIANTS } from './scene.js';
+import { IntroAudio, SOUNDTRACKS, DEFAULT_VOLUME } from './audio.js?v=20261113-audio';
 
 let instance=0;
 
 /** Reproductor autónomo. No ensambla programas ni consulta el backend. */
 export class EmuRVIntro {
-  constructor(container, {theme='dark', variant='trazo', reducedMotion=false, onUpdate=()=>{}, onComplete=()=>{}}={}) {
+  constructor(container, {theme='dark', variant='trazo', reducedMotion=false, soundEnabled=true, volume=DEFAULT_VOLUME, onAudioState=()=>{}, onUpdate=()=>{}, onComplete=()=>{}}={}) {
     this.container=container;
     this.theme=theme;
     this.variant=VARIANTS[variant]?variant:'trazo';
@@ -13,7 +14,9 @@ export class EmuRVIntro {
     this.onComplete=onComplete;
     this.time=0;
     this.playing=false;
+    this.run=0;
     this.id='emurv-startup-'+(++instance);
+    this.sound=new IntroAudio(container.parentElement,{source:SOUNDTRACKS[this.variant],id:this.id,enabled:soundEnabled,volume,onState:onAudioState});
     this.media=window.matchMedia('(prefers-reduced-motion: reduce)');
     this.portrait=container.clientWidth<680;
     this.handlePreference=()=>{if(this.isReduced())this.finish('reduced-motion');};
@@ -39,15 +42,18 @@ export class EmuRVIntro {
     this.container.dataset.phase=state.phase;
     this.onUpdate({...state,playing:this.playing,reduced:this.isReduced()});
   }
-  play(){
+  async play(){
     this.stopClock();
+    const run=++this.run;
     if(this.isReduced()){this.finish('reduced-motion');return;}
     if(this.time>=DURATION)this.time=0;
     this.playing=true;
-    this.started=performance.now()-this.time;
     this.paint();
+    await this.sound.startAt(this.time);
+    if(run!==this.run||!this.playing)return;
+    this.started=performance.now()-this.time;
     const tick=now=>{
-      this.time=Math.min(DURATION,Math.max(0,now-this.started));
+      this.time=Math.min(DURATION,Math.max(0,this.sound.clock()??(now-this.started)));
       if(this.time>=DURATION){this.finish('finished');return;}
       this.paint();
       this.raf=requestAnimationFrame(tick);
@@ -55,15 +61,17 @@ export class EmuRVIntro {
     this.raf=requestAnimationFrame(tick);
   }
   stopClock(){if(this.raf!==undefined){cancelAnimationFrame(this.raf);this.raf=undefined;}}
-  pause(){this.stopClock();this.playing=false;this.paint();}
-  seek(time){this.stopClock();this.playing=false;this.time=Math.max(0,Math.min(DURATION,Number(time)||0));this.paint();}
+  pause(){const clock=this.sound.clock();if(this.playing&&clock!==null)this.time=Math.min(DURATION,clock);++this.run;this.stopClock();this.sound.pause();this.playing=false;this.paint();}
+  seek(time){this.pause();this.time=Math.max(0,Math.min(DURATION,Number(time)||0));this.sound.seek(this.time);this.paint();}
   replay(){this.time=0;this.play();}
   finish(reason='skip'){
-    this.stopClock();this.playing=false;this.time=DURATION;this.paint();
+    ++this.run;this.stopClock();this.sound.stop();this.playing=false;this.time=DURATION;this.paint();
     this.onComplete({reason,time:DURATION});
   }
   setTheme(theme){this.theme=theme==='paper'?'paper':'dark';this.mount();}
-  setVariant(variant){this.pause();this.variant=VARIANTS[variant]?variant:'trazo';this.mount();}
+  setVariant(variant){this.pause();this.variant=VARIANTS[variant]?variant:'trazo';this.sound.setSource(SOUNDTRACKS[this.variant]);this.mount();}
+  setSoundEnabled(enabled){const resume=this.playing;this.pause();this.sound.setEnabled(enabled);if(resume)this.play();}
+  setVolume(volume){this.sound.setVolume(volume);}
   setReducedMotion(reduced){this.reducedMotion=Boolean(reduced);if(this.isReduced())this.finish('reduced-motion');else this.paint();}
-  destroy(){this.stopClock();this.resize.disconnect();this.media.removeEventListener('change',this.handlePreference);document.removeEventListener('visibilitychange',this.handleVisibility);this.container.replaceChildren();}
+  destroy(){++this.run;this.stopClock();this.sound.destroy();this.resize.disconnect();this.media.removeEventListener('change',this.handlePreference);document.removeEventListener('visibilitychange',this.handleVisibility);this.container.replaceChildren();}
 }

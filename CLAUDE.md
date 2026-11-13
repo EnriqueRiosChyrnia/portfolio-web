@@ -683,3 +683,10 @@ Enrique rechazó el carácter suave y pidió maquinaria/ingeniería con sonidos 
 ## Paquete reutilizable de EmuRV ·13/11/2026
 
 El usuario aprobó el encastre y pidió guardar animación, alternativas y sonidos renombrados en el proyecto del CV. Exportaciones reunidas en `recursos/emurv/`, con README y manifiesto SHA-256. Los efectos tienen nombres descriptivos; fuentes editables y reproductor siguen en el paquete canónico `handoff/emurv-marca-20261112/`. No se descartaron alternativas ni se modificaron originales de Descargas. ZIP de entrega generado fuera del repositorio, en la carpeta CV. Sin publicación ni cambios al CV aprobado.
+
+
+## Identidad A aplicada al caso EmuRV ·13/11/2026
+
+En la rama de revisión, `emurv.html` usa el imagotipo A / Paso conservado en `recursos/emurv/marca/`. El descriptor es «Entorno educativo RISC-V» en español y «RISC-V learning environment» en inglés. El hero conserva la autoría y las cifras técnicas. El papel continuo, las perforaciones y la grilla de 26 px siguen vigentes; el escritorio usa tinta `#262A20`, la barra `#151612` y las bandas toman el púrpura `#7A5FD8`. Para texto y controles sobre papel se usa `#6041B5` por contraste.
+
+La vista opcional de la animación usa el MP4 aprobado de Ensamble mecánico (5,4 s). Se abre con `details`/`summary`, reproduce únicamente mediante los controles nativos y pausa al cerrar. No hay reproducción automática, tampoco cuando se prefiere movimiento reducido. El póster estático está en `assets/emurv/intro-poster.svg`. El paquete original de recursos se conserva sin cambios. Traducciones EN/ES sincronizadas; sintaxis, claves y 16 recursos HTTP comprobados. Revisión visual en navegador pendiente en esta entrega. Sin publicación ni integración a `dev` del CV.

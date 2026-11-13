@@ -59,8 +59,11 @@ window.SiteI18n.dict = {
     es: "Rol · Sistema completo (trabajo final de grado)"
   },
   "hero.rolP": {"en": "I built the Rust core, assembler, emulated devices, CLI, GDB stub, frontend and test suites. I used AI assistance, recorded the technical decisions and reviewed changes before integrating them. Undergraduate thesis at FIUNI, Ingeniería Informática.", "es": "Desarrollé el núcleo en Rust, el ensamblador, los dispositivos emulados, el CLI, el servidor GDB, el frontend y las suites de pruebas. Usé asistencia de IA, registré las decisiones técnicas y revisé los cambios antes de integrarlos. Trabajo final de grado de Ingeniería Informática en la FIUNI."},
-  "hero.stamp": { en: "Verified vs the official model", es: "Verificado contra el modelo oficial" },
-  "hero.wmAria": { en: "EmuRV wordmark", es: "Logotipo de EmuRV" },
+  "hero.stamp": { en: "RISC-V learning environment", es: "Entorno educativo RISC-V" },
+  "hero.introTitle": { en: "Watch the startup animation · 5.4 s · with sound", es: "Ver animación de inicio · 5,4 s · con sonido" },
+  "hero.introAria": { en: "EmuRV mechanical assembly startup animation", es: "Animación de inicio de EmuRV con ensamble mecánico" },
+  "hero.introFallback": { en: "Open the startup animation video", es: "Abrir el video de la animación de inicio" },
+  "hero.introCaption": { en: "The pieces form the EmuRV mark with a mechanical assembly sound. Created by Enrique Emmanuel Rios Chyrnia.", es: "Las piezas forman el símbolo de EmuRV con sonido de ensamble mecánico. Creado por Enrique Emmanuel Rios Chyrnia." },
   "hero.fact1": { en: "official riscv-tests", es: "riscv-tests oficiales" },
   "hero.fact2": { en: "results identical to RISC-V’s official model", es: "resultados idénticos al modelo oficial de RISC-V" },
   "hero.fact3": { en: "automated tests", es: "pruebas automatizadas" },

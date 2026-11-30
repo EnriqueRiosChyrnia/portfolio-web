@@ -39,19 +39,19 @@ Usar una sola descripción en lugar del párrafo y la fila retirados. No agregar
 
 ### 02. Quién soy y cómo trabajo
 
-Estado: propuesta pendiente de aprobación de Enrique. Anotada únicamente en este documento; no aplicar todavía.
+Estado: versión aprobada por Enrique para la implementación posterior. Guardada únicamente en este documento; no aplicada a la página.
 
 Ubicación: sección `#perfil`, titulada «Quién soy y cómo trabajo» / «Who I am and how I work».
 
 Bloque a reemplazar: el párrafo de presentación que comienza describiendo un perfil centrado en backend, APIs e integración y termina mencionando los estudios de ingeniería. Esta propuesta abarca solo ese párrafo; las tres tarjetas de la sección quedan pendientes de revisión.
 
-Texto propuesto, revisado a partir de la redacción de Enrique:
+Texto aprobado, revisado a partir de la redacción de Enrique:
 
-> Soy Enrique, tengo 25 años y me apasiona la tecnología. Me interesan especialmente el backend y los entornos cloud, y suelo participar en el relevamiento de requisitos y el diseño de las soluciones.
+> Buenas, tengo 25 años y me apasiona la tecnología. Me gusta especialmente el backend y el entorno cloud. También suelo involucrarme en el diseño de soluciones y en el relevamiento de requisitos.
 >
-> Cuando trabajo en equipo, redacto contratos OpenAPI y especificaciones para organizar y dividir el trabajo. Soy más eficiente cuando me hago cargo de módulos completos, aunque me adapto a lo que necesite el equipo.
+> Cuando trabajo en equipo, redacto contratos OpenAPI y especificaciones para organizar y repartir las tareas entre mis compañeros. Soy más eficiente cuando me encargo de módulos completos, aunque soy flexible y me adapto a la forma de trabajar del equipo.
 >
-> Actualmente me preparo para obtener certificaciones de AWS y estoy trabajando en mi tesis de Ingeniería Informática.
+> Actualmente estoy preparando certificaciones de AWS y trabajando en la tesis de mi carrera.
 
 Esta versión sustituye la propuesta anterior y toma como base las palabras del titular. La edad y la preparación para las certificaciones fueron indicadas por Enrique; no se afirma que ya las haya obtenido. La versión en inglés queda pendiente de acordar.
 

@@ -12,10 +12,31 @@ Los textos se trabajan con Humanizer: primera persona, español profesional natu
 
 ## Registro de reemplazos
 
-Todavía no hay reemplazos acordados. Enrique indicará los bloques mediante capturas y comentarios.
-
 Cada reemplazo tendrá su ubicación, el texto actual que permite identificarlo, el texto nuevo y su estado: propuesto o aprobado. Las alternativas descartadas no se presentarán como texto final.
+
+### 01. Presentación de la portada
+
+Estado: solicitado por Enrique para la implementación posterior. Registrado únicamente en este documento; no aplicado a la página.
+
+Ubicación: presentación del home «Mesa de trabajo», debajo del nombre y junto a la fotografía. Referencia visual: captura del 30/11/2026 a las 16:35:14.
+
+Retirar:
+
+- El campo de fecha de la cabecera (`DATE` / `FECHA`), incluido su valor. Enrique prefiere que la presentación no muestre una fecha que pueda hacer parecer antiguo su trabajo. Esta indicación corresponde a la portada; no implica borrar los períodos de experiencia laboral.
+- El sello decorativo «API-FIRST» de la portada.
+- El párrafo completo de la captura: «Hago backend para sistemas web: APIs, integración con servicios externos, datos y despliegue en cloud. Trabajo API-first y dejo anotadas las decisiones técnicas con sus trade-offs.»
+- La fila completa de tres columnas: «BACKEND / APIs · integración · despliegue», «API-FIRST / el contrato como fuente de verdad» y «CLOUD / módulos desplegados y probados», junto con sus separadores y la regla horizontal del bloque.
+
+Texto indicado por Enrique:
+
+> Desarrollador Full-Stack con preferencia en backend y cloud services con preferencia en AWS.
+
+Texto de reemplazo con ajuste de redacción, conservando el sentido solicitado:
+
+> Desarrollador Full Stack con preferencia por el backend y los servicios cloud, especialmente AWS.
+
+Usar una sola descripción en lugar del párrafo y la fila retirados. No agregar otro sello ni nuevas tarjetas para repetirla. Conservar el nombre, la fotografía y los elementos ajenos al bloque señalado. La versión en inglés queda pendiente de acordar.
 
 ## Para la implementación posterior
 
-Aplicar únicamente los reemplazos marcados como aprobados. Buscar cada bloque por su texto y contexto; conservar el diseño existente. Si un bloque cambió desde la captura de referencia, señalar la diferencia antes de sustituirlo. Los textos en inglés se registrarán por separado cuando se acuerden; no se considerarán aprobados por defecto.
+Aplicar únicamente los cambios solicitados por Enrique o marcados como aprobados. Buscar cada bloque por su texto y contexto; conservar el diseño existente salvo los retiros de elementos expresamente indicados. Si un bloque cambió desde la captura de referencia, señalar la diferencia antes de sustituirlo. Los textos en inglés se registrarán por separado cuando se acuerden; no se considerarán aprobados por defecto.

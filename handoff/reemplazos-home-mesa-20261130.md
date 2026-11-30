@@ -55,6 +55,28 @@ Texto aprobado, revisado a partir de la redacción de Enrique:
 
 Esta versión sustituye la propuesta anterior y toma como base las palabras del titular. La edad y la preparación para las certificaciones fueron indicadas por Enrique; no se afirma que ya las haya obtenido. La versión en inglés queda pendiente de acordar.
 
+### 03. Tecnologías que manejo
+
+Estado: propuesta pendiente de aprobación de Enrique. No aplicada a la página.
+
+Referencia visual independiente: `stack-mesa-20261130.html`, disponible en http://127.0.0.1:8090/handoff/stack-mesa-20261130.html mientras el servidor local esté activo. Retoma el papel y el grafo del componente `SystemMap.tsx` de Mesa sin modificar ese componente ni `experiment/ui-lab`.
+
+Propuesta: conservar «Tecnologías que manejo» como título y mostrar siete áreas, con «Arquitectura en AWS» en el centro. Las conexiones representan áreas de conocimiento, no la topología real de Chambito. El detalle de cada área se revela al seleccionarla para evitar otro párrafo autobiográfico.
+
+| Área | Contenido del nodo |
+| --- | --- |
+| Arquitectura en AWS | Diseño de servicios y entornos; ECS Fargate, S3, SQS; Terraform, IAM; Docker, CI/CD. |
+| Backend y APIs | Java, Spring Boot; arquitectura modular; REST, OpenAPI. |
+| Datos y persistencia | PostgreSQL, Flyway; PostGIS; Redis. |
+| Interfaces web y móviles | TypeScript, React, Vite; React Native, Expo; integración con APIs. |
+| Pasarelas de pago | Payway, Bancard; webhooks y conciliación; idempotencia y reintentos. |
+| Facturación automática | Koape, TusFacturas; procesamiento asíncrono; estados y documentos fiscales. |
+| Seguridad y KYC | Didit y verificación de identidad; Spring Security, JWT, roles; OAuth/OIDC. |
+
+Retirar el rótulo «Frontend (secundario)» y la nota que atribuye el frontend de forma general a otras personas. La aclaración sobre el pulido visual de un compañero corresponde al caso de Chambito, no al stack completo ni a los proyectos personales. El párrafo «Quién soy y cómo trabajo» conserva el modo de trabajar; aquí se muestran herramientas y usos concretos.
+
+«Arquitectura en AWS» describe la experiencia de diseño e implementación; no afirma una certificación obtenida. El usuario indicó S3, SQS y Didit en esta ronda; los demás elementos proceden del stack previo y de las integraciones ya registradas. La selección de servicios sigue abierta para que Enrique agregue o quite los que correspondan. La versión en inglés queda pendiente.
+
 ## Para la implementación posterior
 
 Aplicar únicamente los cambios solicitados por Enrique o marcados como aprobados. Buscar cada bloque por su texto y contexto; conservar el diseño existente salvo los retiros de elementos expresamente indicados. Si un bloque cambió desde la captura de referencia, señalar la diferencia antes de sustituirlo. Los textos en inglés se registrarán por separado cuando se acuerden; no se considerarán aprobados por defecto.

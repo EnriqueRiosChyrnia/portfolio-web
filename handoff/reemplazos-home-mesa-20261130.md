@@ -65,17 +65,37 @@ Propuesta: conservar «Tecnologías que manejo» como título y mostrar siete á
 
 | Área | Contenido del nodo |
 | --- | --- |
-| Arquitectura en AWS | Diseño de servicios y entornos; ECS Fargate, S3, SQS; Terraform, IAM; Docker, CI/CD. |
-| Backend y APIs | Java, Spring Boot; arquitectura modular; REST, OpenAPI. |
-| Datos y persistencia | PostgreSQL, Flyway; PostGIS; Redis. |
-| Interfaces web y móviles | TypeScript, React, Vite; React Native, Expo; integración con APIs. |
-| Pasarelas de pago | Payway, Bancard; webhooks y conciliación; idempotencia y reintentos. |
+| Arquitectura en AWS | Diseño de servicios y entornos; ECS Fargate, SQS; Terraform, IAM; Docker, CI/CD. |
+| Backend y APIs | Java, Spring Boot; Spring Security; arquitectura modular; REST, OpenAPI. |
+| Datos y persistencia | PostgreSQL, Flyway; PostGIS, Redis; S3, S3 Glacier. |
+| Interfaces web y móviles | TypeScript, React, Vite; React Native; integración con APIs. |
+| Pasarelas de pago | Payway, Bancard; confirmación y seguimiento; control de pagos duplicados. |
 | Facturación automática | Koape, TusFacturas; procesamiento asíncrono; estados y documentos fiscales. |
-| Seguridad y KYC | Didit y verificación de identidad; Spring Security, JWT, roles; OAuth/OIDC. |
+| Seguridad y KYC | Didit para KYC y validación de documentos; Firebase Authentication; teléfono y correo electrónico. |
 
 Retirar el rótulo «Frontend (secundario)» y la nota que atribuye el frontend de forma general a otras personas. La aclaración sobre el pulido visual de un compañero corresponde al caso de Chambito, no al stack completo ni a los proyectos personales. El párrafo «Quién soy y cómo trabajo» conserva el modo de trabajar; aquí se muestran herramientas y usos concretos.
 
 «Arquitectura en AWS» describe la experiencia de diseño e implementación; no afirma una certificación obtenida. El usuario indicó S3, SQS y Didit en esta ronda; los demás elementos proceden del stack previo y de las integraciones ya registradas. La selección de servicios sigue abierta para que Enrique agregue o quite los que correspondan. La versión en inglés queda pendiente.
+
+#### Ajustes indicados por Enrique
+
+Enrique indicó que no conoce ni ha usado Expo: se retira de esta propuesta. No atribuirle experiencia con esa herramienta por inferencia a partir de React Native. S3 Glacier y Firebase se incorporan por declaración del titular. Gmail e iCloud se registran aquí como correos electrónicos; no se afirma todavía que exista inicio de sesión mediante los proveedores Google y Apple.
+
+Se mantienen Terraform y Docker en la rama de arquitectura y despliegue, en vez de repetirlos en backend. Spring Security pasa a backend. S3 y S3 Glacier se ubican junto a datos y almacenamiento. Son criterios de organización propuestos; Enrique dejó margen para ajustarlos.
+
+Para el público se usa «Confirmación y seguimiento» y «Control de pagos duplicados». Como referencia técnica: un webhook es el aviso de la pasarela sobre un evento del pago; la conciliación comprueba la coincidencia entre el estado registrado en el sistema y el de la pasarela. Estas definiciones explican los términos, no agregan tareas nuevas al alcance declarado.
+
+### 04. Rol en Chambito
+
+Estado: rol declarado por Enrique; redacción propuesta pendiente de aprobación. No aplicado a la página.
+
+Ubicación prevista: experiencia laboral en Chambito / Mas Que Bien Service. El título propuesto es «Backend y arquitectura de soluciones en AWS». Describe responsabilidades asumidas; no presenta una certificación ni un cargo contractual distinto sin comprobarlo.
+
+Texto propuesto:
+
+> En Chambito asumí dos roles: desarrollo backend y arquitectura de soluciones en AWS. La naturaleza del proyecto me llevó a trabajar en ambos y descubrí cuánto me gusta el entorno cloud.
+
+Esta aclaración amplía la descripción de responsabilidades en Chambito. No elimina el trabajo Full Stack realizado ni altera el texto ya aprobado de «Quién soy y cómo trabajo».
 
 ## Para la implementación posterior
 

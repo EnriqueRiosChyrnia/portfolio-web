@@ -37,6 +37,22 @@ Texto de reemplazo con ajuste de redacción, conservando el sentido solicitado:
 
 Usar una sola descripción en lugar del párrafo y la fila retirados. No agregar otro sello ni nuevas tarjetas para repetirla. Conservar el nombre, la fotografía y los elementos ajenos al bloque señalado. La versión en inglés queda pendiente de acordar.
 
+### 02. Quién soy y cómo trabajo
+
+Estado: propuesta pendiente de aprobación de Enrique. Anotada únicamente en este documento; no aplicar todavía.
+
+Ubicación: sección `#perfil`, titulada «Quién soy y cómo trabajo» / «Who I am and how I work».
+
+Bloque a reemplazar: el párrafo de presentación que comienza describiendo un perfil centrado en backend, APIs e integración y termina mencionando los estudios de ingeniería. Esta propuesta abarca solo ese párrafo; las tres tarjetas de la sección quedan pendientes de revisión.
+
+Texto propuesto:
+
+> Me involucro en una funcionalidad completa, desde las reglas del servidor hasta las pantallas web o móviles. Donde más me interesa profundizar es en el backend y la infraestructura en AWS.
+>
+> Antes de programar, aclaro qué necesita resolver cada función y cómo se conecta con el resto del sistema. Pruebo los cambios y documento las decisiones para que el equipo pueda retomarlas. Curso el último año de Ingeniería Informática en la Universidad Nacional de Itapúa.
+
+El texto explica el alcance Full Stack y la forma de trabajo sin repetir la descripción de la portada ni convertir el párrafo en una lista de tecnologías. La versión en inglés queda pendiente de acordar.
+
 ## Para la implementación posterior
 
 Aplicar únicamente los cambios solicitados por Enrique o marcados como aprobados. Buscar cada bloque por su texto y contexto; conservar el diseño existente salvo los retiros de elementos expresamente indicados. Si un bloque cambió desde la captura de referencia, señalar la diferencia antes de sustituirlo. Los textos en inglés se registrarán por separado cuando se acuerden; no se considerarán aprobados por defecto.

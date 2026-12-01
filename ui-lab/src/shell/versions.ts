@@ -147,17 +147,16 @@ export const VERSIONS: VersionMeta[] = [
     name: { en: 'The workbench', es: 'Mesa de trabajo' },
     tagline: { en: 'The best pieces of 02 and 04 on one desk, finished for publishing', es: 'Lo mejor de la 02 y la 04 en una sola mesa, terminado para publicar' },
     concept: {
-      en: 'The green cutting mat from proposal 02 holds every document, all on the same paper stock: the cover sheet, a letter with three method cards you flip over, a technology map with AWS at the centre wired to six areas, the experience form with Chambito attached, project folders full of real screens (each one opens on its own in a light-table viewer) and the tear-off contact ticket. The Dymo label bar stays pinned while you scroll.',
-      es: 'La plancha de corte verde de la 02 sostiene todos los documentos, en el mismo papel: la carátula, una carta con tres fichas de método que se dan vuelta, un mapa de tecnologías con AWS al centro conectado con seis áreas, el formulario de experiencia con Chambito adjunto, carpetas de proyecto con pantallas reales (cada una se abre por separado en una mesa de luz) y el ticket de contacto arrancable. La barra de rótulos Dymo queda fija al bajar.',
+      en: 'The green cutting mat from proposal 02 holds every document, all on the same paper stock: the cover sheet, a profile sheet with three short cards (current work, learning, thesis), a technology map with AWS at the centre wired to six areas, the experience form with Chambito attached, project folders full of real screens (each one opens on its own in a light-table viewer) and the tear-off contact ticket. The Dymo label bar stays pinned while you scroll.',
+      es: 'La plancha de corte verde de la 02 sostiene todos los documentos, en el mismo papel: la carátula, una hoja de perfil con tres tarjetas breves (trabajo actual, aprendizaje y tesis), un mapa de tecnologías con AWS al centro conectado con seis áreas, el formulario de experiencia con Chambito adjunto, carpetas de proyecto con pantallas reales (cada una se abre por separado en una mesa de luz) y el ticket de contacto arrancable. La barra de rótulos Dymo queda fija al bajar.',
     },
     swatches: ['#2e4a3c', '#f7f2e5', '#fbf8ee', '#1f2520', '#a8322a'],
     tools: {
       shadcn: ['Dialog', 'Tooltip', 'Badge', 'Kbd'],
       magicui: ['Grid Pattern', 'Highlighter', 'Noise Texture'],
-      reactbits: ['Folder', 'FlipCard', 'TearTicket'],
+      reactbits: ['Folder', 'TearTicket'],
       motion: [
         'Carátula que entra con resorte; nombre impreso línea por línea (clip-path)',
-        'Fichas de método repartidas desde un mazo; glifos trazados con pathLength',
         'Visor de pantallas: deslizar con arrastre e inercia, flechas y teclado',
         'Barra fija con sección activa; hojas que se apoyan en la mesa al entrar en vista',
         'Mapa de tecnologías: conexiones desde AWS con paquetes, realce por puntero o foco y grilla que reacciona al cursor',

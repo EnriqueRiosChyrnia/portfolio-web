@@ -106,62 +106,37 @@ Está todo el texto visible de la página, en el orden en que aparece, en inglé
 
 ## 2. Perfil — «DOC. 01»
 
-[profile.title] ✎ (título sobre la plancha)
+> Actualizado el 2026-11-30 con el texto aprobado. Los datos viven en `src/versions/mesa/profile.ts`.
+> El inglés es traducción mía: revisalo. Las tarjetas muestran su texto directamente (sin giro).
+
+[profile.title] (ancla `#perfil`)
 - EN: Who I am and how I work
 - ES: Quién soy y cómo trabajo
 
-[profile.lede] ✎ (párrafo grande, columna izquierda)
-- EN: Software developer focused on **backend, APIs, and integration**. I like being in the whole cycle, from modeling the data to seeing the system deployed and running.
-- ES: Desarrollador de software con foco en **backend, APIs e integración**. Me gusta estar en todo el ciclo, desde modelar los datos hasta ver el sistema desplegado y andando.
+[profile.intro] (párrafo de entrada, columna izquierda)
+- EN: Hi, I'm 25 and I'm passionate about technology. I especially enjoy backend work and the cloud. I also take part in solution design and requirements gathering.
+- ES: Buenas, tengo 25 años y me apasiona la tecnología. Me gusta especialmente el backend y el entorno cloud. También participo en el diseño de soluciones y el relevamiento de requisitos.
 
-[profile.note1] ✎ (columna derecha)
-- EN: I work ==API-first==: contract first, code second, so frontend and backend can move forward in parallel without stepping on each other. Decisions get written down with their alternatives and trade-offs, so anyone on the team can pick them up later.
-- ES: Trabajo ==API-first==: primero el contrato, después el código, para que frontend y backend avancen en paralelo sin pisarse. Las decisiones quedan escritas con sus alternativas y trade-offs, para que cualquiera del equipo pueda retomarlas después.
+[profile.team] (párrafo secundario, columna derecha)
+- EN: When I work in a team, I write OpenAPI contracts and specifications to split up the tasks. I'm most efficient when I own complete modules, though I adapt to however the team is organized.
+- ES: Cuando trabajo en equipo, redacto contratos OpenAPI y especificaciones para repartir las tareas. Soy más eficiente cuando me encargo de módulos completos, aunque me adapto a cómo se organiza el equipo.
 
-[profile.note2] ✎
-- EN: I'm still studying computer engineering; what I know comes from building and running real systems.
-- ES: Sigo estudiando ingeniería informática; lo que sé viene de construir y operar sistemas reales.
+[profile.card.chambito] (enlace a `#experiencia`)
+- Título EN: My work at Chambito — ES: Mi trabajo en Chambito
+- Texto EN: I work on backend and solution architecture on AWS.
+- Texto ES: Trabajo en backend y arquitectura de soluciones en AWS.
+- Enlace EN: See my experience — ES: Ver mi experiencia
 
-### Fichas de doble cara (3)
+[profile.card.learning] (sin enlace)
+- Título EN: What I'm learning — ES: Lo que estoy aprendiendo
+- Texto EN: I'm preparing for AWS certifications to back up what I've been learning on the job.
+- Texto ES: Estoy preparando certificaciones de AWS para respaldar lo que vengo aprendiendo en el trabajo.
 
-[profile.cards.kicker] (arriba de cada frente)
-- EN: How I work
-- ES: Cómo trabajo
-
-[profile.cards.flip] (frente)
-- EN: Flip
-- ES: Dar vuelta
-
-[profile.cards.back] (dorso)
-- EN: Back
-- ES: Volver
-
-[profile.card1.title] ✎ (frente)
-- EN: From requirement to deploy
-- ES: Del requerimiento al deploy
-
-[profile.card1.text] ✎ (dorso)
-- EN: I'm involved from technical analysis through deployment, collaborating on decisions with the team and documenting them.
-- ES: Participo desde el análisis técnico hasta el despliegue, colaborando en las decisiones junto al equipo y dejándolas documentadas.
-
-[profile.card2.title] ✎
-- EN: Backend & systems
-- ES: Backend & sistemas
-
-[profile.card2.text] ✎
-- EN: Java/Spring backend modules in the cloud, contract-first REST APIs, and integrations with external services that support the product.
-- ES: Módulos backend Java/Spring en cloud, APIs REST contract-first e integraciones con servicios externos que sostienen el producto.
-
-[profile.card3.title] ✎
-- EN: Technical honesty
-- ES: Honestidad técnica
-
-[profile.card3.text] ✎
-- EN: If something's missing or risky (security, tech debt), I say so before it becomes a problem — and it goes on record.
-- ES: Si algo falta o es un riesgo (seguridad, deuda), lo digo antes de que sea un problema — y queda por escrito.
-
-> Cada frente lleva un dibujito (1: flujo con tilde, 2: capas de servidor, 3: triángulo de advertencia).
-> Si cambiás el sentido de una ficha, decime y ajusto el dibujo.
+[profile.card.thesis] (enlace a la página de EmuRV)
+- Título EN: My thesis: EmuRV — ES: Mi tesis: EmuRV
+- Texto EN: I'm finishing my Computer Engineering degree. My thesis is EmuRV, an educational RISC-V emulator.
+- Texto ES: Estoy terminando Ingeniería Informática. Mi tesis es EmuRV, un emulador educativo de RISC-V.
+- Enlace EN: See the project — ES: Ver el proyecto
 
 ---
 

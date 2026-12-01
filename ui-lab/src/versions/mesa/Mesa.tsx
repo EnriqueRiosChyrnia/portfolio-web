@@ -11,7 +11,7 @@ import { Rich, useLang } from '@/lib/i18n'
 import { SCREENS } from './screens'
 import { SystemMap } from './SystemMap'
 import { STACK_TITLE } from './stack'
-import { MethodCards } from './MethodCards'
+import { PROFILE_CARDS, PROFILE_INTRO, PROFILE_TEAM } from './profile'
 import { AppleIcon, GooglePlayIcon } from './StoreIcons'
 import { Viewer } from './Viewer'
 import './mesa.css'
@@ -96,11 +96,6 @@ export default function Mesa() {
 
   const marker = (s: string) => (
     <Highlighter action="highlight" color="rgba(240,206,88,.62)" isView padding={2} animationDuration={900}>
-      <b>{s}</b>
-    </Highlighter>
-  )
-  const pencil = (s: string) => (
-    <Highlighter action="underline" color="#a8322a" strokeWidth={1.8} isView padding={-1} animationDuration={900} iterations={2}>
       <b>{s}</b>
     </Highlighter>
   )
@@ -237,14 +232,37 @@ export default function Mesa() {
         <Sheet tilt={0.25} folio="01">
           <div className="v6-letter">
             <div className="body">
-              <p className="lede"><Rich text={c.profile.lede} /></p>
-              <div className="notes">
-                {c.profile.notes.map((n, i) => (
-                  <p key={i}><Rich text={n} hl={pencil} /></p>
-                ))}
-              </div>
+              <p className="lede">{PROFILE_INTRO[lang]}</p>
+              <p className="team">{PROFILE_TEAM[lang]}</p>
             </div>
-            <MethodCards />
+            <div className="v6-pcards">
+              {PROFILE_CARDS.map((card, i) => {
+                const href = card.link?.to === 'experience' ? '#experiencia' : c.projects.items.find((p) => p.id === 'emurv')?.href
+                return (
+                  <motion.article
+                    key={card.id}
+                    className="v6-pcard"
+                    aria-labelledby={`v6-pc-${card.id}`}
+                    initial={{ y: 18, opacity: 0 }}
+                    whileInView={{ y: 0, opacity: 1 }}
+                    viewport={{ once: true, margin: '-60px' }}
+                    transition={{ type: 'spring', stiffness: 170, damping: 20, delay: 0.08 * i }}
+                  >
+                    <h3 id={`v6-pc-${card.id}`}>{card.title[lang]}</h3>
+                    <p>
+                      {card.text[lang].split(/(RISC-V)/).map((part, k) =>
+                        part === 'RISC-V' ? <span key={k} className="whitespace-nowrap">{part}</span> : part,
+                      )}
+                    </p>
+                    {card.link && href && (
+                      <a className="go" href={href}>
+                        {card.link.label[lang]} <span aria-hidden="true">→</span>
+                      </a>
+                    )}
+                  </motion.article>
+                )
+              })}
+            </div>
           </div>
         </Sheet>
       </section>

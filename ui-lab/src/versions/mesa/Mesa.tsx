@@ -5,7 +5,7 @@ import Folder from '@/components/Folder'
 import TearTicket from '@/components/TearTicket'
 import { NoiseTexture } from '@/components/ui/noise-texture'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
-import { EMAIL, LINKEDIN, LINKEDIN_LABEL, type Project } from '@/content'
+import { EMAIL, LINKEDIN, LINKEDIN_LABEL, MEDIA, type Project } from '@/content'
 import { Rich, useLang } from '@/lib/i18n'
 import { SCREENS } from './screens'
 import { SystemMap } from './SystemMap'
@@ -194,9 +194,9 @@ export default function Mesa() {
               <span className="staple" aria-hidden="true" />
               <span className="k">{t({ en: 'Attachment · the app I work on', es: 'Adjunto · la app en la que trabajo' })}</span>
               <div className="id">
-                <img className="icon" src="/media/v6/chambito-icon.svg" alt="" width={56} height={56} />
+                <img className="icon" src={MEDIA + 'v6/chambito-icon.svg'} alt="" width={56} height={56} />
                 <div>
-                  <img className="word" src="/media/v6/chambito-logotipo.png" alt="Chambito" width={150} height={22} />
+                  <img className="word" src={MEDIA + 'v6/chambito-logotipo.png'} alt="Chambito" width={150} height={22} />
                   <span className="by">Mas Que Bien Service</span>
                 </div>
               </div>

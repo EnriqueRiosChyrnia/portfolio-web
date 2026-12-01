@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
 import TiltedCard from '@/components/TiltedCard'
 import BlurText from '@/components/BlurText'
-import { PORTRAIT } from '@/content'
+import { MEDIA, PORTRAIT } from '@/content'
 import { useLang } from '@/lib/i18n'
 import { PROFILE_CARDS, PROFILE_INTRO, PROFILE_TEAM, type ProfileCard } from './profile'
 import './profile-letter.css'
@@ -11,7 +11,7 @@ import './profile-letter.css'
 const nb = (s: string) => s.split(/(RISC-V)/).map((p, k) => (p === 'RISC-V' ? <span key={k} className="whitespace-nowrap">{p}</span> : p))
 
 /** Hoja crema con pinza (fondo compartido de las tres tarjetas). Registro: recursos/home-tarjetas-pinza/README.md */
-const PAPER = '/media/v6/tarjeta-papel-pinza.webp'
+const PAPER = MEDIA + 'v6/tarjeta-papel-pinza.webp'
 
 /**
  * «Quién soy y cómo trabajo» — carta con foto (alternativa A).

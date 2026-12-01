@@ -26,3 +26,4 @@ dist-ssr
 # Laboratorio: cachés locales
 .cache/
 .claude/settings.local.json
+dist-home

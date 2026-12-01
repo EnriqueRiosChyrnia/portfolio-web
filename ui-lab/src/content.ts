@@ -8,7 +8,10 @@ export const SITE = 'https://portfolio.fil-grama.com/'
 export const EMAIL = 'www.enririos@gmail.com'
 export const LINKEDIN = 'https://www.linkedin.com/in/enrique-rios4/'
 export const LINKEDIN_LABEL = 'linkedin.com/in/enrique-rios4'
-export const PORTRAIT = '/media/portrait.jpg'
+/** Carpeta de imágenes relativa a la base de la compilación (laboratorio en '/', home publicado en './') */
+export const MEDIA = import.meta.env.BASE_URL + 'media/'
+
+export const PORTRAIT = MEDIA + 'portrait.jpg'
 
 export type Tone = 'amber' | 'green' | 'red'
 
@@ -72,16 +75,16 @@ const shared = {
   filgrama: {
     tags: ['Java · Spring Boot', 'React · TypeScript', 'PostgreSQL', 'TikTok API · Meta Graph API', 'Vultr · Cloudflare'],
     href: SITE + 'fil-grama-report.html',
-    shot: '/media/filgrama.jpg',
+    shot: MEDIA + 'filgrama.jpg',
   },
   ryguasu: {
     href: SITE + 'ryguasu.html',
-    shot: '/media/ryguasu.jpg',
+    shot: MEDIA + 'ryguasu.jpg',
   },
   emurv: {
     tags: ['Rust · Tauri 2', 'Unicorn Engine', 'RV32IMAFDC · RV64IM', 'TypeScript · CodeMirror 6', 'RISCOF · riscv-tests'],
     href: SITE + 'emurv.html',
-    shot: '/media/emurv.jpg',
+    shot: MEDIA + 'emurv.jpg',
   },
 }
 

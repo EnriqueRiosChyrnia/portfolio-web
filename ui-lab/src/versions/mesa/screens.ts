@@ -4,7 +4,7 @@
 // - Fil-Grama: fil-grama-report.html + assets/i18n/fil-grama-report.dict.js (s08.fig1, fig3, fig4, infra.diagram.*)
 // No agregar pantallas ni textos que no estén publicados.
 
-import type { Lang, Project } from '@/content'
+import { MEDIA, type Lang, type Project } from '@/content'
 
 type L = Record<Lang, string>
 
@@ -21,9 +21,9 @@ export interface Screen {
 }
 
 const same = (s: string): L => ({ en: s, es: s })
-const shot = (name: string) => ({ src: same(`/media/v6/${name}.jpg`), thumb: same(`/media/v6/${name}-t.jpg`), kind: 'shot' as const })
+const shot = (name: string) => ({ src: same(`${MEDIA}v6/${name}.jpg`), thumb: same(`${MEDIA}v6/${name}-t.jpg`), kind: 'shot' as const })
 const diagram = (name: string) => {
-  const src = { en: `/media/v6/${name}-en.svg`, es: `/media/v6/${name}-es.svg` }
+  const src = { en: `${MEDIA}v6/${name}-en.svg`, es: `${MEDIA}v6/${name}-es.svg` }
   return { src, thumb: src, kind: 'diagram' as const }
 }
 

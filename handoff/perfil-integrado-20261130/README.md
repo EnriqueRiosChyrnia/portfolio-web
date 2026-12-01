@@ -44,3 +44,9 @@ Abrir `http://127.0.0.1:5187/comparador.html`. Usa el home del laboratorio como 
 - C coloca dos hojas lado a lado a partir de 1080 px, con las tres fichas en una fila común. En pantallas más estrechas usa la composición apilada de A.
 
 Las tres vistas usan el componente de perfil del laboratorio, con sus textos, retrato, enlaces y componentes visuales. C cambia su distribución en escritorio. La compilación incluye tanto el comparador como la prueba integrada anterior.
+
+## Dirección elegida
+
+El 1 de diciembre de 2026, Enrique eligió la opción C, «Two sheets side by side», como base para la apertura de Mesa. En escritorio, la ficha de identidad queda al lado de la carta y las tres fichas del perfil van en una fila debajo. En pantallas estrechas se apilan. El encabezado lleva «Enrique Emmanuel Rios Chyrnia» y «Full Stack Developer & Solutions Architect» en ambos idiomas.
+
+Vista de referencia: `http://127.0.0.1:5187/comparador.html?vista=c#top`.

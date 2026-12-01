@@ -185,9 +185,11 @@
   .ryguasu-intro[open]{display:grid;place-items:center}
   .ryguasu-intro::backdrop{background:var(--desk)}
   .ryguasu-intro video{display:block;width:min(88vw,680px);max-height:75vh;height:auto;object-fit:contain;
-    mix-blend-mode:multiply;visibility:hidden}
+    filter:brightness(1.02);mix-blend-mode:multiply;visibility:hidden}
   .ryguasu-intro.is-playing video{visibility:visible}
-  .ryguasu-intro .ctxbtn{position:absolute;bottom:max(24px,env(safe-area-inset-bottom));right:max(24px,env(safe-area-inset-right))}
+  .ryguasu-intro-actions{position:absolute;bottom:max(24px,env(safe-area-inset-bottom));right:max(24px,env(safe-area-inset-right));
+    display:flex;align-items:center;gap:8px}
+  .ryguasu-intro .ctxbtn{min-height:44px}
   @media print{.ryguasu-intro[open]{display:none}}
   .ficha-section{padding-bottom:12px}
   .fhead{display:grid;grid-template-columns:max-content minmax(0,1fr) 1.1em;gap:16px;
@@ -312,9 +314,12 @@
 </head>
 <body>
 <dialog id="ryguasu-intro" class="ryguasu-intro" aria-label="Ryguasu opening animation" data-i18n-attr="aria-label:intro.animation.label">
-  <video id="architecture-animation" width="1280" height="720" playsinline muted preload="none"
-    poster="assets/ryguasu/capas-arquitectura-poster.png" src="assets/ryguasu/capas-arquitectura.mp4" aria-hidden="true"></video>
-  <button id="ryguasu-intro-skip" type="button" class="ctxbtn" data-i18n="intro.animation.skip" autofocus>Skip intro</button>
+  <video id="architecture-animation" width="3840" height="2160" playsinline muted preload="none"
+    src="assets/ryguasu/capas-arquitectura-4k.mp4" aria-hidden="true"></video>
+  <div class="ryguasu-intro-actions">
+    <button id="ryguasu-intro-sound" type="button" class="ctxbtn" data-i18n="intro.animation.sound" aria-pressed="false" hidden>Sound</button>
+    <button id="ryguasu-intro-skip" type="button" class="ctxbtn" data-i18n="intro.animation.skip" autofocus>Skip intro</button>
+  </div>
 </dialog>
 
 <div class="topbar">
@@ -744,7 +749,7 @@
 </div>
 
 <script src="assets/i18n/core.js"></script>
-<script src="assets/i18n/ryguasu.dict.js"></script>
+<script src="assets/i18n/ryguasu.dict.js?v=4k"></script>
 <script>
 document.getElementById('yr').textContent=new Date().getFullYear();
 document.getElementById('today').textContent=new Date().toISOString().slice(0,10);
@@ -813,6 +818,6 @@ document.getElementById('today').textContent=new Date().toISOString().slice(0,10
 })();
 </script>
 <script src="assets/infra/diagram.js"></script>
-<script src="assets/ryguasu/capas-arquitectura.js"></script>
+<script src="assets/ryguasu/capas-arquitectura.js?v=4k"></script>
 </body>
 </html>

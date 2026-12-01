@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="3840" height="2160" role="img" aria-labelledby="titulo descripcion">
+  <title id="titulo">Servidor, base de datos y emblema del gallo</title>
+  <desc id="descripcion">Tres tarjetas entran desde la izquierda, abajo y la derecha. Dos flechas las conectan al final.</desc>
+  <defs>
+<symbol id="pieza-fondo" viewBox="0 0 1280 720">
+  <title id="fondo-titulo">Fondo claro</title>
+  <path fill="#fbfbfa" d="M0 0h1280v720H0z"/>
+</symbol>
+<symbol id="pieza-flecha" viewBox="0 0 28 16">
+  <title id="flecha-titulo">Flecha hacia la derecha</title>
+  <path d="M2 8h19" fill="none" stroke="#626963" stroke-width="2.35" stroke-linecap="round"/>
+  <path d="m18 2 8 6-8 6z" fill="#626963" stroke="#626963" stroke-linejoin="round" stroke-width=".8"/>
+</symbol>
+<symbol id="pieza-tarjeta-clara" viewBox="-14 -14 268 320">
+  <title id="tarjeta-clara-titulo">Tarjeta clara</title>
+  <defs>
+    <linearGradient id="superficie-clara" x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop offset="0" stop-color="#fdfdfc"/>
+      <stop offset="1" stop-color="#f6f7f5"/>
+    </linearGradient>
+    <filter id="sombra-clara" x="-12" y="-10" width="264" height="314" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="4.1"/>
+    </filter>
+  </defs>
+  <rect y="4" width="240" height="286" rx="8" fill="#1c2723" opacity=".105" filter="url(#sombra-clara)"/>
+  <rect x=".55" y=".55" width="238.9" height="284.9" rx="7.45" fill="url(#superficie-clara)" stroke="#cfd3cf" stroke-width="1.1"/>
+</symbol>
+<symbol id="pieza-servidor" viewBox="0 0 132 100">
+  <title id="servidor-titulo">Servidor</title>
+  <g fill="none" stroke="#515450" stroke-width="3.4">
+    <rect x="4.25" y="4.5" width="123.5" height="35.5" rx="3.75"/>
+    <rect x="4.25" y="60.5" width="123.5" height="35.5" rx="3.75"/>
+  </g>
+  <g fill="#515450">
+    <circle cx="18.5" cy="22.25" r="4.2"/>
+    <circle cx="18.5" cy="78.25" r="4.2"/>
+  </g>
+</symbol>
+<symbol id="pieza-tarjeta-gris" viewBox="-14 -14 268 320">
+  <title id="tarjeta-gris-titulo">Tarjeta gris</title>
+  <defs>
+    <linearGradient id="superficie-gris" x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop offset="0" stop-color="#f2f3f0"/>
+      <stop offset="1" stop-color="#edeeeb"/>
+    </linearGradient>
+    <filter id="sombra-gris" x="-12" y="-10" width="264" height="314" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="4.1"/>
+    </filter>
+  </defs>
+  <rect y="4" width="240" height="286" rx="8" fill="#1c2723" opacity=".105" filter="url(#sombra-gris)"/>
+  <rect x=".55" y=".55" width="238.9" height="284.9" rx="7.45" fill="url(#superficie-gris)" stroke="#cfd3cf" stroke-width="1.1"/>
+</symbol>
+<symbol id="pieza-base-de-datos" viewBox="0 0 116 120">
+  <title id="datos-titulo">Base de datos</title>
+  <g fill="none" stroke="#515450" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="58" cy="19.5" rx="54" ry="15.5"/>
+    <path d="M4 19.5V102a54 15.5 0 0 0 108 0V19.5"/>
+    <path d="M4 59a54 15.5 0 0 0 108 0M4 81a54 15.5 0 0 0 108 0"/>
+  </g>
+</symbol>
+<symbol id="pieza-emblema-gallo" viewBox="0 0 160 160">
+  <title id="gallo-titulo">Emblema del gallo</title>
+  <g fill="none" stroke="#32352e">
+    <circle cx="80" cy="80" r="72.2" stroke-width="2.15"/>
+    <circle cx="80" cy="80" r="67.5" stroke-width="1.35"/>
+  </g>
+  <g fill="none" stroke="#272b24" stroke-width="2.9" stroke-linecap="round">
+    <path d="M70 104.5V118m-3.6 0h7.2m8.1-13.5V118m-3.6 0h7.2"/>
+  </g>
+  <path fill="#272b24" fill-rule="evenodd"
+    d="M37.5 73 52 68.3C49.4 62.8 52.1 56.3 58.1 53.9
+       C57.9 50.2 62.2 47.4 65.5 49.8 67.1 45.8 72 45.8 74.3 49.9
+       C77.2 47.9 80 50.4 77.9 54.4 81.5 58.2 81.9 65.1 77.8 69
+       C84.6 72.1 93.9 72.9 98.7 68.2 103.4 63.5 111.8 48.2 116.9 45.5
+       C121.4 43 123.5 47 119.5 53.1L109.5 67.7
+       C115.4 64.5 122.4 60.2 125.7 61.5 129.5 63 127.5 67.3 122.7 70.2L107 77.6
+       C110.5 87.9 106.1 98.7 97.2 103.7 85.5 110.3 70.9 109.8 60.7 103.4
+       C50.1 96.8 48.8 86.3 54 76 48.9 76.1 41.5 75.1 37.5 73Z
+       M61.7 60.4a2.55 2.55 0 1 1-5.1 0 2.55 2.55 0 1 1 5.1 0Z
+       M68.3 81.9C76.6 79.4 86.3 82.7 91 89.3c1 1.4-.9 2.8-2 1.5
+       C83.4 84.7 76.9 83.3 69 84.2c-1.6.2-2-1.9-.7-2.3Z"/>
+</symbol>
+  </defs>
+  <use href="#pieza-fondo" x="0" y="0" width="1280" height="720"/>
+  <g id="conexiones" opacity="0">
+    <animate attributeName="opacity" begin="2.645833s" dur="0.083333s" fill="freeze" calcMode="spline" values="0;1" keyTimes="0;1" keySplines="0.333333 0.333333 0.666667 1"/>
+    <use href="#pieza-flecha" x="486" y="352" width="28" height="16"/>
+    <use href="#pieza-flecha" x="768" y="352" width="28" height="16"/>
+  </g>
+  <g id="tarjeta-servidor" transform="translate(-275 217)">
+    <animateTransform attributeName="transform" type="translate" begin="0s" dur="0.791667s" fill="freeze" calcMode="spline" values="-275 217;-154 217;-22 217;125 217;202 217;234 217;239 217" keyTimes="0;0.105263;0.210526;0.421053;0.631579;0.842105;1" keySplines="0.333333 0.333333 0.666667 0.652174;0.333333 0.318841 0.666667 0.753769;0.333333 0.442211 0.666667 0.770833;0.333333 0.4375 0.666667 0.804281;0.333333 0.470948 0.666667 0.888535;0.333333 0.535032 0.666667 1"/>
+    <use href="#pieza-tarjeta-clara" x="-14" y="-14" width="268" height="320"/>
+    <use href="#pieza-servidor" x="54" y="90" width="132" height="100"/>
+  </g>
+  <g id="tarjeta-datos" transform="translate(521 732)">
+    <animateTransform attributeName="transform" type="translate" begin="0.791667s" dur="0.75s" fill="freeze" calcMode="spline" values="521 732;521 612;521 429;521 294;521 232;521 217" keyTimes="0;0.111111;0.277778;0.5;0.722222;1" keySplines="0.333333 0.333333 0.666667 0.664097;0.333333 0.330396 0.666667 0.759236;0.333333 0.435159 0.666667 0.790186;0.333333 0.456853 0.666667 0.889117;0.333333 0.572895 0.666667 1"/>
+    <use href="#pieza-tarjeta-gris" x="-14" y="-14" width="268" height="320"/>
+    <use href="#pieza-base-de-datos" x="62" y="86" width="116" height="120"/>
+  </g>
+  <g id="tarjeta-gallo" transform="translate(1325 217)">
+    <animateTransform attributeName="transform" type="translate" begin="1.75s" dur="0.791667s" fill="freeze" calcMode="spline" values="1325 217;1171 217;1005 217;896 217;830 217;803 217" keyTimes="0;0.105263;0.315789;0.526316;0.736842;1" keySplines="0.333333 0.333333 0.666667 0.758487;0.333333 0.448109 0.666667 0.735758;0.333333 0.402424 0.666667 0.748571;0.333333 0.415238 0.666667 0.832472;0.333333 0.511892 0.666667 1"/>
+    <use href="#pieza-tarjeta-clara" x="-14" y="-14" width="268" height="320"/>
+    <use href="#pieza-emblema-gallo" x="40" y="63" width="160" height="160"/>
+  </g>
+</svg>

@@ -1,0 +1,39 @@
+{
+  "width": 1280,
+  "height": 720,
+  "referenceFps": 24,
+  "duration": 4.064,
+  "cards": [
+    {
+      "id": "servidor",
+      "plate": "tarjeta-clara",
+      "icon": "servidor",
+      "iconAt": [54, 90],
+      "axis": "x",
+      "at": [239, 217],
+      "keyframes": [[0, -275], [2, -154], [4, -22], [8, 125], [12, 202], [16, 234], [19, 239]]
+    },
+    {
+      "id": "datos",
+      "plate": "tarjeta-gris",
+      "icon": "base-de-datos",
+      "iconAt": [62, 86],
+      "axis": "y",
+      "at": [521, 217],
+      "keyframes": [[19, 732], [21, 612], [24, 429], [28, 294], [32, 232], [37, 217]]
+    },
+    {
+      "id": "gallo",
+      "plate": "tarjeta-clara",
+      "icon": "emblema-gallo",
+      "iconAt": [40, 63],
+      "axis": "x",
+      "at": [803, 217],
+      "keyframes": [[42, 1325], [44, 1171], [48, 1005], [52, 896], [56, 830], [61, 803]]
+    }
+  ],
+  "arrows": {
+    "positions": [[486, 352], [768, 352]],
+    "reveal": [63.5, 65.5]
+  }
+}

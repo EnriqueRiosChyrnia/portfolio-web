@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 16" width="28" height="16" role="img" aria-labelledby="flecha-titulo">
+  <title id="flecha-titulo">Flecha hacia la derecha</title>
+  <path d="M2 8h19" fill="none" stroke="#626963" stroke-width="2.35" stroke-linecap="round"/>
+  <path d="m18 2 8 6-8 6z" fill="#626963" stroke="#626963" stroke-linejoin="round" stroke-width=".8"/>
+</svg>

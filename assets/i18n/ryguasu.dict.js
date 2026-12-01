@@ -6,6 +6,7 @@ window.SiteI18n = window.SiteI18n || {};
 window.SiteI18n.dict = {
   "intro.animation.label": { en: "Ryguasu opening animation", es: "Animación de entrada de Ryguasu" },
   "intro.animation.skip": { en: "Skip intro", es: "Saltar introducción" },
+  "intro.animation.sound": { en: "Sound", es: "Sonido" },
   "infra.diagram.path": { en: "assets/ryguasu/infraestructura-en.svg", es: "assets/ryguasu/infraestructura-es.svg" },
   "infra.diagram.alt": { en: "Ryguasu infrastructure: Cloudflare Pages and API ingress, Fly Machines, managed Postgres, and encrypted R2 backups.", es: "Infraestructura de Ryguasu: Cloudflare Pages y entrada de la API, Fly Machines, Postgres administrado y backups cifrados en R2." },
   "infra.diagram.open": { en: "Enlarge the infrastructure diagram", es: "Ampliar el diagrama de infraestructura" },

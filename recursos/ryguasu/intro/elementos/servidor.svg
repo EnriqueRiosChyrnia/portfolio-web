@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 132 100" width="132" height="100" role="img" aria-labelledby="servidor-titulo">
+  <title id="servidor-titulo">Servidor</title>
+  <g fill="none" stroke="#515450" stroke-width="3.4">
+    <rect x="4.25" y="4.5" width="123.5" height="35.5" rx="3.75"/>
+    <rect x="4.25" y="60.5" width="123.5" height="35.5" rx="3.75"/>
+  </g>
+  <g fill="#515450">
+    <circle cx="18.5" cy="22.25" r="4.2"/>
+    <circle cx="18.5" cy="78.25" r="4.2"/>
+  </g>
+</svg>

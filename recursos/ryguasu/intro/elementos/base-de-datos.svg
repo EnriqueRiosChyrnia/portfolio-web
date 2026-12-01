@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 116 120" width="116" height="120" role="img" aria-labelledby="datos-titulo">
+  <title id="datos-titulo">Base de datos</title>
+  <g fill="none" stroke="#515450" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="58" cy="19.5" rx="54" ry="15.5"/>
+    <path d="M4 19.5V102a54 15.5 0 0 0 108 0V19.5"/>
+    <path d="M4 59a54 15.5 0 0 0 108 0M4 81a54 15.5 0 0 0 108 0"/>
+  </g>
+</svg>

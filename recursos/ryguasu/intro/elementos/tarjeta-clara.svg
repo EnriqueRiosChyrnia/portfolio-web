@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-14 -14 268 320" width="268" height="320" role="img" aria-labelledby="tarjeta-clara-titulo">
+  <title id="tarjeta-clara-titulo">Tarjeta clara</title>
+  <defs>
+    <linearGradient id="superficie-clara" x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop offset="0" stop-color="#fdfdfc"/>
+      <stop offset="1" stop-color="#f6f7f5"/>
+    </linearGradient>
+    <filter id="sombra-clara" x="-12" y="-10" width="264" height="314" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="4.1"/>
+    </filter>
+  </defs>
+  <rect y="4" width="240" height="286" rx="8" fill="#1c2723" opacity=".105" filter="url(#sombra-clara)"/>
+  <rect x=".55" y=".55" width="238.9" height="284.9" rx="7.45" fill="url(#superficie-clara)" stroke="#cfd3cf" stroke-width="1.1"/>
+</svg>

@@ -1,0 +1,11 @@
+{
+  "name": "animacion-servidor-datos-gallo",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "render": "node render.mjs"
+  },
+  "dependencies": {
+    "@resvg/resvg-js": "2.6.2"
+  }
+}

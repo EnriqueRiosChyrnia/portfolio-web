@@ -34,3 +34,13 @@ El enlace a Experiencia apunta al home local. EmuRV conserva el destino publicad
 La primera renderización expuso que las utilidades de los componentes externos no estaban incluidas en la búsqueda de Tailwind. Se corrigió la configuración local y se volvieron a comprobar foto, ajuste de línea, fuentes y distribución. No se cambió el perfil para resolverlo.
 
 Captura aceptada: `vista-escritorio.jpg`. La revisión visual no demuestra que un entrevistador concreto vaya a percibirlo como humano o leerlo completo. El criterio aplicado fue conservar la voz proporcionada por Enrique y hacer que la composición acompañe la lectura. La siguiente decisión es evaluar esta unión, no publicar ni modificar el home por inferencia.
+
+## Comparador dentro de Mesa
+
+Abrir `http://127.0.0.1:5187/comparador.html`. Usa el home del laboratorio como contexto y sustituye su apertura solo al servir esta prueba. La selección se conserva en el parámetro `vista`.
+
+- A comparte ancho y márgenes entre la portada breve y la carta aprobada.
+- B sitúa la identidad sobre la cuadrícula y mantiene la carta como primera hoja.
+- C coloca dos hojas lado a lado a partir de 1080 px, con las tres fichas en una fila común. En pantallas más estrechas usa la composición apilada de A.
+
+Las tres vistas usan el componente de perfil del laboratorio, con sus textos, retrato, enlaces y componentes visuales. C cambia su distribución en escritorio. La compilación incluye tanto el comparador como la prueba integrada anterior.

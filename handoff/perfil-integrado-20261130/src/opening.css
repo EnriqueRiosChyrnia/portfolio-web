@@ -1,0 +1,187 @@
+.opening-controls {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 14px clamp(16px, 4vw, 40px) 0;
+}
+
+.opening-controls > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.opening-controls button {
+  min-height: 36px;
+  padding: 5px 11px;
+  border: 1px solid #dcecd64d;
+  border-radius: 2px;
+  color: var(--on-mat);
+  background: #233b30;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.opening-controls button[aria-pressed="true"] {
+  color: var(--ink);
+  background: var(--paper);
+}
+
+.opening {
+  padding-top: 24px;
+}
+
+.opening-identity {
+  padding-block: clamp(24px, 4vw, 46px);
+}
+
+.opening-identity h1 {
+  margin: 0;
+  max-width: 25ch;
+  font: 500 clamp(33px, 4.7vw, 64px)/1.06 var(--font-fraunces);
+  font-variation-settings: "opsz" 60;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+
+.opening-role {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 3px 12px;
+  margin: 14px 0 0;
+  font-size: clamp(13px, 1.45vw, 16px);
+  line-height: 1.55;
+}
+
+.opening-profile {
+  margin-top: clamp(24px, 3.2vw, 43px);
+}
+
+.opening-profile .v6-sechead {
+  margin-bottom: 16px;
+}
+
+.opening--b .opening-identity {
+  color: var(--on-mat);
+  padding: 10px 0 18px;
+  border-bottom: 1px solid #dcecd64d;
+}
+
+.opening--b .opening-role {
+  color: var(--on-mat-2);
+}
+
+@media (min-width: 601px) {
+  .opening-role span + span::before {
+    content: "·";
+    display: inline-block;
+    margin-right: 12px;
+    color: var(--red);
+  }
+  .opening--b .opening-role span + span::before {
+    color: #ebbe88;
+  }
+}
+
+@media (min-width: 1080px) {
+  .opening--c {
+    display: grid;
+    grid-template-columns: minmax(0, .85fr) minmax(0, 2fr);
+    grid-template-rows: auto auto auto;
+    column-gap: 26px;
+    row-gap: 14px;
+    align-items: start;
+  }
+
+  .opening--c .opening-identity {
+    grid-column: 1;
+    grid-row: 2;
+    padding: 30px 26px 32px;
+    margin-top: 12px;
+    z-index: 1;
+    transform: rotate(-.6deg);
+  }
+
+  .opening--c h1 {
+    font-size: clamp(34px, 3.5vw, 48px);
+    text-wrap: initial;
+  }
+
+  .opening--c .opening-role {
+    display: grid;
+    gap: 8px;
+    margin-top: 20px;
+  }
+
+  .opening--c .opening-role span + span::before {
+    content: none;
+  }
+
+  .opening--c .opening-profile {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-row: 1 / 4;
+    grid-template-columns: subgrid;
+    grid-template-rows: subgrid;
+    margin: 0;
+  }
+
+  .opening--c .opening-letter {
+    display: contents;
+  }
+
+  .opening--c .opening-letter::after {
+    content: none;
+  }
+
+  .opening--c .v6-sechead {
+    grid-column: 2;
+    grid-row: 1;
+    margin: 0;
+  }
+
+  .opening--c .v6-sechead h2 {
+    font-size: clamp(30px, 3.5vw, 42px);
+  }
+
+  .opening--c .pa-a-top {
+    grid-column: 2;
+    grid-row: 2;
+    grid-template-columns: minmax(150px, .8fr) minmax(0, 1.5fr);
+    gap: 26px;
+    padding: 36px 30px 28px;
+    background: var(--paper);
+    box-shadow: 0 18px 34px -20px #000b;
+  }
+
+  .opening--c .pa-a-photo .tilted-card {
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 25 / 33;
+  }
+
+  .opening--c .pa-a-photo .tilted-card__stage,
+  .opening--c .pa-a-photo .tilted-card__inner {
+    width: 100% !important;
+    height: 100% !important;
+  }
+
+  .opening--c .pa-a-lede {
+    font-size: clamp(20px, 2vw, 27px);
+  }
+
+  .opening--c .pa-a-team {
+    margin-top: 16px;
+    padding-left: 13px;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  .opening--c .pa-a-cards {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    margin: 10px 0 0;
+    padding: 0;
+    border: 0;
+  }
+}

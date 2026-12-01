@@ -132,49 +132,95 @@
 
 .opening-identity { position: relative; }
 
-/* ── Sujetadores ── */
+/* ── Sujetadores y papel 3D (solo las propuestas; la apertura aceptada usa finish-none) ── */
+.paper3d-hook { display: none; }
 .fx { position: absolute; z-index: 6; pointer-events: none; line-height: 0; }
 .fx svg { display: block; overflow: visible; }
 
-.fx-pin.center { top: -16px; left: 50%; margin-left: -23px; }
-.fx-pin.right { top: -16px; right: 18px; }
+/* Profundidad: el papel gira en 3D alrededor del sujetador */
+.opening:not(.finish-none) { perspective: 1600px; }
+.opening:not(.finish-none) .pa-a-cards { perspective: 1100px; }
+.opening:not(.finish-none) .opening-identity,
+.opening:not(.finish-none) .pa-a-card {
+  --lift: 0.5;
+  transform-style: preserve-3d;
+  will-change: rotate;
+  /* luz que se desplaza con la inclinación + leve sombreado hacia el borde libre */
+  background-image:
+    radial-gradient(circle at var(--sx, 50%) var(--sy, 0%), rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0) 55%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0) 55%, rgba(80, 60, 30, 0.07) 100%);
+  /* sombra en capas: cerca del sujetador es corta; hacia el borde libre se abre */
+  box-shadow:
+    0 1px 1px rgba(0, 0, 0, 0.22),
+    0 calc(10px + var(--lift) * 14px) calc(14px + var(--lift) * 18px) calc(-8px - var(--lift) * 2px) rgba(0, 0, 0, 0.42),
+    0 calc(26px + var(--lift) * 26px) calc(30px + var(--lift) * 26px) calc(-20px) rgba(0, 0, 0, 0.5);
+  transition: box-shadow 0.2s ease;
+}
+/* esquina libre levemente curvada */
+.opening:not(.finish-none) .pa-a-card::after,
+.opening:not(.finish-none) .opening-identity::after {
+  content: ""; position: absolute; right: 0; bottom: 0; width: 30px; height: 30px; pointer-events: none;
+  background: linear-gradient(135deg, rgba(0, 0, 0, 0) 48%, rgba(60, 45, 20, 0.12) 52%, rgba(255, 255, 255, 0.9) 62%, #efe8d4 100%);
+  border-top-left-radius: 2px; box-shadow: -2px -2px 4px -2px rgba(0, 0, 0, 0.18);
+}
+.finish-tape .pa-a-card::after { display: none; } /* la cinta de abajo sujeta esa esquina */
 
-.fx-clip.center { top: -32px; left: 50%; margin-left: -28px; transform-origin: 50% 0; }
-.fx-clip.right { top: -32px; right: 18px; transform-origin: 50% 0; }
+/* Chincheta */
+.fx-pin { filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.15)); }
+.fx-pin.center { top: -36px; left: 50%; margin-left: -36px; }
+.fx-pin.right { top: -36px; right: 2px; }
 
-.fx-magnet.center { top: -11px; left: 50%; margin-left: -14px; }
-.fx-magnet.right { top: -11px; right: 24px; }
-.fx-magnet .dome {
-  display: block; width: 28px; height: 28px; border-radius: 50%;
-  background: radial-gradient(circle at 34% 28%, rgba(255, 255, 255, 0.6) 0 14%, rgba(255, 255, 255, 0) 38%), radial-gradient(circle at 50% 50%, var(--tone) 0 62%, color-mix(in srgb, var(--tone) 70%, #000) 100%);
-  box-shadow: inset 0 -3px 5px rgba(0, 0, 0, 0.3), 0 3px 4px -1px rgba(0, 0, 0, 0.45), 4px 9px 14px -6px rgba(0, 0, 0, 0.45);
+/* Pinza */
+.fx-clip.center { top: -40px; left: 50%; margin-left: -33px; transform-origin: 50% 40%; }
+.fx-clip.right { top: -40px; right: 8px; transform-origin: 50% 40%; }
+
+/* Imán: disco con canto visible */
+.fx-magnet.center { top: -16px; left: 50%; margin-left: -19px; }
+.fx-magnet.right { top: -16px; right: 20px; }
+.fx-magnet .puck { position: relative; display: block; width: 38px; height: 38px; }
+.fx-magnet .puck::before { /* sombra proyectada lejos: el imán sobresale */
+  content: ""; position: absolute; left: 8px; top: 14px; width: 38px; height: 30px; border-radius: 50%;
+  background: rgba(0, 0, 0, 0.38); filter: blur(5px);
+}
+.fx-magnet .side {
+  position: absolute; left: 0; top: 7px; width: 38px; height: 31px; border-radius: 50%;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--tone) 55%, #000), color-mix(in srgb, var(--tone) 85%, #fff) 45%, color-mix(in srgb, var(--tone) 50%, #000));
+}
+.fx-magnet .face {
+  position: absolute; left: 0; top: 0; width: 38px; height: 31px; border-radius: 50%;
+  background:
+    radial-gradient(ellipse at 34% 30%, rgba(255, 255, 255, 0.7) 0 12%, rgba(255, 255, 255, 0) 34%),
+    radial-gradient(ellipse at 50% 55%, var(--tone) 0 58%, color-mix(in srgb, var(--tone) 75%, #000) 100%);
+  box-shadow: inset 0 -2px 3px rgba(0, 0, 0, 0.35), inset 0 2px 2px rgba(255, 255, 255, 0.25);
 }
 
+/* Cinta: translúcida, con brillo, arrugas y un borde que se despega */
 .fx-tape {
-  width: 104px; height: 28px; transform-origin: 50% 50%; overflow: hidden;
-  background: rgba(241, 236, 214, 0.68); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.14);
+  width: 112px; height: 30px; transform-origin: 50% 50%; overflow: hidden;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.45) 0, rgba(255, 255, 255, 0) 38%, rgba(0, 0, 0, 0) 70%, rgba(0, 0, 0, 0.06) 100%),
+    rgba(238, 232, 208, 0.72);
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.22)) drop-shadow(0 6px 6px rgba(0, 0, 0, 0.12));
   clip-path: polygon(2% 0, 98% 0, 100% 22%, 97% 44%, 100% 66%, 97% 86%, 99% 100%, 2% 100%, 0 82%, 3% 62%, 0 40%, 3% 20%);
 }
 .fx-tape .fx-tape-fiber { position: absolute; inset: 0; width: 100%; height: 100%; mix-blend-mode: multiply; opacity: 0.6; }
-.fx-tape.tl { top: -8px; left: -40px; }
-.fx-tape.tr { top: -8px; right: -40px; }
-.fx-tape.bl { bottom: -8px; left: -40px; }
-.fx-tape.br { bottom: -8px; right: -40px; }
+.fx-tape .wrinkle { position: absolute; top: 0; bottom: 0; width: 1px; background: linear-gradient(180deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.7), rgba(0, 0, 0, 0.12)); transform: skewX(18deg); }
+.fx-tape .wrinkle.a { left: 34%; }
+.fx-tape .wrinkle.b { left: 71%; transform: skewX(-12deg); }
+.fx-tape.tl { top: -9px; left: -42px; }
+.fx-tape.tr { top: -9px; right: -42px; }
+.fx-tape.bl { bottom: -9px; left: -42px; }
+.fx-tape.br { bottom: -9px; right: -42px; }
 
-/* La sombra acompaña al sujetador: papel tirante cerca del punto de sujeción */
-.finish-pin .opening-identity, .finish-pin .pa-a-card,
-.finish-clip .opening-identity, .finish-clip .pa-a-card,
-.finish-magnet .opening-identity, .finish-magnet .pa-a-card {
-  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.2), 0 26px 30px -22px rgba(0, 0, 0, 0.85), 0 6px 16px -10px rgba(0, 0, 0, 0.35);
-}
-.finish-tape .opening-identity, .finish-tape .pa-a-card { box-shadow: 0 1px 1px rgba(0, 0, 0, 0.18), 0 12px 18px -14px rgba(0, 0, 0, 0.6); }
-/* Con pinza o imán arriba, se deja aire para el sujetador */
-.finish-clip .pa-a-cards, .finish-pin .pa-a-cards, .finish-magnet .pa-a-cards { row-gap: 46px; }
-@media (max-width: 1079px) { .finish-clip .opening-profile, .finish-pin .opening-profile { margin-top: 40px; } }
+/* Con sujetador arriba se deja aire para que no toque la fila de arriba */
+.finish-clip .pa-a-cards, .finish-pin .pa-a-cards, .finish-magnet .pa-a-cards { row-gap: 52px; }
+@media (max-width: 1079px) { .finish-clip .opening-profile, .finish-pin .opening-profile, .finish-magnet .opening-profile { margin-top: 46px; } }
 
-/* Con sujetador, la pestaña deja libre la esquina derecha (en móvil ocupaba casi todo el ancho) */
-.opening:not(.finish-none) .pa-a-card h3 { right: 70px; }
-@media (max-width: 480px) { .opening:not(.finish-none) .pa-a-card h3 span { font-size: 16px; } }
-/* La cinta sobresale de la hoja: en pantallas angostas se recorta dentro de la plancha */
-@media (max-width: 1079px) { .finish-tape .fx-tape.tr, .finish-tape .fx-tape.br { right: -22px; } .finish-tape .fx-tape.tl { left: -22px; } }
+/* La pestaña deja libre la esquina derecha y la tarjeta gana aire arriba */
+.opening:not(.finish-none) .pa-a-card h3 { right: 76px; }
 .opening:not(.finish-none) .pa-a-card { padding-top: 48px; }
+@media (max-width: 480px) { .opening:not(.finish-none) .pa-a-card h3 span { font-size: 16px; } }
+@media (max-width: 1079px) { .finish-tape .fx-tape.tr, .finish-tape .fx-tape.br { right: -22px; } .finish-tape .fx-tape.tl { left: -22px; } }
+/* Movimiento reducido: pose de reposo fija (sin transición de sombras) */
+@media (prefers-reduced-motion: reduce) { .opening:not(.finish-none) .opening-identity, .opening:not(.finish-none) .pa-a-card { transition: none; } }
+@media (max-width: 1079px) { .opening:not(.finish-none) .opening-identity { padding-top: 50px; } }

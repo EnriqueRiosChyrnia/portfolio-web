@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stack · Segunda propuesta de contenido</title>
+<style>
+@font-face{font-family:Plex;src:url('emurv-marca-20261112/fuentes/IBMPlexMono-Regular.woff2');font-display:swap}*{box-sizing:border-box}body{margin:0;background:#2e4a3c;background-image:linear-gradient(#dcecd617 1px,transparent 1px),linear-gradient(90deg,#dcecd617 1px,transparent 1px);background-size:32px 32px;color:#1f2520;font:14px/1.6 Plex,'Courier New',monospace}main{max-width:1220px;margin:40px auto;padding:0 24px}header{display:flex;align-items:baseline;flex-wrap:wrap;gap:12px 24px;color:#f0f4ec;margin-bottom:24px}h1{font:normal clamp(30px,4vw,44px)/1.1 Georgia,serif;margin:0}header small{letter-spacing:.12em}header span{margin-left:auto;font-size:12px;letter-spacing:.1em}.paper{background:#f7f2e5;padding:30px;box-shadow:0 14px 30px #0003}.map{position:relative;display:grid;grid-template-columns:1fr 1.1fr 1fr;gap:38px 45px;padding:28px 24px;border:1px solid #1f25204d;background-image:radial-gradient(#1f252019 .75px,transparent .75px);background-size:18px 18px}.node{appearance:none;text-align:left;color:inherit;font:inherit;position:relative;z-index:2;background:#fbf8ee;border:1.5px solid #1f2520;padding:18px;box-shadow:3px 3px #1f252019;align-self:center;cursor:pointer;min-width:0}.node:before{content:attr(data-tag);position:absolute;top:-11px;left:12px;background:#fbf8ee;padding:0 6px;font-size:11px;letter-spacing:.12em}.node h2{font-size:14px;line-height:1.4;text-transform:uppercase;letter-spacing:.07em;margin:0 0 12px}.node ul{list-style:none;padding:0;margin:0;color:#3a4038;font-size:13px}.node li{margin:4px 0}.node li:before{content:'· ';color:#5d6257}.node ul ul{margin:6px 0 12px 5px;padding-left:12px;border-left:1px solid #1f25204d}.node ul ul li{margin:5px 0}.node ul ul li:before{content:none}.node strong{font-weight:600}.node.core{border:2.5px solid #a8322a;box-shadow:4px 4px #a8322a24;grid-column:2;grid-row:2}.core h2,.core:before{color:#a8322a}.node[aria-pressed=true]{outline:2px solid #a8322a;outline-offset:5px}.node:focus-visible{outline:3px solid #2c4f86;outline-offset:5px}.backend{grid-column:1;grid-row:1}.datos{grid-column:3;grid-row:1}.frontend{grid-column:1;grid-row:2}.pagos{grid-column:3;grid-row:2}.facturas{grid-column:1;grid-row:3}.identidad{grid-column:3;grid-row:3}.beams{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}.beams path{stroke:#1f2520;stroke-opacity:.28;stroke-width:1.5;fill:none}.detail{margin-top:24px;padding:16px 0 0;border-top:1px solid #1f25204d;display:grid;grid-template-columns:220px 1fr;gap:18px}.detail h2{font-size:14px;text-transform:uppercase;margin:0;color:#a8322a}.detail p{margin:0;max-width:75ch}.foot{color:#5d6257;font-size:12px;margin:24px 0 0}footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:20px;color:#cfdacb;font-size:12px}a{color:inherit;text-underline-offset:4px}
+@media(max-width:800px){.map{grid-template-columns:1fr 1fr;gap:28px;padding:24px 18px}.node{grid-column:auto!important;grid-row:auto!important}.node.core{grid-column:1/-1!important;order:-1}.beams{display:none}.detail{grid-template-columns:1fr;gap:8px}}
+@media(max-width:560px){main{margin:24px auto;padding:0 14px}.paper{padding:18px}.map{grid-template-columns:1fr;gap:26px;padding:22px 14px}.node.core{grid-column:auto!important}header span{margin-left:0}.node ul{font-size:14px}}
+
+/* La estructura mantiene la referencia visual; el contenido se revisa antes de integrarlo. */
+.node{cursor:default}.node:before{display:none}.node h2{text-transform:none;letter-spacing:0;font-size:16px}.node ul{font-size:14px}.node strong{font-size:15px}.node li:before{content:none}.node ul ul{margin-bottom:10px}.node.core{outline:none}.principal{border:2.5px solid #a8322a}.principal h2{color:#a8322a}.uso{padding-top:8px;border-top:1px solid #1f252026;font-size:13px}.map{gap:24px 28px;padding:22px}.node{padding:18px}.node ul ul li{line-height:1.5}
+@media(max-width:800px){.node.backend{order:-2;grid-column:1/-1!important}.node.core{order:-1}}@media(max-width:560px){.map{padding:16px 12px}.paper{padding:14px}}
+</style>
+</head>
+<body>
+<main>
+<header><small>STACK</small><h1>Tecnologías que manejo</h1></header>
+<section class="paper" aria-label="Propuesta de contenido del stack">
+<div class="map">
+<article class="node backend principal"><h2>Backend</h2><ul><li><strong>Java · Spring Boot</strong><ul><li>Spring Security</li></ul></li><li>APIs REST · OpenAPI</li></ul></article>
+<article class="node core"><h2>Arquitectura en AWS</h2><ul><li><strong>ECS Fargate · SQS · IAM</strong></li><li>Terraform · Docker</li><li>CI/CD</li></ul></article>
+<article class="node datos"><h2>Datos y almacenamiento</h2><ul><li><strong>PostgreSQL</strong><ul><li>PostGIS · geolocalización</li><li>Flyway · migraciones</li></ul></li><li>Redis</li><li><strong>S3</strong><ul><li>S3 Glacier · archivado</li></ul></li></ul></article>
+<article class="node frontend"><h2>Web y móvil</h2><ul><li>TypeScript</li><li><strong>React</strong><ul><li>Vite</li></ul></li><li>React Native</li></ul></article>
+<article class="node pagos"><h2>Pasarelas de pago</h2><ul><li><strong>Payway · Bancard</strong></li></ul></article>
+<article class="node facturas"><h2>Facturación automática</h2><ul><li><strong>Koape</strong><ul><li>Paraguay</li></ul></li><li><strong>TusFacturas</strong><ul><li>Argentina</li></ul></li><li class="uso">Procesamiento asíncrono</li></ul></article>
+<article class="node identidad"><h2>Seguridad y KYC</h2><ul><li><strong>Didit</strong><ul><li>KYC y validación de documentos</li></ul></li><li><strong>Firebase</strong><ul><li>Gmail · iCloud · teléfono</li></ul></li></ul></article>
+</div>
+</section>
+<footer><span>Propuesta de contenido · sin aplicar al home</span><a href="stack-mesa-20261130.html">Comparar con la propuesta anterior</a></footer>
+</main>
+</body></html>

@@ -57,41 +57,33 @@ Esta versión sustituye la propuesta anterior y toma como base las palabras del 
 
 ### 03. Tecnologías que manejo
 
-Estado: propuesta pendiente de aprobación de Enrique. No aplicada a la página.
+Estado: segunda propuesta de contenido, pendiente de aprobación de Enrique. No aplicada al home. Sustituye la primera propuesta como opción de revisión; el HTML anterior se conserva para comparar.
 
-Referencia visual independiente: `stack-mesa-20261130.html`, disponible en http://127.0.0.1:8090/handoff/stack-mesa-20261130.html mientras el servidor local esté activo. Retoma el papel y el grafo del componente `SystemMap.tsx` de Mesa sin modificar ese componente ni `experiment/ui-lab`.
+Vista independiente: `stack-mesa-contenido-v2-20261130.html`.
 
-Propuesta: conservar «Tecnologías que manejo» como título y mostrar siete áreas, con «Arquitectura en AWS» en el centro. Las conexiones representan áreas de conocimiento, no la topología real de Chambito. El detalle de cada área se revela al seleccionarla para evitar otro párrafo autobiográfico.
+Esta ronda se centra en los textos y sus agrupaciones. La evaluación de encaje visual con el home completo se realizará después de que Claude integre el contenido aprobado. La distribución del HTML es una ayuda de revisión, no una especificación final de diseño.
 
-| Área | Contenido del nodo |
-| --- | --- |
-| Arquitectura en AWS | Diseño de servicios y entornos; ECS Fargate, SQS; Terraform, IAM; Docker, CI/CD. |
-| Backend y APIs | Java / Spring Boot → Spring Security; arquitectura modular; APIs REST → OpenAPI. |
-| Datos y persistencia | PostgreSQL → PostGIS (datos geográficos), Flyway (migraciones); Redis independiente; S3 → S3 Glacier (archivado). |
-| Interfaces web y móviles | TypeScript; React → Vite para web; React Native para móvil; integración con APIs. |
-| Pasarelas de pago | Payway, Bancard; confirmación y seguimiento; control de pagos duplicados. |
-| Facturación automática | Procesamiento asíncrono → Koape (Paraguay), TusFacturas (Argentina); estados y documentos fiscales. |
-| Seguridad y KYC | Didit → KYC y validación de documentos; Firebase → Gmail, iCloud, teléfono. |
+Título: «Tecnologías que manejo».
 
-Retirar el rótulo «Frontend (secundario)» y la nota que atribuye el frontend de forma general a otras personas. La aclaración sobre el pulido visual de un compañero corresponde al caso de Chambito, no al stack completo ni a los proyectos personales. El párrafo «Quién soy y cómo trabajo» conserva el modo de trabajar; aquí se muestran herramientas y usos concretos.
+| Área | Contenido principal | Contenido secundario y relación |
+| --- | --- | --- |
+| Backend | Java · Spring Boot; APIs REST · OpenAPI. | Spring Security debajo de Java/Spring Boot. |
+| Arquitectura en AWS | ECS Fargate · SQS · IAM; Terraform · Docker; CI/CD. | Terraform, Docker y CI/CD se agrupan aquí por su uso en infraestructura y despliegue; no se presentan como servicios propios de AWS. |
+| Datos y almacenamiento | PostgreSQL; Redis; S3. | Bajo PostgreSQL: PostGIS · geolocalización; Flyway · migraciones. Bajo S3: S3 Glacier · archivado. |
+| Web y móvil | TypeScript; React; React Native. | Vite debajo de React, como herramienta utilizada con él. |
+| Pasarelas de pago | Payway · Bancard. | Sin descripciones adicionales en el resumen. |
+| Facturación automática | Koape; TusFacturas. | Paraguay debajo de Koape; Argentina debajo de TusFacturas. «Procesamiento asíncrono» como nota del flujo de facturación. |
+| Seguridad y KYC | Didit; Firebase. | Bajo Didit: KYC y validación de documentos. Bajo Firebase: Gmail · iCloud · teléfono. |
 
-«Arquitectura en AWS» describe la experiencia de diseño e implementación; no afirma una certificación obtenida. El usuario indicó S3, SQS y Didit en esta ronda; los demás elementos proceden del stack previo y de las integraciones ya registradas. La selección de servicios sigue abierta para que Enrique agregue o quite los que correspondan. La versión en inglés queda pendiente.
+Se conservan las siete áreas y se da énfasis a backend y AWS. Cada área tiene un solo título. Se retiran las frases generales «Diseño de servicios y entornos», «Arquitectura modular», «Integración con APIs», «Confirmación y seguimiento», «Control de pagos duplicados» y «Estados y documentos fiscales» del resumen. Esto reduce lectura; no niega trabajo realizado ni altera los casos de proyecto.
 
-#### Jerarquía dentro de los nodos
+La segunda propuesta deja todo su contenido visible. Se retiran el panel explicativo al pie y la interacción de selección. También se retiran las conexiones sin etiquetas para evitar que parezca una topología real de los sistemas. Esos recursos podrán reconsiderarse durante la revisión global del home.
 
-Enrique solicita agrupar cada concepto con sus herramientas relacionadas debajo, con sangría y una guía vertical discreta. Evitar listas planas que den el mismo peso a todo. Aplicar esta jerarquía visual sin inventar dependencias técnicas: Flyway se utiliza para gestionar migraciones de PostgreSQL, pero no es una extensión de la base; Vite es una herramienta de desarrollo y build utilizada con React, no una parte de React.
+Las sangrías agrupan herramientas relacionadas, sin afirmar que una sea parte técnica de otra: Flyway gestiona migraciones y Vite se utiliza con React. Koape y TusFacturas aparecen como proveedores; el procesamiento asíncrono describe el flujo donde se integraron.
 
-En Seguridad y KYC se retira la línea genérica «Teléfono y correo electrónico». El nodo dice «Firebase» y debajo «Gmail · iCloud · teléfono», con el vocabulario solicitado por Enrique. Didit tiene debajo «KYC y validación de documentos». Esto no resuelve todavía si se trata de correos o de proveedores federados; no convertir Gmail/iCloud en Google/Apple ni afirmar un flujo OAuth sin confirmarlo.
+Se mantiene «Gmail · iCloud · teléfono» por pedido de Enrique. Antes de cambiar esos nombres por Google/Apple se debe verificar si el flujo utiliza proveedores federados o direcciones de correo. No se afirma un mecanismo OAuth en esta propuesta.
 
-En Facturación se muestra primero «Procesamiento asíncrono» y debajo «Koape · Paraguay» y «TusFacturas · Argentina». Los proveedores pertenecen al flujo de facturación presentado; no son librerías de una tecnología llamada procesamiento asíncrono.
-
-#### Ajustes indicados por Enrique
-
-Enrique indicó que no conoce ni ha usado Expo: se retira de esta propuesta. No atribuirle experiencia con esa herramienta por inferencia a partir de React Native. S3 Glacier y Firebase se incorporan por declaración del titular. Gmail e iCloud se registran aquí como correos electrónicos; no se afirma todavía que exista inicio de sesión mediante los proveedores Google y Apple.
-
-Se mantienen Terraform y Docker en la rama de arquitectura y despliegue, en vez de repetirlos en backend. Spring Security pasa a backend. S3 y S3 Glacier se ubican junto a datos y almacenamiento. Son criterios de organización propuestos; Enrique dejó margen para ajustarlos.
-
-Para el público se usa «Confirmación y seguimiento» y «Control de pagos duplicados». Como referencia técnica: un webhook es el aviso de la pasarela sobre un evento del pago; la conciliación comprueba la coincidencia entre el estado registrado en el sistema y el de la pasarela. Estas definiciones explican los términos, no agregan tareas nuevas al alcance declarado.
+No incluir Expo: Enrique indicó que no lo usó. No incluir «Frontend (secundario)» ni atribuir globalmente el frontend a compañeros; la aclaración del pulido visual ajeno corresponde al caso Chambito. «Arquitectura en AWS» describe responsabilidades y experiencia, no una certificación obtenida. La versión en inglés queda pendiente.
 
 ### 04. Rol en Chambito
 

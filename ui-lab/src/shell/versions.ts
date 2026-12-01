@@ -154,7 +154,7 @@ export const VERSIONS: VersionMeta[] = [
     tools: {
       shadcn: ['Dialog', 'Tooltip', 'Badge', 'Kbd'],
       magicui: ['Grid Pattern', 'Highlighter', 'Noise Texture'],
-      reactbits: ['Folder', 'TearTicket'],
+      reactbits: ['Folder', 'TearTicket', 'TiltedCard', 'BlurText'],
       motion: [
         'Carátula que entra con resorte; nombre impreso línea por línea (clip-path)',
         'Visor de pantallas: deslizar con arrastre e inercia, flechas y teclado',

@@ -1,0 +1,82 @@
+import type { ReactNode } from 'react'
+import { motion, useReducedMotion } from 'motion/react'
+import TiltedCard from '@/components/TiltedCard'
+import BlurText from '@/components/BlurText'
+import { PORTRAIT } from '@/content'
+import { useLang } from '@/lib/i18n'
+import { PROFILE_CARDS, PROFILE_INTRO, PROFILE_TEAM, type ProfileCard } from './profile'
+import './profile-letter.css'
+
+/** Mantiene «RISC-V» en una sola línea */
+const nb = (s: string) => s.split(/(RISC-V)/).map((p, k) => (p === 'RISC-V' ? <span key={k} className="whitespace-nowrap">{p}</span> : p))
+
+/**
+ * «Quién soy y cómo trabajo» — carta con foto (alternativa A).
+ * Retrato que se inclina hacia quien lee, presentación que se enfoca palabra por palabra,
+ * firma a mano y tres fichas con pestaña de color (los tonos de las carpetas de proyectos).
+ * Devuelve el contenido de la hoja; quien lo usa pone la hoja (.v6-sheet.pa-a).
+ */
+export function ProfileLetter({ experienceHref, cardDecor }: { experienceHref: string; cardDecor?: (index: number) => ReactNode }) {
+  const { c, lang, t } = useLang()
+  const reduce = useReducedMotion()
+  const emurv = c.projects.items.find((p) => p.id === 'emurv')?.href
+  const href = (card: ProfileCard) => (card.link?.to === 'experience' ? experienceHref : emurv)
+  const tabs = ['#7a5f25', '#4a5f40', '#8a3f2c']
+  return (
+    <>
+      <div className="pa-a-top">
+        <figure className="pa-a-photo">
+          <TiltedCard
+            imageSrc={PORTRAIT}
+            altText={c.hero.photoAlt}
+            containerHeight="330px"
+            containerWidth="250px"
+            imageHeight="330px"
+            imageWidth="250px"
+            radius={3}
+            rotateAmplitude={9}
+            scaleOnHover={1.03}
+            glare={0.18}
+            shadow={0.45}
+            showTooltip={false}
+            flipOnClick={false}
+            gyroscope={false}
+          />
+          <figcaption className="pa-a-sign" aria-hidden="true">Enrique</figcaption>
+        </figure>
+        <div className="pa-a-words">
+          {reduce ? (
+            <p className="pa-a-lede">{PROFILE_INTRO[lang]}</p>
+          ) : (
+            <BlurText text={PROFILE_INTRO[lang]} animateBy="words" direction="bottom" delay={28} stepDuration={0.32} className="pa-a-lede" />
+          )}
+          <p className="pa-a-team">{PROFILE_TEAM[lang]}</p>
+        </div>
+      </div>
+      <div className="pa-a-cards">
+        {PROFILE_CARDS.map((card, i) => (
+          <motion.article
+            key={card.id}
+            className="pa-a-card"
+            style={{ ['--tab' as string]: tabs[i] }}
+            initial={{ y: 26, opacity: 0, rotate: [-1.2, 0.8, -0.6][i] * 2 }}
+            whileInView={{ y: 0, opacity: 1, rotate: [-1.2, 0.8, -0.6][i] }}
+            whileHover={{ y: -5, rotate: 0 }}
+            viewport={{ once: true, margin: '-60px' }}
+            transition={{ type: 'spring', stiffness: 160, damping: 16, delay: 0.1 * i }}
+          >
+            {cardDecor?.(i)}
+            <h3><span>{card.title[lang]}</span></h3>
+            <p>{nb(card.text[lang])}</p>
+            {card.link && (
+              <a className="go" href={href(card)}>
+                {card.link.label[lang]} <span aria-hidden="true">→</span>
+              </a>
+            )}
+          </motion.article>
+        ))}
+      </div>
+      <span className="sr-only">{t({ en: 'Signed: Enrique', es: 'Firmado: Enrique' })}</span>
+    </>
+  )
+}

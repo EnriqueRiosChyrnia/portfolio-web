@@ -14,7 +14,7 @@ import { VERSIONS, type VersionMeta } from './versions'
  * Panel de control del laboratorio (no es parte del diseño de las propuestas).
  * Grafito neutro para no competir con ninguna de las cuatro paletas.
  */
-export function Switcher({ current }: { current: VersionMeta | null }) {
+export function Switcher({ current, bottom = false }: { current: VersionMeta | null; bottom?: boolean }) {
   const { lang, toggle } = useLang()
   const [open, setOpen] = useState(() => window.innerWidth > 720)
   const [info, setInfo] = useState(false)
@@ -35,7 +35,7 @@ export function Switcher({ current }: { current: VersionMeta | null }) {
 
   return (
     <>
-      <div className={`lab-switcher fixed ${current?.switcher === 'bottom' ? 'bottom-3' : 'top-3'} right-3 z-[60] font-[IBM_Plex_Mono] text-[11px] tracking-[0.08em] text-[#d9dccf] print:hidden`}>
+      <div className={`lab-switcher fixed ${current?.switcher === 'bottom' || bottom ? 'bottom-3' : 'top-3'} right-3 z-[60] font-[IBM_Plex_Mono] text-[11px] tracking-[0.08em] text-[#d9dccf] print:hidden`}>
         <motion.div
           layout
           transition={{ type: 'spring', stiffness: 420, damping: 34 }}

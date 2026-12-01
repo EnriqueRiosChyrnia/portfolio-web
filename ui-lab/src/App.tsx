@@ -1,4 +1,4 @@
-import { Suspense, useEffect } from 'react'
+import { Suspense, lazy, useEffect } from 'react'
 import { AnimatePresence, MotionConfig, motion } from 'motion/react'
 import { TooltipProvider } from '@/components/ui/tooltip'
 import { LangProvider, useLang } from '@/lib/i18n'
@@ -6,6 +6,10 @@ import { usePath, useLinkInterception } from '@/shell/router'
 import { VERSIONS } from '@/shell/versions'
 import { Switcher } from '@/shell/Switcher'
 import Landing from '@/shell/Landing'
+
+// Página de comparación de alternativas del perfil (HOME 06)
+const PerfilAlternativas = lazy(() => import('@/versions/mesa/PerfilAlternativas'))
+const AperturaAlternativas = lazy(() => import('@/versions/mesa/AperturaAlternativas'))
 
 function Feed() {
   // Cortina de cambio de propuesta: una hoja de papel continuo que pasa por delante.
@@ -34,18 +38,19 @@ function Routes() {
   useLinkInterception()
 
   useEffect(() => {
+    if (path.startsWith('/perfil') || path.startsWith('/apertura')) return
     document.title = current ? `${current.code} · ${current.name[lang]} — UI Lab` : 'UI Lab — 6 propuestas del HOME'
-  }, [current, lang])
+  }, [current, lang, path])
 
   const Page = current?.Component
   return (
     <>
-      <Switcher current={current} />
+      <Switcher current={current} bottom={path.startsWith('/perfil') || path.startsWith('/apertura')} />
       <AnimatePresence>
         <Feed key={path} />
       </AnimatePresence>
       <Suspense fallback={<div className="min-h-screen bg-[#1b1c1e]" />}>
-        {Page ? <Page key={current.id} /> : <Landing />}
+        {Page ? <Page key={current.id} /> : path === '/perfil' || path === '/perfil/' ? <PerfilAlternativas /> : path === '/apertura' || path === '/apertura/' ? <AperturaAlternativas /> : <Landing />}
       </Suspense>
     </>
   )

@@ -1,0 +1,180 @@
+/* ─── Apertura del HOME 06 · opción C «Two sheets side by side» ───
+   Base: handoff/perfil-integrado-20261130/src/opening.css (sin controles ni variante B).
+   Al final: sujetadores para las cuatro alternativas de acabado (fx-pin, fx-tape, fx-magnet, fx-clip). */
+
+.opening {
+  padding-top: 24px;
+}
+
+.opening-identity {
+  padding-block: clamp(24px, 4vw, 46px);
+}
+
+.opening-identity h1 {
+  margin: 0;
+  max-width: 25ch;
+  font: 500 clamp(33px, 4.7vw, 64px)/1.06 var(--font-fraunces);
+  font-variation-settings: "opsz" 60;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+
+.opening-role {
+  margin: 14px 0 0;
+  font-size: clamp(13px, 1.45vw, 16px);
+  line-height: 1.55;
+}
+
+.opening-profile {
+  margin-top: clamp(24px, 3.2vw, 43px);
+}
+
+.opening-profile .v6-sechead {
+  margin-bottom: 16px;
+}
+
+@media (min-width: 1080px) {
+  .opening--c {
+    display: grid;
+    grid-template-columns: minmax(0, .85fr) minmax(0, 2fr);
+    grid-template-rows: auto auto auto;
+    column-gap: 26px;
+    row-gap: 14px;
+    align-items: start;
+  }
+
+  .opening--c .opening-identity {
+    grid-column: 1;
+    grid-row: 2;
+    padding: 30px 26px 32px;
+    margin-top: 12px;
+    z-index: 1;
+    transform: rotate(-.6deg);
+  }
+
+  .opening--c h1 {
+    font-size: clamp(34px, 3.5vw, 48px);
+    text-wrap: initial;
+  }
+
+  .opening--c .opening-role {
+    margin-top: 20px;
+  }
+
+  .opening--c .opening-profile {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-row: 1 / 4;
+    grid-template-columns: subgrid;
+    grid-template-rows: subgrid;
+    margin: 0;
+  }
+
+  .opening--c .opening-letter {
+    display: contents;
+  }
+
+  .opening--c .opening-letter::after {
+    content: none;
+  }
+
+  .opening--c .v6-sechead {
+    grid-column: 2;
+    grid-row: 1;
+    margin: 0;
+  }
+
+  .opening--c .v6-sechead h2 {
+    font-size: clamp(30px, 3.5vw, 42px);
+  }
+
+  .opening--c .pa-a-top {
+    grid-column: 2;
+    grid-row: 2;
+    grid-template-columns: minmax(150px, .8fr) minmax(0, 1.5fr);
+    gap: 26px;
+    padding: 36px 30px 28px;
+    background: var(--paper);
+    box-shadow: 0 18px 34px -20px #000b;
+  }
+
+  .opening--c .pa-a-photo .tilted-card {
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 25 / 33;
+  }
+
+  .opening--c .pa-a-photo .tilted-card__stage,
+  .opening--c .pa-a-photo .tilted-card__inner {
+    width: 100% !important;
+    height: 100% !important;
+  }
+
+  .opening--c .pa-a-lede {
+    font-size: clamp(20px, 2vw, 27px);
+  }
+
+  .opening--c .pa-a-team {
+    margin-top: 16px;
+    padding-left: 13px;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  .opening--c .pa-a-cards {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    margin: 10px 0 0;
+    padding: 0;
+    border: 0;
+  }
+}
+
+.opening-identity { position: relative; }
+
+/* ── Sujetadores ── */
+.fx { position: absolute; z-index: 6; pointer-events: none; line-height: 0; }
+.fx svg { display: block; overflow: visible; }
+
+.fx-pin.center { top: -16px; left: 50%; margin-left: -23px; }
+.fx-pin.right { top: -16px; right: 18px; }
+
+.fx-clip.center { top: -32px; left: 50%; margin-left: -28px; transform-origin: 50% 0; }
+.fx-clip.right { top: -32px; right: 18px; transform-origin: 50% 0; }
+
+.fx-magnet.center { top: -11px; left: 50%; margin-left: -14px; }
+.fx-magnet.right { top: -11px; right: 24px; }
+.fx-magnet .dome {
+  display: block; width: 28px; height: 28px; border-radius: 50%;
+  background: radial-gradient(circle at 34% 28%, rgba(255, 255, 255, 0.6) 0 14%, rgba(255, 255, 255, 0) 38%), radial-gradient(circle at 50% 50%, var(--tone) 0 62%, color-mix(in srgb, var(--tone) 70%, #000) 100%);
+  box-shadow: inset 0 -3px 5px rgba(0, 0, 0, 0.3), 0 3px 4px -1px rgba(0, 0, 0, 0.45), 4px 9px 14px -6px rgba(0, 0, 0, 0.45);
+}
+
+.fx-tape {
+  width: 104px; height: 28px; transform-origin: 50% 50%; overflow: hidden;
+  background: rgba(241, 236, 214, 0.68); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.14);
+  clip-path: polygon(2% 0, 98% 0, 100% 22%, 97% 44%, 100% 66%, 97% 86%, 99% 100%, 2% 100%, 0 82%, 3% 62%, 0 40%, 3% 20%);
+}
+.fx-tape .fx-tape-fiber { position: absolute; inset: 0; width: 100%; height: 100%; mix-blend-mode: multiply; opacity: 0.6; }
+.fx-tape.tl { top: -8px; left: -40px; }
+.fx-tape.tr { top: -8px; right: -40px; }
+.fx-tape.bl { bottom: -8px; left: -40px; }
+.fx-tape.br { bottom: -8px; right: -40px; }
+
+/* La sombra acompaña al sujetador: papel tirante cerca del punto de sujeción */
+.finish-pin .opening-identity, .finish-pin .pa-a-card,
+.finish-clip .opening-identity, .finish-clip .pa-a-card,
+.finish-magnet .opening-identity, .finish-magnet .pa-a-card {
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.2), 0 26px 30px -22px rgba(0, 0, 0, 0.85), 0 6px 16px -10px rgba(0, 0, 0, 0.35);
+}
+.finish-tape .opening-identity, .finish-tape .pa-a-card { box-shadow: 0 1px 1px rgba(0, 0, 0, 0.18), 0 12px 18px -14px rgba(0, 0, 0, 0.6); }
+/* Con pinza o imán arriba, se deja aire para el sujetador */
+.finish-clip .pa-a-cards, .finish-pin .pa-a-cards, .finish-magnet .pa-a-cards { row-gap: 46px; }
+@media (max-width: 1079px) { .finish-clip .opening-profile, .finish-pin .opening-profile { margin-top: 40px; } }
+
+/* Con sujetador, la pestaña deja libre la esquina derecha (en móvil ocupaba casi todo el ancho) */
+.opening:not(.finish-none) .pa-a-card h3 { right: 70px; }
+@media (max-width: 480px) { .opening:not(.finish-none) .pa-a-card h3 span { font-size: 16px; } }
+/* La cinta sobresale de la hoja: en pantallas angostas se recorta dentro de la plancha */
+@media (max-width: 1079px) { .finish-tape .fx-tape.tr, .finish-tape .fx-tape.br { right: -22px; } .finish-tape .fx-tape.tl { left: -22px; } }
+.opening:not(.finish-none) .pa-a-card { padding-top: 48px; }

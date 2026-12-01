@@ -3,15 +3,14 @@ import { motion, useReducedMotion } from 'motion/react'
 import { ArrowUpRight, Images, RotateCcw } from 'lucide-react'
 import Folder from '@/components/Folder'
 import TearTicket from '@/components/TearTicket'
-import { Highlighter } from '@/components/ui/highlighter'
 import { NoiseTexture } from '@/components/ui/noise-texture'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
-import { EMAIL, LINKEDIN, LINKEDIN_LABEL, PORTRAIT, type Project } from '@/content'
+import { EMAIL, LINKEDIN, LINKEDIN_LABEL, type Project } from '@/content'
 import { Rich, useLang } from '@/lib/i18n'
 import { SCREENS } from './screens'
 import { SystemMap } from './SystemMap'
 import { STACK_TITLE } from './stack'
-import { PROFILE_CARDS, PROFILE_INTRO, PROFILE_TEAM } from './profile'
+import { Opening } from './Opening'
 import { AppleIcon, GooglePlayIcon } from './StoreIcons'
 import { Viewer } from './Viewer'
 import './mesa.css'
@@ -38,21 +37,6 @@ function useWidth() {
 }
 
 const spring = { type: 'spring', stiffness: 110, damping: 18 } as const
-
-/** Una línea que sale de la impresora: se descubre de izquierda a derecha. */
-function Printed({ children, delay = 0, className, as = 'div' }: { children: ReactNode; delay?: number; className?: string; as?: 'div' | 'p' | 'span' }) {
-  const M = motion[as]
-  return (
-    <M
-      className={className}
-      initial={{ clipPath: 'inset(0 100% 0 0)' }}
-      animate={{ clipPath: 'inset(0 0% 0 0)' }}
-      transition={{ duration: 0.55, delay, ease: [0.3, 0, 0.2, 1] }}
-    >
-      {children}
-    </M>
-  )
-}
 
 /** Hoja de papel que se apoya sobre la mesa al entrar en vista. */
 function Sheet({ children, className = '', tilt = 0.3, folio }: { children: ReactNode; className?: string; tilt?: number; folio: string }) {
@@ -89,16 +73,10 @@ export default function Mesa() {
   const [view, setView] = useState<{ p: Project; i: number } | null>(null)
   const [copied, setCopied] = useState(false)
   const [ticket, setTicket] = useState(0)
-  const today = new Date().toISOString().slice(0, 10)
   const year = new Date().getFullYear()
   const folderSize = vw < 420 ? 1.02 : vw < 1000 ? 1.25 : vw < 1200 ? 1.12 : 1.3
   const ticketW = Math.min(460, vw - 56)
 
-  const marker = (s: string) => (
-    <Highlighter action="highlight" color="rgba(240,206,88,.62)" isView padding={2} animationDuration={900}>
-      <b>{s}</b>
-    </Highlighter>
-  )
 
   const [active, setActive] = useState('')
   useEffect(() => {
@@ -156,116 +134,8 @@ export default function Mesa() {
         </button>
       </div>
 
-      {/* ── CARÁTULA: hoja de papel continuo sobre la plancha ── */}
-      <motion.header
-        className="v6-cover v6-paper"
-        initial={reduce ? false : { y: 90, opacity: 0, rotate: 0.8 }}
-        animate={{ y: 0, opacity: 1, rotate: -0.35 }}
-        transition={{ type: 'spring', stiffness: 70, damping: 16, mass: 1.1 }}
-      >
-        <div className="v6-cover-in" data-folio="EC · 00">
-          <dl className="v6-jobhead">
-            <div><dt>JOB</dt><dd>{c.hero.job}</dd></div>
-            <div><dt>{c.hero.area}</dt><dd>Backend · APIs</dd></div>
-            <div><dt>{c.hero.date}</dt><dd>{today}</dd></div>
-          </dl>
-          <div className="v6-cover-grid">
-            <div className="v6-cover-text">
-              <h1 className="v6-name" aria-label="Enrique Chyrnia">
-                <Printed delay={0.35}>ENRIQUE</Printed>
-                <Printed delay={0.6}>CHYRNIA</Printed>
-              </h1>
-              <Printed as="p" className="v6-role" delay={0.85}>{c.hero.role}</Printed>
-              <motion.p
-                className="v6-lead"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 1.05, duration: 0.5 }}
-              >
-                <Rich text={c.hero.lead} hl={marker} />
-              </motion.p>
-              <ul className="v6-facts">
-                {c.hero.facts.map((f, i) => (
-                  <motion.li
-                    key={f.k}
-                    initial={{ opacity: 0, y: 8 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 1.25 + i * 0.12 }}
-                  >
-                    <b>{f.k}</b>
-                    <span>{f.v}</span>
-                  </motion.li>
-                ))}
-              </ul>
-            </div>
-
-            <motion.figure
-              className="v6-photo"
-              initial={reduce ? false : { y: -70, rotate: -9, opacity: 0 }}
-              animate={{ y: 0, rotate: 2.2, opacity: 1 }}
-              transition={{ type: 'spring', stiffness: 120, damping: 12, delay: 0.55 }}
-              whileHover={{ rotate: 0.6, y: -4 }}
-            >
-              <svg className="clip" viewBox="0 0 34 76" aria-hidden="true">
-                <path d="M9 22 v34 a8 8 0 0 0 16 0 V14 a11 11 0 0 0 -22 0 v44" fill="none" stroke="#8f979c" strokeWidth="4" strokeLinecap="round" />
-                <path d="M9 22 v34 a8 8 0 0 0 16 0 V14" fill="none" stroke="#e3e7ea" strokeWidth="1.4" strokeLinecap="round" />
-              </svg>
-              <img src={PORTRAIT} alt={c.hero.photoAlt} width={900} height={1199} />
-              <figcaption>{c.hero.photoCaption}</figcaption>
-            </motion.figure>
-          </div>
-          <motion.span
-            className="v6-stamp-hero"
-            aria-hidden="true"
-            initial={reduce ? false : { opacity: 0, scale: 2.6, rotate: -14 }}
-            animate={{ opacity: 0.9, scale: 1, rotate: -7 }}
-            transition={{ type: 'spring', stiffness: 600, damping: 22, delay: 1.6 }}
-          >
-            API-FIRST
-          </motion.span>
-        </div>
-      </motion.header>
-
-      {/* ── 01 PERFIL: carta ── */}
-      <section id="perfil" className="v6-sec">
-        <SecHead no="DOC. 01" title={c.profile.title} />
-        <Sheet tilt={0.25} folio="01">
-          <div className="v6-letter">
-            <div className="body">
-              <p className="lede">{PROFILE_INTRO[lang]}</p>
-              <p className="team">{PROFILE_TEAM[lang]}</p>
-            </div>
-            <div className="v6-pcards">
-              {PROFILE_CARDS.map((card, i) => {
-                const href = card.link?.to === 'experience' ? '#experiencia' : c.projects.items.find((p) => p.id === 'emurv')?.href
-                return (
-                  <motion.article
-                    key={card.id}
-                    className="v6-pcard"
-                    aria-labelledby={`v6-pc-${card.id}`}
-                    initial={{ y: 18, opacity: 0 }}
-                    whileInView={{ y: 0, opacity: 1 }}
-                    viewport={{ once: true, margin: '-60px' }}
-                    transition={{ type: 'spring', stiffness: 170, damping: 20, delay: 0.08 * i }}
-                  >
-                    <h3 id={`v6-pc-${card.id}`}>{card.title[lang]}</h3>
-                    <p>
-                      {card.text[lang].split(/(RISC-V)/).map((part, k) =>
-                        part === 'RISC-V' ? <span key={k} className="whitespace-nowrap">{part}</span> : part,
-                      )}
-                    </p>
-                    {card.link && href && (
-                      <a className="go" href={href}>
-                        {card.link.label[lang]} <span aria-hidden="true">→</span>
-                      </a>
-                    )}
-                  </motion.article>
-                )
-              })}
-            </div>
-          </div>
-        </Sheet>
-      </section>
+      {/* ── APERTURA (opción C): ficha de identidad + «Quién soy y cómo trabajo» ── */}
+      <Opening />
 
       {/* ── 02 STACK: mapa de sistema en papel de dibujo ── */}
       <section id="stack" className="v6-sec">

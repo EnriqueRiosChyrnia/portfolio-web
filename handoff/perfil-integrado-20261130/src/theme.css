@@ -1,0 +1,10 @@
+@import '@home/index.css';
+/* Los componentes reutilizados están fuera de esta carpeta de prueba. */
+@source '/Users/enriqueemmanuelrioschyrnia/Documents/CV/portfolio-ui-lab/ui-lab/src';
+@source './';
+:root {
+  --font-plex: 'IBM Plex Mono', 'Courier New', monospace;
+  --font-fraunces: 'Fraunces Variable', Georgia, serif;
+  --font-hand: 'Caveat', cursive;
+  --font-cond: 'IBM Plex Sans Condensed', 'Arial Narrow', sans-serif;
+}

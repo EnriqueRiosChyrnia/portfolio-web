@@ -1,0 +1,24 @@
+/* «Quién soy y cómo trabajo» — carta con foto (usada en el home y en /perfil) */
+.pa-a-top { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 52px; align-items: center; }
+@media (max-width: 860px) { .pa-a-top { grid-template-columns: 1fr; gap: 30px; justify-items: center; } }
+.pa-a-photo { position: relative; margin: 0; transform: rotate(-2deg); }
+.pa-a-photo::before { /* clip */
+  content: ""; position: absolute; z-index: 5; top: -18px; left: 36px; width: 18px; height: 52px; border: 3px solid #8f979c; border-radius: 10px; border-bottom-color: transparent;
+  filter: drop-shadow(1px 2px 1px rgba(0, 0, 0, 0.3));
+}
+.pa-a-sign { margin-top: 10px; text-align: right; font-family: var(--font-hand); font-size: 38px; line-height: 1; color: var(--blue); transform: rotate(-4deg); }
+.pa-a-words { min-width: 0; }
+.pa-a-lede { margin: 0; font-family: var(--font-fraunces); font-size: clamp(25px, 2.6vw, 34px); line-height: 1.38; letter-spacing: -0.012em; font-variation-settings: "opsz" 60; }
+.pa-a-team { position: relative; margin: 26px 0 0; padding-left: 20px; max-width: 64ch; font-size: 15px; line-height: 1.85; color: var(--ink-2); border-left: 3px solid var(--red); }
+.pa-a-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px; margin-top: 54px; padding-top: 34px; border-top: 1px dashed rgba(31, 37, 32, 0.3); }
+@media (max-width: 900px) { .pa-a-cards { grid-template-columns: 1fr; gap: 34px; } }
+.pa-a-card { position: relative; display: flex; flex-direction: column; align-items: flex-start; padding: 30px 22px 22px; margin-top: 14px; background: #fbf8ee; border: 1px solid rgba(31, 37, 32, 0.18); border-top: 4px solid var(--tab); box-shadow: 0 14px 22px -16px rgba(0, 0, 0, 0.6); }
+.pa-a-card h3 { position: absolute; top: -17px; left: 16px; margin: 0; }
+.pa-a-card h3 span { display: inline-block; padding: 5px 14px 6px; background: var(--tab); color: #fff; border-radius: 6px 6px 0 0; font-family: var(--font-fraunces); font-size: 18px; font-weight: 560; line-height: 1.2; text-shadow: 0 1px 1px rgba(0, 0, 0, 0.25); }
+.pa-a-card p { margin: 0; font-size: 14.5px; line-height: 1.8; color: var(--ink-2); }
+.pa-a-card .go { margin-top: auto; padding-top: 16px; }
+
+.pa-a .go { font-size: 13.5px; font-weight: 600; color: var(--red); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.pa-a .go:hover { text-decoration-thickness: 2px; }
+.pa-a .go:focus-visible { outline: 2px solid var(--red); outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) { .pa-a-photo { transform: rotate(-2deg); } }

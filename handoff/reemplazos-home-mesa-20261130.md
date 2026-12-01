@@ -66,16 +66,24 @@ Propuesta: conservar «Tecnologías que manejo» como título y mostrar siete á
 | Área | Contenido del nodo |
 | --- | --- |
 | Arquitectura en AWS | Diseño de servicios y entornos; ECS Fargate, SQS; Terraform, IAM; Docker, CI/CD. |
-| Backend y APIs | Java, Spring Boot; Spring Security; arquitectura modular; REST, OpenAPI. |
-| Datos y persistencia | PostgreSQL, Flyway; PostGIS, Redis; S3, S3 Glacier. |
-| Interfaces web y móviles | TypeScript, React, Vite; React Native; integración con APIs. |
+| Backend y APIs | Java / Spring Boot → Spring Security; arquitectura modular; APIs REST → OpenAPI. |
+| Datos y persistencia | PostgreSQL → PostGIS (datos geográficos), Flyway (migraciones); Redis independiente; S3 → S3 Glacier (archivado). |
+| Interfaces web y móviles | TypeScript; React → Vite para web; React Native para móvil; integración con APIs. |
 | Pasarelas de pago | Payway, Bancard; confirmación y seguimiento; control de pagos duplicados. |
-| Facturación automática | Koape, TusFacturas; procesamiento asíncrono; estados y documentos fiscales. |
-| Seguridad y KYC | Didit para KYC y validación de documentos; Firebase Authentication; teléfono y correo electrónico. |
+| Facturación automática | Procesamiento asíncrono → Koape (Paraguay), TusFacturas (Argentina); estados y documentos fiscales. |
+| Seguridad y KYC | Didit → KYC y validación de documentos; Firebase → Gmail, iCloud, teléfono. |
 
 Retirar el rótulo «Frontend (secundario)» y la nota que atribuye el frontend de forma general a otras personas. La aclaración sobre el pulido visual de un compañero corresponde al caso de Chambito, no al stack completo ni a los proyectos personales. El párrafo «Quién soy y cómo trabajo» conserva el modo de trabajar; aquí se muestran herramientas y usos concretos.
 
 «Arquitectura en AWS» describe la experiencia de diseño e implementación; no afirma una certificación obtenida. El usuario indicó S3, SQS y Didit en esta ronda; los demás elementos proceden del stack previo y de las integraciones ya registradas. La selección de servicios sigue abierta para que Enrique agregue o quite los que correspondan. La versión en inglés queda pendiente.
+
+#### Jerarquía dentro de los nodos
+
+Enrique solicita agrupar cada concepto con sus herramientas relacionadas debajo, con sangría y una guía vertical discreta. Evitar listas planas que den el mismo peso a todo. Aplicar esta jerarquía visual sin inventar dependencias técnicas: Flyway se utiliza para gestionar migraciones de PostgreSQL, pero no es una extensión de la base; Vite es una herramienta de desarrollo y build utilizada con React, no una parte de React.
+
+En Seguridad y KYC se retira la línea genérica «Teléfono y correo electrónico». El nodo dice «Firebase» y debajo «Gmail · iCloud · teléfono», con el vocabulario solicitado por Enrique. Didit tiene debajo «KYC y validación de documentos». Esto no resuelve todavía si se trata de correos o de proveedores federados; no convertir Gmail/iCloud en Google/Apple ni afirmar un flujo OAuth sin confirmarlo.
+
+En Facturación se muestra primero «Procesamiento asíncrono» y debajo «Koape · Paraguay» y «TusFacturas · Argentina». Los proveedores pertenecen al flujo de facturación presentado; no son librerías de una tecnología llamada procesamiento asíncrono.
 
 #### Ajustes indicados por Enrique
 

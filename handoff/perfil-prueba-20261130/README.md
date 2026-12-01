@@ -11,3 +11,5 @@ Referencia visual: captura de «Quién soy y cómo trabajo» compartida por Enri
 El enlace de EmuRV abre la página local del proyecto dentro de este repositorio. No se integró en el home ni se publicó.
 
 Verificación: componente abierto en el navegador; tres tarjetas renderizadas, fuente local cargada y sin errores de consola observados. En las medidas DOM comprobadas de escritorio y móvil no se detectó desbordamiento horizontal. Captura completa de la propuesta: `vista-completa.jpg`. La revisión del encaje con el home completo queda pendiente de su integración posterior.
+
+Última revisión breve: se acorta el texto de trabajo en equipo, se simplifica la descripción de certificaciones y se identifica EmuRV como emulador educativo de RISC-V. Chambito queda como presentación del doble rol, con enlace a la sección de experiencia del home local; el inventario de implementaciones permanece en sus casos. Son cambios en la prueba, no en el home.

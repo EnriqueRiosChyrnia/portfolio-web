@@ -11,21 +11,22 @@ class PerfilProfesional extends HTMLElement {
         </header>
         <div class="sheet">
           <div class="introduction">
-            <p class="lede">Buenas, tengo 25 años y me apasiona la tecnología. Me gusta especialmente el backend y el entorno cloud. También suelo involucrarme en el diseño de soluciones y en el relevamiento de requisitos.</p>
-            <p class="teamwork">Cuando trabajo en equipo, redacto contratos OpenAPI y especificaciones para organizar y repartir las tareas entre mis compañeros. Soy más eficiente cuando me encargo de módulos completos, aunque soy flexible y me adapto a la forma de trabajar del equipo.</p>
+            <p class="lede">Buenas, tengo 25 años y me apasiona la tecnología. Me gusta especialmente el backend y el entorno cloud. También participo en el diseño de soluciones y el relevamiento de requisitos.</p>
+            <p class="teamwork">Cuando trabajo en equipo, redacto contratos OpenAPI y especificaciones para repartir las tareas. Soy más eficiente cuando me encargo de módulos completos, aunque me adapto a cómo se organiza el equipo.</p>
           </div>
           <div class="cards">
             <article class="card">
               <h2>Mi trabajo en Chambito</h2>
-              <p>Desarrollo backend y diseño soluciones en AWS. Implementé módulos completos, integraciones de pagos y facturación automática.</p>
+              <p>Trabajo en backend y arquitectura de soluciones en AWS.</p>
+              <a href="http://localhost:5180/mesa#experiencia">Ver mi experiencia <span aria-hidden="true">→</span></a>
             </article>
             <article class="card">
               <h2>Lo que estoy aprendiendo</h2>
-              <p>Estoy preparando certificaciones de AWS para profundizar y acreditar los conocimientos que aplico en el trabajo.</p>
+              <p>Estoy preparando certificaciones de AWS para respaldar lo que vengo aprendiendo en el trabajo.</p>
             </article>
             <article class="card">
               <h2>Mi tesis: EmuRV</h2>
-              <p>Estoy terminando Ingeniería Informática y desarrollando EmuRV como proyecto de tesis.</p>
+              <p>Estoy terminando Ingeniería Informática. Mi tesis es EmuRV, un emulador educativo de RISC-V.</p>
               <a href="/emurv.html">Ver el proyecto <span aria-hidden="true">→</span></a>
             </article>
           </div>

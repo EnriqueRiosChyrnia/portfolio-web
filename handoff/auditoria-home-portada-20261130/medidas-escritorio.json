@@ -1,0 +1,36 @@
+{
+  "blocks": [
+    {
+      "class": "v6-cover v6-paper",
+      "cssWidth": "1180px",
+      "height": 664,
+      "left": 44,
+      "maxWidth": "1180px",
+      "transform": "matrix(0.999981, -0.00610861, 0.00610861, 0.999981, 0, 0)",
+      "width": 1180
+    },
+    {
+      "class": "v6-sheet pa-a",
+      "cssWidth": "1100px",
+      "height": 793,
+      "left": 85,
+      "maxWidth": "none",
+      "transform": "matrix(0.99999, 0.00436331, -0.00436331, 0.99999, 0, 0)",
+      "width": 1100
+    },
+    {
+      "class": "v6-sheet v6-draft",
+      "cssWidth": "1100px",
+      "height": 908,
+      "left": 85,
+      "maxWidth": "none",
+      "transform": "matrix(0.999994, -0.00349065, 0.00349065, 0.999994, 0, 0)",
+      "width": 1100
+    }
+  ],
+  "coverText": "JOB\nPORTFOLIO — CARÁTULA\nÁREA\nBACKEND · APIS\nFECHA\n2026-12-01\nENRIQUE\nCHYRNIA\n\nBACKEND · APIS & INTEGRACIÓN · SISTEMAS CLOUD\n\nHago backend para sistemas web: APIs, integración con servicios externos, datos y despliegue en cloud. Trabajo \nAPI-first y dejo anotadas las decisiones técnicas con sus trade-offs.\n\nBACKEND\nAPIs · integración · despliegue\nAPI-FIRST\nel contrato como fuente de verdad\nCLOUD\nmódulos desplegados y probados\nAPI-FIRST",
+  "viewport": {
+    "height": 909,
+    "width": 1272
+  }
+}

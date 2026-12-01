@@ -1,5 +1,7 @@
 # portfolio-web — Documentación completa del proyecto
 
+Preferencia compartida para futuras sesiones: antes de trabajar en componentes visuales, leer `handoff/preferencias-componentes-portfolio.md`. Enrique prefiere explorar Magic UI y React Bits mediante el MCP de shadcn y adaptar los recursos a la coherencia del portafolio, priorizando lectura y contenido útil para un entrevistador. El documento distingue fuentes consultadas de componentes realmente incorporados.
+
 > Este archivo es la fuente de contexto para cualquier sesión de Claude (Code o Design) que trabaje
 > sobre este repositorio. Léelo entero antes de tocar nada. Cubre arquitectura, sistema visual,
 > sistema de idiomas, convenciones, el contenido de cada página y las recetas para crear o

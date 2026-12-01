@@ -1,17 +1,19 @@
-import { useEffect, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
-import { ArrowUpRight, Images, RotateCcw } from 'lucide-react'
+import { ArrowUpRight, GraduationCap, Images, Pause, RotateCcw } from 'lucide-react'
 import Folder from '@/components/Folder'
 import TearTicket from '@/components/TearTicket'
 import { NoiseTexture } from '@/components/ui/noise-texture'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
-import { EMAIL, LINKEDIN, LINKEDIN_LABEL, MEDIA, type Project } from '@/content'
-import { Rich, useLang } from '@/lib/i18n'
+import { EMAIL, LINKEDIN, LINKEDIN_LABEL, type Project } from '@/content'
+import { useLang } from '@/lib/i18n'
 import { SCREENS } from './screens'
 import { SystemMap } from './SystemMap'
 import { STACK_TITLE } from './stack'
 import { Opening } from './Opening'
-import { AppleIcon, GooglePlayIcon } from './StoreIcons'
+import { CHAMBITO } from './chambito'
+import { PROJECT_CARD, PROJECTS_INTRO, PROJECTS_TITLE } from './projects'
+import { ChambitoCard } from './ChambitoCard'
 import { Viewer } from './Viewer'
 import './mesa.css'
 
@@ -67,10 +69,21 @@ function SecHead({ no, title, aside }: { no: string; title: string; aside?: Reac
 export default function Mesa() {
   const { c, t, lang, toggle } = useLang()
   const reduce = useReducedMotion()
-  const wide = useMedia('(min-width: 901px)')
   const mapWide = useMedia('(min-width: 1080px)')
   const vw = useWidth()
   const [view, setView] = useState<{ p: Project; i: number } | null>(null)
+  // El visor se abre por código: guardamos el control que lo abrió (botón o miniatura) para devolverle el foco al cerrar.
+  const opener = useRef<HTMLElement | null>(null)
+  const openView = (p: Project, i: number) => {
+    opener.current = document.activeElement instanceof HTMLElement && document.activeElement !== document.body ? document.activeElement : null
+    setView({ p, i })
+  }
+  const closeView = () => {
+    setView(null)
+    const el = opener.current
+    opener.current = null
+    if (el) requestAnimationFrame(() => requestAnimationFrame(() => el.isConnected && el.focus({ preventScroll: true })))
+  }
   const [copied, setCopied] = useState(false)
   const [ticket, setTicket] = useState(0)
   const year = new Date().getFullYear()
@@ -145,110 +158,32 @@ export default function Mesa() {
         </Sheet>
       </section>
 
-      {/* ── 03 EXPERIENCIA: formulario + post-it ── */}
+      {/* ── 03 EXPERIENCIA: rol y aporte primero, con la app colgada al lado (ChambitoCard) ── */}
       <section id="experiencia" className="v6-sec">
-        <SecHead no="DOC. 03" title={c.experience.title} />
-        <Sheet tilt={-0.35} folio="03">
-          <div className="v6-form">
-            <div><small>{t({ en: 'Company', es: 'Empresa' })}</small><span>{c.experience.company}</span></div>
-            <div><small>{t({ en: 'Role', es: 'Puesto' })}</small><span>{c.experience.role}</span></div>
-            <div><small>{t({ en: 'Period', es: 'Período' })}</small><span>{c.experience.dates}</span></div>
-          </div>
-          <div className="v6-exp">
-            <div>
-              <p className="m-0 max-w-[64ch]"><Rich text={c.experience.note} /></p>
-              <ul className="v6-checks">
-                {c.experience.tags.map((tg, i) => (
-                  <li key={tg}>
-                    <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
-                      <rect x="1" y="1" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.5" />
-                      <motion.path
-                        d="M4 9.5 L7.5 13 L14.5 3.5"
-                        fill="none"
-                        stroke="#2c4f86"
-                        strokeWidth="2.4"
-                        strokeLinecap="round"
-                        initial={{ pathLength: 0 }}
-                        whileInView={{ pathLength: 1 }}
-                        viewport={{ once: true }}
-                        transition={{ delay: 0.35 + i * 0.22, duration: 0.35 }}
-                      />
-                    </svg>
-                    {tg}
-                  </li>
-                ))}
-              </ul>
-              <a className="v6-btn ink mt-7" href={c.experience.href}>
-                {c.experience.cta.replace(' →', '')}
-                <ArrowUpRight size={16} aria-hidden="true" />
-              </a>
-            </div>
-            <div className="v6-exp-side">
-            <motion.div
-              className="v6-app"
-              initial={{ y: 30, rotate: 3, opacity: 0 }}
-              whileInView={{ y: 0, rotate: 0.8, opacity: 1 }}
-              viewport={{ once: true }}
-              transition={{ type: 'spring', stiffness: 140, damping: 15, delay: 0.15 }}
-            >
-              <span className="staple" aria-hidden="true" />
-              <span className="k">{t({ en: 'Attachment · the app I work on', es: 'Adjunto · la app en la que trabajo' })}</span>
-              <div className="id">
-                <img className="icon" src={MEDIA + 'v6/chambito-icon.svg'} alt="" width={56} height={56} />
-                <div>
-                  <img className="word" src={MEDIA + 'v6/chambito-logotipo.png'} alt="Chambito" width={150} height={22} />
-                  <span className="by">Mas Que Bien Service</span>
-                </div>
-              </div>
-              <div className="stores">
-                <a className="v6-store" href="https://apps.apple.com/py/app/chambito/id6793927577" target="_blank" rel="noopener" aria-label={t({ en: 'Chambito on the App Store', es: 'Chambito en App Store' })}>
-                  <AppleIcon />
-                  <span><small>{t({ en: 'Download on the', es: 'Descargar en' })}</small>App Store</span>
-                </a>
-                <a className="v6-store" href="https://play.google.com/store/apps/details?id=com.masquebienservice.chambito" target="_blank" rel="noopener" aria-label={t({ en: 'Chambito on Google Play', es: 'Chambito en Google Play' })}>
-                  <GooglePlayIcon />
-                  <span><small>{t({ en: 'Get it on', es: 'Disponible en' })}</small>Google Play</span>
-                </a>
-              </div>
-            </motion.div>
-            <motion.aside
-              className="v6-postit"
-              initial={{ rotate: -12, y: -26, opacity: 0 }}
-              whileInView={{ rotate: -1.6, y: 0, opacity: 1 }}
-              viewport={{ once: true }}
-              transition={{ type: 'spring', stiffness: 120, damping: 11, delay: 0.3 }}
-            >
-              <span className="v6-tape" aria-hidden="true" />
-              {c.experience.disclaimer}
-            </motion.aside>
-            </div>
-          </div>
+        <SecHead no="DOC. 03" title={CHAMBITO.title[lang]} />
+        <Sheet className="ch-c" tilt={-0.35} folio="03">
+          <ChambitoCard />
         </Sheet>
       </section>
 
-      {/* ── 04 PROYECTOS: carpetas con pantallas reales ── */}
+      {/* ── 04 PROYECTOS: carpetas con pantallas y diagramas reales (texto en projects.ts) ── */}
       <section id="proyectos" className="v6-sec">
-        <SecHead no="DOC. 04" title={c.projects.title} />
-        <p className="v6-hint">
-          {wide
-            ? t({
-                en: 'Hover a folder to peek inside, click it to spread the screens, then pick any screen to see it full size.',
-                es: 'Pasá el mouse para espiar la carpeta, hacé clic para desplegar las pantallas y elegí cualquiera para verla en grande.',
-              })
-            : t({
-                en: 'Tap a folder to spread the screens, then tap any screen to see it full size.',
-                es: 'Tocá una carpeta para desplegar las pantallas y tocá cualquiera para verla en grande.',
-              })}
-        </p>
+        <SecHead no="DOC. 04" title={PROJECTS_TITLE[lang]} />
+        <p className="v6-hint">{PROJECTS_INTRO[lang]}</p>
         <div className="v6-folders">
           {c.projects.items.map((p, i) => {
             const screens = SCREENS[p.id]
+            const card = PROJECT_CARD[p.id]
             return (
               <article className="v6-fslot" key={p.id} aria-labelledby={`v6-p-${p.id}`}>
                 <div className="col">
                 <div className="stage">
                   <Folder
                     label={p.name}
+                    toggleLabels={{
+                      open: t({ en: `Open ${p.name} folder`, es: `Abrir carpeta de ${p.name}` }),
+                      close: t({ en: `Close ${p.name} folder`, es: `Cerrar carpeta de ${p.name}` }),
+                    }}
                     color={['#c9ae72', '#7b8f6a', '#a35a43'][i]}
                     paperColor="#f7f2e5"
                     size={folderSize}
@@ -257,22 +192,25 @@ export default function Mesa() {
                     layout="spread"
                     zoomOnClick={false}
                     items={screens.map((s) => ({ image: s.thumb[lang], alt: s.alt[lang], title: s.title[lang] }))}
-                    onItemClick={(_, index) => setView({ p, i: index })}
+                    onItemClick={(_, index) => openView(p, index)}
                   />
                 </div>
                 <div className="v6-label">
-                  <span className={`v6-stamp ${p.tone}`}>{p.stamp}</span>
                   <h3 id={`v6-p-${p.id}`}>{p.name}</h3>
-                  <p>{p.role}</p>
+                  <span className={`v6-tag ${card.kind}`}>
+                    {card.kind === 'paused' ? <Pause size={11} aria-hidden="true" /> : <GraduationCap size={13} aria-hidden="true" />}
+                    {card.label[lang]}
+                  </span>
+                  <p>{card.desc[lang]}</p>
                   <div className="actions">
                     <Tooltip>
                       <TooltipTrigger asChild>
-                        <button type="button" className="v6-btn ink" onClick={() => setView({ p, i: 0 })}>
+                        <button type="button" className="v6-btn ink" onClick={() => openView(p, 0)}>
                           <Images size={16} aria-hidden="true" />
-                          {t({ en: 'Screens', es: 'Pantallas' })} · {screens.length}
+                          {t({ en: 'View gallery', es: 'Ver galería' })}
                         </button>
                       </TooltipTrigger>
-                      <TooltipContent>{t({ en: 'Opens the first screen; use ← → to browse', es: 'Abre la primera pantalla; usá ← → para recorrerlas' })}</TooltipContent>
+                      <TooltipContent>{t({ en: `${screens.length} images · use ← → to browse`, es: `${screens.length} imágenes · usá ← → para recorrerlas` })}</TooltipContent>
                     </Tooltip>
                     <a className="v6-btn line" href={p.href}>
                       {c.projects.cta.replace(' →', '')}
@@ -287,7 +225,7 @@ export default function Mesa() {
         </div>
       </section>
 
-      <Viewer project={view?.p ?? null} start={view?.i ?? 0} onClose={() => setView(null)} />
+      <Viewer project={view?.p ?? null} start={view?.i ?? 0} onClose={closeView} />
 
       {/* ── CONTACTO: ticket con talón ── */}
       <section id="contacto" className="v6-sec">

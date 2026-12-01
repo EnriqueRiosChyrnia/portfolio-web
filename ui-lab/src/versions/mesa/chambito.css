@@ -1,0 +1,69 @@
+/* ─── «Experiencia en Chambito» del HOME 06 (opción C) y piezas compartidas con /chambito ─── */
+
+/* Piezas compartidas */
+.ch-k { display: block; font-family: var(--font-cond); font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--faint); }
+.ch-logo { display: flex; align-items: center; gap: 14px; }
+.ch-logo .icon { flex: none; width: 56px; height: 56px; border-radius: 13px; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.12), 0 6px 12px -6px rgba(0, 0, 0, 0.45); }
+.ch-logo .word { display: block; width: 140px; height: auto; }
+.ch-logo.big { gap: 20px; }
+.ch-logo.big .icon { width: 88px; height: 88px; border-radius: 20px; }
+.ch-logo.big .word { width: 210px; }
+.ch-stores { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 16px; }
+.ch-stores > * { display: flex; }
+.ch-stores .v6-store { flex: 1; justify-content: flex-start; }
+.ch-stores.big { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+.ch-stores.big > * { flex: 0 1 196px; }
+.ch-stores.big .v6-store { padding: 10px 16px 11px; gap: 12px; border-radius: 9px; }
+.ch-stores.big .v6-store span { font-size: 18px; }
+.ch-stores.big .v6-store small { font-size: 11px; }
+.ch-stores .v6-store:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+.ch-product { margin: 14px 0 0; font-size: 14.5px; line-height: 1.7; color: var(--ink-2); }
+.ch-role { margin: 6px 0 0; font-family: var(--font-fraunces); font-weight: 520; font-size: clamp(24px, 2.6vw, 32px); line-height: 1.2; letter-spacing: -0.015em; font-variation-settings: "opsz" 60; color: var(--ink); text-wrap: balance; }
+.ch-role.big { font-size: clamp(30px, 4.2vw, 50px); line-height: 1.1; letter-spacing: -0.025em; }
+.ch-meta { margin: 0; font-family: var(--font-cond); font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-2); }
+.ch-contrib { margin: 0; max-width: 54ch; font-family: var(--font-fraunces); font-size: clamp(19px, 1.8vw, 23px); line-height: 1.5; letter-spacing: -0.008em; font-variation-settings: "opsz" 30; color: var(--ink); }
+.ch-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-top: 26px; }
+.ch-actions .v6-btn:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+
+/* Desplegable «Sobre los diagramas»: nota al pie, discreta */
+.ch-note { margin-top: 18px; max-width: 52ch; font-size: 12px; line-height: 1.55; color: var(--faint); }
+.ch-actions .ch-note { margin-top: 0; }
+.ch-note summary { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; list-style: none; font-size: 12px; color: var(--faint); border-radius: 2px; transition: color 0.15s ease; }
+.ch-note summary::-webkit-details-marker { display: none; }
+.ch-note summary svg { opacity: 0.7; }
+.ch-note summary:hover { color: var(--ink-2); text-decoration: underline dotted; text-underline-offset: 3px; }
+.ch-note summary:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.ch-note p { margin: 4px 0 0 17px; color: var(--ink-2); }
+
+/* ── C · Rol y aporte primero ── */
+.ch-c { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 48px; align-items: start; }
+@media (max-width: 960px) { .ch-c { grid-template-columns: 1fr; gap: 44px; } }
+.ch-c-main .ch-role.big { margin-top: 12px; max-width: 24ch; }
+.ch-slot { display: inline-block; overflow: hidden; vertical-align: bottom; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+.ch-slot > span { display: inline-block; }
+.ch-c .ch-contrib.lead { margin-top: 22px; max-width: 46ch; font-size: clamp(20px, 2vw, 25px); color: var(--ink-2); }
+.ch-c .ch-contrib.lead > span { display: inline-block; }
+.ch-go svg { transition: transform 0.2s ease; }
+.ch-go:hover svg { transform: translate(2px, -2px); }
+.ch-c-tag { position: relative; justify-self: center; width: min(100%, 330px); margin-top: 30px; padding: 34px 22px 22px; background: #efe3c2; border-radius: 4px 4px 14px 14px; box-shadow: 0 18px 26px -18px rgba(0, 0, 0, 0.7), inset 0 0 0 1px rgba(31, 37, 32, 0.12); transform-origin: 50% -26px; rotate: 1.5deg; cursor: grab; touch-action: pan-y; user-select: none; }
+.ch-c-tag:active { cursor: grabbing; }
+.ch-c-tag .hole { position: absolute; top: 12px; left: 50%; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: var(--paper); box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.45), 0 0 0 3px #c9b98d; }
+.ch-c-tag::before { content: ""; position: absolute; top: -26px; left: 50%; width: 1.5px; height: 40px; margin-left: -0.75px; background: #7a6a48; }
+.ch-c-tag::after { content: ""; position: absolute; top: -30px; left: 50%; width: 9px; height: 9px; margin-left: -4.5px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #d9dde0, #7d858a); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4); }
+.ch-c-tag .ch-logo { margin-top: 6px; }
+.ch-c-tag .ch-product { font-size: 13.5px; }
+.ch-c-tag a { cursor: pointer; }
+.ch-c-tag .ch-stores > *, .ch-c-tag .ch-stores > * > * { width: 100%; }
+.ch-c-tag .ch-stores .v6-store { display: flex; width: 100%; }
+/* al pasar el cursor: la etiqueta se levanta, el ícono salta y un brillo cruza el papel */
+.ch-c-tag { transition: box-shadow 0.3s ease; overflow: visible; }
+.ch-c-tag:hover { box-shadow: 0 30px 34px -20px rgba(0, 0, 0, 0.75), inset 0 0 0 1px rgba(31, 37, 32, 0.14); }
+.ch-c-tag:hover .ch-logo .icon { animation: ch-hop 0.6s cubic-bezier(.3, .7, .3, 1); }
+@keyframes ch-hop { 30% { translate: 0 -7px; rotate: -8deg; } 60% { translate: 0 1px; rotate: 3deg; } }
+.ch-c-tag .sheen { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; overflow: hidden; }
+.ch-c-tag .sheen::before { content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 45%; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.55), transparent); transform: skewX(-12deg); opacity: 0; }
+.ch-c-tag:hover .sheen::before { animation: ch-sheen 0.9s ease; }
+@keyframes ch-sheen { 0% { left: -60%; opacity: 1; } 100% { left: 120%; opacity: 1; } }
+.ch-c-tag .v6-store svg { transition: transform 0.2s ease; }
+.ch-c-tag .v6-store:hover svg { transform: scale(1.12) rotate(-6deg); }
+@media (prefers-reduced-motion: reduce) { .ch-c-tag:hover .ch-logo .icon, .ch-c-tag:hover .sheen::before { animation: none; } }

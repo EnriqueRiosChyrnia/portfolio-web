@@ -28,6 +28,8 @@ export type FolderEntry = FolderItem | string | number | ReactElement;
 export interface FolderProps {
   items?: FolderEntry[];
   label?: string;
+  /** Nombres accesibles del control, según esté cerrada o abierta (por defecto «<label> folder») */
+  toggleLabels?: { open: string; close: string };
   mode?: 'flap' | 'book';
   variant?: 'solid' | 'glass' | 'matte';
   color?: string;
@@ -1173,6 +1175,7 @@ const placeFlap = (
 const Folder = ({
   items,
   label,
+  toggleLabels,
   mode = 'flap',
   variant = 'solid',
   color = '#3d8bff',
@@ -2265,7 +2268,7 @@ const Folder = ({
         role="button"
         tabIndex={0}
         aria-expanded={isOpen}
-        aria-label={label ? `${label} folder` : 'Folder'}
+        aria-label={toggleLabels ? (isOpen ? toggleLabels.close : toggleLabels.open) : label ? `${label} folder` : 'Folder'}
         onClick={toggle}
         onKeyDown={event => {
           if (event.target !== event.currentTarget) return;

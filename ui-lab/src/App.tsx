@@ -10,6 +10,10 @@ import Landing from '@/shell/Landing'
 // Página de comparación de alternativas del perfil (HOME 06)
 const PerfilAlternativas = lazy(() => import('@/versions/mesa/PerfilAlternativas'))
 const AperturaAlternativas = lazy(() => import('@/versions/mesa/AperturaAlternativas'))
+const ChambitoAlternativas = lazy(() => import('@/versions/mesa/ChambitoAlternativas'))
+
+/** Páginas de comparación del HOME 06 (fuera del switcher de propuestas) */
+const isCompare = (p: string) => ['/perfil', '/apertura', '/chambito'].some((r) => p === r || p === r + '/')
 
 function Feed() {
   // Cortina de cambio de propuesta: una hoja de papel continuo que pasa por delante.
@@ -38,19 +42,19 @@ function Routes() {
   useLinkInterception()
 
   useEffect(() => {
-    if (path.startsWith('/perfil') || path.startsWith('/apertura')) return
+    if (isCompare(path)) return
     document.title = current ? `${current.code} · ${current.name[lang]} — UI Lab` : 'UI Lab — 6 propuestas del HOME'
   }, [current, lang, path])
 
   const Page = current?.Component
   return (
     <>
-      <Switcher current={current} bottom={path.startsWith('/perfil') || path.startsWith('/apertura')} />
+      <Switcher current={current} bottom={isCompare(path)} />
       <AnimatePresence>
         <Feed key={path} />
       </AnimatePresence>
       <Suspense fallback={<div className="min-h-screen bg-[#1b1c1e]" />}>
-        {Page ? <Page key={current.id} /> : path === '/perfil' || path === '/perfil/' ? <PerfilAlternativas /> : path === '/apertura' || path === '/apertura/' ? <AperturaAlternativas /> : <Landing />}
+        {Page ? <Page key={current.id} /> : path === '/perfil' || path === '/perfil/' ? <PerfilAlternativas /> : path === '/apertura' || path === '/apertura/' ? <AperturaAlternativas /> : path === '/chambito' || path === '/chambito/' ? <ChambitoAlternativas /> : <Landing />}
       </Suspense>
     </>
   )

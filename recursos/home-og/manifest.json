@@ -1,0 +1,47 @@
+[
+  {
+    "archivo": "og-home-mesa-v1.html",
+    "fuente": "Creado para esta miniatura a partir de la apertura del HOME 06",
+    "uso": "Fuente editable de la miniatura",
+    "bytes": 3927,
+    "sha256": "59a03b7a592ebadf29504ba3cdea41a839fa8d03bc547901fd7caa22eb25a948"
+  },
+  {
+    "archivo": "../../ui-lab/public/media/og-home-mesa-v1.jpg",
+    "fuente": "Exportado con exportar.sh",
+    "uso": "En uso: og:image y twitter:image del home; Destacados de LinkedIn",
+    "bytes": 85607,
+    "sha256": "962d7d3e307448cd4e5e45dbd9ffac984bd353fb9260c08ae3f28a485af42b2d",
+    "px": "1200x627"
+  },
+  {
+    "archivo": "og-home-mesa-v1-320.png",
+    "fuente": "Exportado con exportar.sh",
+    "uso": "Vista a 320 px para revisar legibilidad",
+    "bytes": 50140,
+    "sha256": "334c7b6ed1c6eacffb3e979aa367d6df18711b38a307513cc5295c15552f6e3f",
+    "px": "320x167"
+  },
+  {
+    "archivo": "fuentes/fraunces-latin-opsz-normal.woff2",
+    "fuente": "ui-lab/node_modules/@fontsource-variable/fraunces/files/",
+    "uso": "Nombre",
+    "bytes": 67304,
+    "sha256": "7234ed860a9cc83045413c4faee63c960a8f2d1917adcf728119307d56e0d783"
+  },
+  {
+    "archivo": "fuentes/ibm-plex-mono-latin-500-normal.woff2",
+    "fuente": "ui-lab/node_modules/@fontsource/ibm-plex-mono/files/",
+    "uso": "Rol",
+    "bytes": 14888,
+    "sha256": "01d285447409c8a588692162439a038b8cbd7871309ee20267b0d2d91c6e8e22"
+  },
+  {
+    "archivo": "../../ui-lab/public/media/portrait.jpg",
+    "fuente": "Retrato del home (sin cambios)",
+    "uso": "Retrato",
+    "bytes": 74530,
+    "sha256": "8bf6f47b9baf1ef820df0a295452897d6944571573be3a4195d1fef1cf111627",
+    "px": "900x1199"
+  }
+]

@@ -12,7 +12,7 @@ Las dependencias `TiltedCard`, `BlurText`, el contexto de idioma, el contenido g
 
 ## Qué se agrega
 
-`src/IntegratedProfile.tsx` monta una cabecera con nombre, perfil Full Stack, preferencia por backend/cloud/AWS y enlaces a Proyectos y Contacto. Después monta `ProfileLetter` sin cambiar su contenido. La cabecera se separa con una regla discreta, no con otra hoja ni un salto de sección completo. El título «Quién soy y cómo trabajo» se conserva para tecnologías de asistencia sin introducir otro título visible que repita la presentación.
+`src/IntegratedProfile.tsx` monta una cabecera de una columna con el nombre completo y la línea «Desarrollador Full Stack · Arquitectura de soluciones en AWS». La redacción describe responsabilidades, y los enlaces de la cabecera anterior se retiraron para que la presentación se lea como parte de la misma hoja. Después monta `ProfileLetter` sin cambiar su contenido. La cabecera se separa con una regla discreta, no con otra hoja ni un salto de sección completo. El título «Quién soy y cómo trabajo» se conserva para tecnologías de asistencia sin introducir otro título visible que repita la presentación.
 
 La hoja comparte el ancho de las hojas inferiores: 1100 px en la comprobación de escritorio. La cabecera se apila en móvil. No se agrega un sello, fecha, estadísticas, retrato duplicado ni un bloque de tecnología adicional.
 
@@ -22,14 +22,14 @@ La carpeta usa las dependencias ya instaladas del proyecto `/Users/enriqueemmanu
 
 La configuración y la directiva de búsqueda de clases en `src/theme.css` apuntan a esa ubicación. Si se mueve el laboratorio hay que ajustar ambas referencias y recrear el enlace de dependencias. `npm run build` comprobó la compilación; su salida `dist` no se versiona.
 
-Los enlaces de la cabecera y Experiencia apuntan al home local. EmuRV conserva el destino publicado configurado en el contenido del laboratorio. No copiar rutas locales al integrar una versión de producción.
+El enlace a Experiencia apunta al home local. EmuRV conserva el destino publicado configurado en el contenido del laboratorio. No copiar rutas locales al integrar una versión de producción.
 
 ## Revisiones realizadas
 
 1. Conservación del perfil: comparación de las tres fuentes copiadas contra las del home; contenido idéntico. Solo se agrega la composición envolvente.
-2. Contenido y voz: textos aprobados sin reescritura. La cabecera identifica el perfil profesional y ofrece navegación; el cuerpo mantiene la voz personal. Sigue existiendo una referencia breve a backend/cloud en ambos, como consecuencia de conservar el cuerpo solicitado; su valoración editorial final corresponde a la revisión con Enrique.
+2. Contenido y voz: textos aprobados sin reescritura. La cabecera identifica el perfil profesional. El cuerpo mantiene la voz personal y sus enlaces. Sigue existiendo una referencia breve a backend/cloud en ambos, como consecuencia de conservar el cuerpo solicitado; su valoración editorial final corresponde a la revisión con Enrique.
 3. Jerarquía y lectura: nombre de 48 px, presentación de 34 px y texto de colaboración de 15 px en la vista de escritorio medida. Se conservaron IBM Plex Mono, Fraunces y Caveat del home. No se añadieron controles o adornos para llenar espacios.
-4. Interacción y adaptación: revisión visual de escritorio y móvil; tres tarjetas presentes, imagen cargada, sin desbordamiento horizontal en las medidas comprobadas. Se comprobó que al pasar de «Ver proyectos» con Tab el foco llega a «Contactar», con contorno visible. Consola sin errores observados. Se conservan las implementaciones existentes de movimiento y sus mecanismos de movimiento reducido; no se realizó una auditoría exhaustiva de accesibilidad.
+4. Interacción y adaptación: revisión visual de escritorio y móvil; tres tarjetas presentes, imagen cargada, sin desbordamiento horizontal en las medidas comprobadas. Consola sin errores observados. Se conservan las implementaciones existentes de movimiento y sus mecanismos de movimiento reducido; no se realizó una auditoría exhaustiva de accesibilidad.
 
 La primera renderización expuso que las utilidades de los componentes externos no estaban incluidas en la búsqueda de Tailwind. Se corrigió la configuración local y se volvieron a comprobar foto, ajuste de línea, fuentes y distribución. No se cambió el perfil para resolverlo.
 

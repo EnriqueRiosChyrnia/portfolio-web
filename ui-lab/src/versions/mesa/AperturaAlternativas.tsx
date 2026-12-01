@@ -42,6 +42,24 @@ const ITEMS: Item[] = [
     ideaEn: 'Black binder clips with wire handles biting the top edge. They snap shut with a short spring and match the clip on the photo.',
     tools: ['SVG propio', 'Motion'],
   },
+  {
+    id: 'binder', finish: 'binder', code: '4A', es: 'Binder clip en un clavo', en: 'Binder clip on a nail',
+    ideaEs: 'Pinza negra más grande y realista, con sus patas de alambre enganchadas en un clavo. Muerde el papel, que se arquea y se balancea como un péndulo: al aparecer y cuando el cursor lo roza.',
+    ideaEn: 'A bigger, more realistic black binder clip whose wire handles hook onto a nail. It bites the paper, which bows and swings like a pendulum when it appears and when the cursor brushes past.',
+    tools: ['SVG propio', 'Física propia (péndulo)'],
+  },
+  {
+    id: 'bulldog', finish: 'bulldog', code: '4B', es: 'Pinza bulldog cromada', en: 'Chrome bulldog clip',
+    ideaEs: 'Pinza de acero cromado con palanca y resorte; el clavo pasa por su agujero. Mismo papel arqueado y el mismo balanceo.',
+    ideaEn: 'A chrome steel bulldog clip with lever and spring; the nail goes through its hole. Same bowed paper and the same swing.',
+    tools: ['SVG propio', 'Física propia (péndulo)'],
+  },
+  {
+    id: 'madera', finish: 'wood', code: '4C', es: 'Pinzas de madera en un cable', en: 'Wooden pegs on a wire',
+    ideaEs: 'Un cable tensado entre dos clavos, con una leve comba; las hojas cuelgan de pinzas de madera y se balancean debajo. Es la variante con más carácter.',
+    ideaEn: 'A wire strung between two nails with a slight sag; the sheets hang from wooden pegs and swing underneath. The variant with the most character.',
+    tools: ['SVG propio', 'Física propia (péndulo)'],
+  },
 ]
 
 export default function AperturaAlternativas() {

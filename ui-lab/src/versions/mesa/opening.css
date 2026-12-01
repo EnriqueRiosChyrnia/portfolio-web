@@ -224,3 +224,43 @@
 /* Movimiento reducido: pose de reposo fija (sin transición de sombras) */
 @media (prefers-reduced-motion: reduce) { .opening:not(.finish-none) .opening-identity, .opening:not(.finish-none) .pa-a-card { transition: none; } }
 @media (max-width: 1079px) { .opening:not(.finish-none) .opening-identity { padding-top: 50px; } }
+
+/* ── 4A–4C · papeles colgados ── */
+.hang { position: absolute; z-index: 6; pointer-events: none; line-height: 0; }
+.hang svg { display: block; overflow: visible; }
+.hang-binder { top: -72px; }
+.hang-binder.center { left: calc(50% - 48px); }
+.hang-binder.right { left: calc(86% - 48px); }
+.hang-bulldog { top: -66px; }
+.hang-bulldog.center { left: calc(50% - 46px); }
+.hang-bulldog.right { left: calc(86% - 46px); }
+.opening.hanging { position: relative; }
+.hang-wire { position: absolute; left: 0; top: 0; z-index: 7; pointer-events: none; overflow: visible; }
+
+/* El papel se arquea: bordes en sombra y la marca de la mordida bajo la pinza */
+.opening.hanging .opening-identity, .opening.hanging .pa-a-card {
+  background-image:
+    radial-gradient(ellipse 70px 26px at var(--px, 50%) 0, rgba(40, 30, 15, 0.22), rgba(40, 30, 15, 0) 75%),
+    radial-gradient(circle at var(--sx, 50%) var(--sy, 0%), rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0) 55%),
+    linear-gradient(90deg, rgba(60, 45, 20, 0.08), rgba(0, 0, 0, 0) 14%, rgba(0, 0, 0, 0) 86%, rgba(60, 45, 20, 0.1)),
+    linear-gradient(180deg, rgba(0, 0, 0, 0) 50%, rgba(80, 60, 30, 0.09) 100%);
+  box-shadow:
+    0 1px 1px rgba(0, 0, 0, 0.25),
+    0 calc(14px + var(--lift) * 18px) calc(18px + var(--lift) * 22px) calc(-8px - var(--lift) * 2px) rgba(0, 0, 0, 0.45),
+    0 calc(34px + var(--lift) * 30px) calc(36px + var(--lift) * 30px) -22px rgba(0, 0, 0, 0.55);
+}
+/* Espacio para la pinza y el clavo, y la pestaña lejos de la pinza */
+.opening.hanging .pa-a-card h3 { right: 86px; }
+.opening.hanging .pa-a-card h3 span { white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: clip; }
+@media (max-width: 1240px) { .opening.hanging .pa-a-card h3 span { white-space: normal; } }
+.opening.finish-wood .pa-a-card h3 { right: 54px; }
+@media (min-width: 1080px) {
+  .finish-binder .pa-a-cards, .finish-bulldog .pa-a-cards { margin-top: 74px !important; }
+  .finish-wood .pa-a-cards { margin-top: 56px !important; }
+}
+@media (max-width: 1079px) {
+  .finish-binder .opening-identity, .finish-bulldog .opening-identity { margin-top: 70px; }
+  .finish-wood .opening-identity { margin-top: 50px; }
+  .finish-binder .pa-a-cards, .finish-bulldog .pa-a-cards { row-gap: 96px; padding-top: 62px; }
+  .finish-wood .pa-a-cards { row-gap: 70px; padding-top: 44px; }
+}

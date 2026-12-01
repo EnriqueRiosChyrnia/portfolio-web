@@ -1,6 +1,8 @@
+import { useRef } from 'react'
 import { useLang } from '@/lib/i18n'
 import { ProfileLetter } from './ProfileLetter'
-import { CardFastener, FastenerDefs, IdentityFastener, type Finish } from './Fasteners'
+import { CardFastener, FastenerDefs, IdentityFastener, isHanging, type Finish } from './Fasteners'
+import { HangDefs, WireOverlay } from './Hanging'
 import './opening.css'
 
 /**
@@ -19,9 +21,12 @@ export function Opening({
 }) {
   const { c } = useLang()
   const titleId = `${sectionId}-title`
+  const rootRef = useRef<HTMLDivElement>(null)
   return (
-    <div className={`v6-sec opening opening--c finish-${finish}`}>
+    <div ref={rootRef} className={`v6-sec opening opening--c finish-${finish}${isHanging(finish) ? ' hanging' : ''}`}>
       {finish !== 'none' && <FastenerDefs />}
+      {isHanging(finish) && <HangDefs />}
+      {finish === 'wood' && <WireOverlay />}
       <header className="opening-identity v6-sheet">
         <IdentityFastener finish={finish} />
         <h1>Enrique Emmanuel Rios Chyrnia</h1>

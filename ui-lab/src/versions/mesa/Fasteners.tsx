@@ -2,9 +2,12 @@ import { useEffect, useRef } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
 import Magnet from '@/components/Magnet'
 import { NoiseTexture } from '@/components/ui/noise-texture'
+import { BinderClip, BulldogClip, Hanger, type HangFinish } from './Hanging'
 
 /** Cómo se sujetan a la plancha la ficha de identidad y las tres tarjetas */
-export type Finish = 'none' | 'pin' | 'tape' | 'magnet' | 'clip'
+export type Finish = 'none' | 'pin' | 'tape' | 'magnet' | 'clip' | HangFinish
+
+export const isHanging = (f: Finish): f is HangFinish => f === 'binder' || f === 'bulldog' || f === 'wood'
 
 /** Dónde va el sujetador: centrado arriba (ficha de identidad) o arriba a la derecha (tarjetas, para no tapar la pestaña) */
 type Spot = 'center' | 'right'
@@ -189,6 +192,7 @@ function Clip({ spot, delay }: { spot: Spot; delay: number }) {
 /** Sujetador de la ficha de identidad */
 export function IdentityFastener({ finish }: { finish: Finish }) {
   if (finish === 'none') return null
+  if (isHanging(finish)) return <Hung finish={finish} spot="center" />
   const paper = <Paper3D origin={[50, 0]} lift={finish === 'tape' ? 3 : 5} />
   if (finish === 'pin') return <>{paper}<Pin spot="center" tone="#a8322a" delay={0.25} /></>
   if (finish === 'magnet') return <>{paper}<MagnetDot spot="center" tone="#1f2520" delay={0.25} /></>
@@ -205,6 +209,7 @@ export function IdentityFastener({ finish }: { finish: Finish }) {
 /** Sujetador de cada tarjeta (los tonos repiten las pestañas de color) */
 export function CardFastener({ finish, index }: { finish: Finish; index: number }) {
   if (finish === 'none') return null
+  if (isHanging(finish)) return <Hung finish={finish} spot="right" />
   const tones = ['#7a5f25', '#4a5f40', '#8a3f2c']
   const delay = 0.35 + index * 0.12
   // las tarjetas cuelgan del sujetador de la esquina superior derecha; con cinta, del borde superior
@@ -217,6 +222,17 @@ export function CardFastener({ finish, index }: { finish: Finish; index: number 
       {paper}
       <Tape spot="tr" angle={[36, 32, 28][index]} delay={delay} />
       <Tape spot="br" angle={[-34, -30, -36][index]} delay={delay + 0.1} />
+    </>
+  )
+}
+
+/** 4A–4C: papel colgante + su pinza (en 4C las pinzas van sobre el cable, fuera del papel) */
+function Hung({ finish, spot }: { finish: HangFinish; spot: 'center' | 'right' }) {
+  return (
+    <>
+      <Hanger finish={finish} spot={spot} />
+      {finish === 'binder' && <BinderClip spot={spot} />}
+      {finish === 'bulldog' && <BulldogClip spot={spot} />}
     </>
   )
 }

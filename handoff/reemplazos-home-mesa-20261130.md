@@ -39,21 +39,25 @@ Usar una sola descripción en lugar del párrafo y la fila retirados. No agregar
 
 ### 02. Quién soy y cómo trabajo
 
-Estado: versión aprobada por Enrique para la implementación posterior. Guardada únicamente en este documento; no aplicada a la página.
+Estado: versión de entrega solicitada por Enrique para pasar a Claude, después de revisar el componente independiente. No aplicada al home por esta sesión. Sustituye el párrafo anterior y las tres tarjetas giratorias de esta sección.
 
-Ubicación: sección `#perfil`, titulada «Quién soy y cómo trabajo» / «Who I am and how I work».
+Ubicación: sección `#perfil`, titulada «Quién soy y cómo trabajo».
 
-Bloque a reemplazar: el párrafo de presentación que comienza describiendo un perfil centrado en backend, APIs e integración y termina mencionando los estudios de ingeniería. Esta propuesta abarca solo ese párrafo; las tres tarjetas de la sección quedan pendientes de revisión.
+Referencia: `perfil-prueba-20261130/index.html`. Captura: `perfil-prueba-20261130/vista-completa.jpg`. Instrucciones completas de contenido, ubicación, fundamento, componentes y comportamiento: `claude-perfil-contenido-20261130.md`.
 
-Texto aprobado, revisado a partir de la redacción de Enrique:
+Presentación:
 
-> Buenas, tengo 25 años y me apasiona la tecnología. Me gusta especialmente el backend y el entorno cloud. También suelo involucrarme en el diseño de soluciones y en el relevamiento de requisitos.
+> Buenas, tengo 25 años y me apasiona la tecnología. Me gusta especialmente el backend y el entorno cloud. También participo en el diseño de soluciones y el relevamiento de requisitos.
 >
-> Cuando trabajo en equipo, redacto contratos OpenAPI y especificaciones para organizar y repartir las tareas entre mis compañeros. Soy más eficiente cuando me encargo de módulos completos, aunque soy flexible y me adapto a la forma de trabajar del equipo.
->
-> Actualmente estoy preparando certificaciones de AWS y trabajando en la tesis de mi carrera.
+> Cuando trabajo en equipo, redacto contratos OpenAPI y especificaciones para repartir las tareas. Soy más eficiente cuando me encargo de módulos completos, aunque me adapto a cómo se organiza el equipo.
 
-Esta versión sustituye la propuesta anterior y toma como base las palabras del titular. La edad y la preparación para las certificaciones fueron indicadas por Enrique; no se afirma que ya las haya obtenido. La versión en inglés queda pendiente de acordar.
+Tarjetas, con el contenido visible y en este orden:
+
+- **Mi trabajo en Chambito:** Trabajo en backend y arquitectura de soluciones en AWS. Enlace «Ver mi experiencia» a la sección correspondiente del mismo home.
+- **Lo que estoy aprendiendo:** Estoy preparando certificaciones de AWS para respaldar lo que vengo aprendiendo en el trabajo.
+- **Mi tesis: EmuRV:** Estoy terminando Ingeniería Informática. Mi tesis es EmuRV, un emulador educativo de RISC-V. Enlace «Ver el proyecto» a EmuRV.
+
+Enrique solicita aprovechar los assets y componentes disponibles a través de los conectores MCP de Claude cuando aporten claridad y encajen con el home. El criterio es aportar información útil para un entrevistador, con lectura directa y sin texto de relleno. No agregar contenido solo para completar una plantilla. La edad y los estudios pendientes son datos declarados por el titular; no afirmar certificaciones obtenidas. La versión en inglés queda pendiente de acordar.
 
 ### 03. Tecnologías que manejo
 

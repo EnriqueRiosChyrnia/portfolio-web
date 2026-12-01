@@ -77,7 +77,7 @@ Título: «Tecnologías que manejo».
 
 Se conservan las siete áreas y se da énfasis a backend y AWS. Cada área tiene un solo título. Se retiran las frases generales «Diseño de servicios y entornos», «Arquitectura modular», «Integración con APIs», «Confirmación y seguimiento», «Control de pagos duplicados» y «Estados y documentos fiscales» del resumen. Esto reduce lectura; no niega trabajo realizado ni altera los casos de proyecto.
 
-La segunda propuesta deja todo su contenido visible. Se retiran el panel explicativo al pie y la interacción de selección. También se retiran las conexiones sin etiquetas para evitar que parezca una topología real de los sistemas. Esos recursos podrán reconsiderarse durante la revisión global del home.
+La segunda propuesta de revisión deja todo su contenido visible y no incluye un panel al pie. Para la integración, Enrique solicitó recuperar las conexiones con paquetes animados del home anterior y una reacción suave al entorno. Esta indicación posterior reemplaza la recomendación de retirar las conexiones. Las líneas representan asociaciones del stack, no la topología real de un sistema. El contenido, posiciones relativas, descripciones opcionales y comportamiento pedido se detallan en `claude-stack-contenido-e-interaccion-20261130.md`. La captura `stack-mesa-contenido-v2-escritorio-20261130.jpg` muestra el contenido completo, todavía sin las conexiones solicitadas.
 
 Las sangrías agrupan herramientas relacionadas, sin afirmar que una sea parte técnica de otra: Flyway gestiona migraciones y Vite se utiliza con React. Koape y TusFacturas aparecen como proveedores; el procesamiento asíncrono describe el flujo donde se integraron.
 

@@ -1,4 +1,5 @@
-// Pantallas reales de cada proyecto, con los textos publicados en el sitio:
+// Pantallas reales de cada proyecto. Títulos y pies aprobados por el dueño el 2026-12-01
+// (Descargas/Portafolio - Mesa/auditoria-visores-proyectos.md); los alt vienen del sitio publicado:
 // - Ryguasu: ryguasu.html + assets/i18n/ryguasu.dict.js (s00.fig*, infra.diagram.*)
 // - EmuRV: emurv.html + assets/i18n/emurv.dict.js (s08.f1, f2, f6, f7)
 // - Fil-Grama: fil-grama-report.html + assets/i18n/fil-grama-report.dict.js (s08.fig1, fig3, fig4, infra.diagram.*)
@@ -31,10 +32,10 @@ export const SCREENS: Record<Project['id'], Screen[]> = {
   ryguasu: [
     {
       ...shot('ryguasu-pos'),
-      title: { en: 'POS in use, sale in progress', es: 'POS en uso, venta en curso' },
+      title: { en: 'Offline sale', es: 'Venta sin conexión' },
       caption: {
-        en: 'A ticket with products by code and by weight (scale), total in Gs. — and top right, “Offline — 3 sales queued”: the till keeps selling without internet.',
-        es: 'Ticket con productos por código y por peso (balanza), total en Gs. — y arriba a la derecha, “Sin conexión — 3 ventas en cola”: la caja sigue vendiendo sin internet.',
+        en: 'Sales are queued and sync when the connection comes back.',
+        es: 'Las ventas quedan en cola y se sincronizan cuando vuelve internet.',
       },
       alt: {
         en: 'Ryguasu POS: quick-sale screen with a ticket loaded, total in Guaraníes and an offline indicator with queued sales',
@@ -43,10 +44,10 @@ export const SCREENS: Record<Project['id'], Screen[]> = {
     },
     {
       ...diagram('ryguasu-infra'),
-      title: { en: 'Infrastructure', es: 'Infraestructura' },
+      title: { en: 'How I deployed Ryguasu', es: 'Cómo desplegué Ryguasu' },
       caption: {
-        en: 'Ryguasu infrastructure: Cloudflare Pages and API ingress, Fly Machines, managed Postgres, and encrypted R2 backups.',
-        es: 'Infraestructura de Ryguasu: Cloudflare Pages y entrada de la API, Fly Machines, Postgres administrado y backups cifrados en R2.',
+        en: 'The site ran on Cloudflare Pages, the backend on Fly.io, and encrypted backups were stored in R2.',
+        es: 'La web estaba en Cloudflare Pages, con el backend en Fly.io y copias cifradas en R2.',
       },
       alt: {
         en: 'Ryguasu infrastructure: Cloudflare Pages and API ingress, Fly Machines, managed Postgres, and encrypted R2 backups.',
@@ -57,10 +58,10 @@ export const SCREENS: Record<Project['id'], Screen[]> = {
   emurv: [
     {
       ...shot('emurv-principal'),
-      title: { en: 'Main view', es: 'Vista principal' },
+      title: { en: 'Step through a program', es: 'Ejecución paso a paso' },
       caption: {
-        en: 'Editor on the left, machine on the right. Registers are always visible and come first; Memory folds; Debug starts collapsed and reveals itself the moment you set your first breakpoint.',
-        es: 'Editor a la izquierda, máquina a la derecha. Registros está siempre a la vista y va primero; Memoria se pliega; Depuración arranca plegada y se revela sola apenas ponés el primer breakpoint.',
+        en: 'Pause on a line and watch registers and memory change as you step through the code.',
+        es: 'Podés detener el programa en una línea y ver cómo cambian los registros y la memoria al avanzar.',
       },
       alt: {
         en: 'EmuRV main window: toolbar, file tabs, editor with the executing line highlighted and a breakpoint, and the Screen, Registers, Memory and Debug panels, console and status bar',
@@ -68,23 +69,11 @@ export const SCREENS: Record<Project['id'], Screen[]> = {
       },
     },
     {
-      ...shot('emurv-crt'),
-      title: same('Retro-CRT'),
-      caption: {
-        en: "Amber phosphor and scanlines. The editor's syntax colours follow the theme tokens too — CodeMirror reads the same variables.",
-        es: 'Fósforo ámbar y líneas de barrido. Los colores de sintaxis del editor también siguen los tokens del tema — CodeMirror lee las mismas variables.',
-      },
-      alt: {
-        en: 'EmuRV with the Retro-CRT theme: amber phosphor on black with scanlines',
-        es: 'EmuRV con el tema Retro-CRT: fósforo ámbar sobre negro con líneas de barrido',
-      },
-    },
-    {
       ...shot('emurv-lecciones'),
       title: { en: 'Ten lessons', es: 'Diez lecciones' },
       caption: {
-        en: 'Registers → arithmetic → memory → conditionals → loops → functions and the stack → syscalls → multi-file → MMIO and real time → traps, your first mini-kernel. Opening one loads its code into the editor.',
-        es: 'Registros → aritmética → memoria → condicionales → bucles → funciones y pila → syscalls → multi-archivo → MMIO y tiempo real → traps, tu primer mini-kernel. Abrir una carga su código en el editor.',
+        en: 'Open a lesson to load its code into the editor and run it.',
+        es: 'Al abrir una lección, su código se carga en el editor para que puedas ejecutarlo.',
       },
       alt: {
         en: "EmuRV lessons modal: two-column curriculum with the lesson list and progress bar on the left and the selected lesson's objectives on the right",
@@ -93,24 +82,36 @@ export const SCREENS: Record<Project['id'], Screen[]> = {
     },
     {
       ...shot('emurv-temas'),
-      title: { en: 'Build your own', es: 'Armá el tuyo' },
+      title: { en: 'Theme editor', es: 'Editor de temas' },
       caption: {
-        en: 'One colour control per token — surfaces, text, accent, states and editor syntax — with live preview, export/import as JSON, and a contrast warning that informs without blocking: it is your theme.',
-        es: 'Un control de color por token — superficies, texto, acento, estados y sintaxis del editor — con preview en vivo, exportar e importar como JSON, y un aviso de contraste que informa sin bloquear: es tu tema.',
+        en: 'Adjust the colours, preview them live, and get a warning if contrast is too low.',
+        es: 'Podés ajustar los colores, ver el resultado al instante y recibir un aviso si el contraste es bajo.',
       },
       alt: {
         en: 'EmuRV theme editor: a colour control per design token, with a live preview and a WCAG AA contrast warning',
         es: 'Editor de temas de EmuRV: un control de color por design token, con preview en vivo y un aviso de contraste WCAG AA',
       },
     },
+    {
+      ...shot('emurv-crt'),
+      title: { en: 'Retro-CRT theme', es: 'Tema Retro-CRT' },
+      caption: {
+        en: 'The theme also changes the code colours in the editor.',
+        es: 'El tema cambia también los colores del código en el editor.',
+      },
+      alt: {
+        en: 'EmuRV with the Retro-CRT theme: amber phosphor on black with scanlines',
+        es: 'EmuRV con el tema Retro-CRT: fósforo ámbar sobre negro con líneas de barrido',
+      },
+    },
   ],
   filgrama: [
     {
       ...shot('filgrama-dashboard'),
-      title: { en: 'Client dashboard', es: 'Dashboard del cliente' },
+      title: { en: 'Client history', es: 'Historial por cliente' },
       caption: {
-        en: 'Reach, interactions, engagement and followers, over the history the daily job built.',
-        es: 'Alcance, interacciones, engagement y seguidores, sobre el historial que armó el job diario.',
+        en: 'The dashboard shows the metrics Fil-Grama collected day by day.',
+        es: 'El panel muestra las métricas que Fil-Grama fue guardando día a día.',
       },
       alt: {
         en: 'Client dashboard in Fil-Grama with reach, interactions, engagement and follower metrics',
@@ -119,10 +120,10 @@ export const SCREENS: Record<Project['id'], Screen[]> = {
     },
     {
       ...shot('filgrama-comparar'),
-      title: { en: 'Compare accounts', es: 'Comparar cuentas' },
+      title: { en: 'Compare accounts', es: 'Comparación de cuentas' },
       caption: {
-        en: 'Reach, followers, interactions and engagement side by side, as a table or bars.',
-        es: 'Alcance, seguidores, interacciones y engagement lado a lado, en tabla o en barras.',
+        en: "Compare a client's accounts in a table or a bar chart.",
+        es: 'Podés comparar las cuentas de un cliente en una tabla o en un gráfico de barras.',
       },
       alt: {
         en: "Reach and follower comparison between a client's connected accounts, in a bar chart",
@@ -131,10 +132,10 @@ export const SCREENS: Record<Project['id'], Screen[]> = {
     },
     {
       ...shot('filgrama-reporte'),
-      title: { en: 'Automated report', es: 'Reporte automático' },
+      title: { en: 'Client report', es: 'Reporte por cliente' },
       caption: {
-        en: 'KPIs by network with the change against the previous period, exported to PDF or Markdown.',
-        es: 'KPIs por red con la variación contra el período anterior, exportado a PDF o Markdown.',
+        en: 'Compare periods and export the results as PDF or Markdown.',
+        es: 'Compara períodos y exporta el resultado a PDF o Markdown.',
       },
       alt: {
         en: 'Automated per-client report generator with KPIs by social network, exportable to PDF or Markdown',
@@ -143,10 +144,10 @@ export const SCREENS: Record<Project['id'], Screen[]> = {
     },
     {
       ...diagram('filgrama-infra'),
-      title: { en: 'Infrastructure', es: 'Infraestructura' },
+      title: { en: 'How I deployed Fil-Grama', es: 'Cómo desplegué Fil-Grama' },
       caption: {
-        en: 'Fil-grama infrastructure: Cloudflare Pages and R2, a Vultr VPS with Caddy, Spring Boot and PostgreSQL, and the TikTok and Meta APIs.',
-        es: 'Infraestructura de Fil-grama: Cloudflare Pages y R2, un VPS de Vultr con Caddy, Spring Boot y PostgreSQL, y las APIs de TikTok y Meta.',
+        en: 'The site ran on Cloudflare Pages and the backend on a Vultr VPS.',
+        es: 'La web estaba en Cloudflare Pages y el backend, en un VPS de Vultr.',
       },
       alt: {
         en: 'Fil-grama infrastructure: Cloudflare Pages and R2, a Vultr VPS with Caddy, Spring Boot and PostgreSQL, and the TikTok and Meta APIs.',

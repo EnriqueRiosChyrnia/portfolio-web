@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
-import { ArrowUpRight, GraduationCap, Images, Pause, RotateCcw } from 'lucide-react'
+import { ArrowUpRight, Images, RotateCcw } from 'lucide-react'
 import Folder from '@/components/Folder'
 import TearTicket from '@/components/TearTicket'
 import { NoiseTexture } from '@/components/ui/noise-texture'
@@ -13,6 +13,7 @@ import { STACK_TITLE } from './stack'
 import { Opening } from './Opening'
 import { CHAMBITO } from './chambito'
 import { PROJECT_CARD, PROJECTS_INTRO, PROJECTS_TITLE } from './projects'
+import { ProjectTag } from './ProjectTag'
 import { ChambitoCard } from './ChambitoCard'
 import { Viewer } from './Viewer'
 import './mesa.css'
@@ -197,10 +198,7 @@ export default function Mesa() {
                 </div>
                 <div className="v6-label">
                   <h3 id={`v6-p-${p.id}`}>{p.name}</h3>
-                  <span className={`v6-tag ${card.kind}`}>
-                    {card.kind === 'paused' ? <Pause size={11} aria-hidden="true" /> : <GraduationCap size={13} aria-hidden="true" />}
-                    {card.label[lang]}
-                  </span>
+                  <ProjectTag id={p.id} />
                   <p>{card.desc[lang]}</p>
                   <div className="actions">
                     <Tooltip>

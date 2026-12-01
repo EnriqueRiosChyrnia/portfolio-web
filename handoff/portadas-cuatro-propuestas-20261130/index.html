@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cuatro formas de presentar mi trabajo · Portadas</title>
+  <link rel="stylesheet" href="portadas.css">
+  <script type="module" src="portadas.js"></script>
+</head>
+<body>
+  <header class="lab-head">
+    <div><p class="lab-label">Pruebas del portafolio</p><h1>Cuatro formas de empezar</h1></div>
+    <a href="http://localhost:5180/mesa#top" target="_blank" rel="noopener">Abrir el home actual ↗</a>
+  </header>
+  <div class="toolbar" aria-label="Controles de comparación">
+    <div class="choices" role="group" aria-label="Elegir propuesta">
+      <button type="button" data-choice="a" aria-pressed="true">A · Mi nombre</button>
+      <button type="button" data-choice="b" aria-pressed="false">B · Mi perfil</button>
+      <button type="button" data-choice="c" aria-pressed="false">C · Un índice</button>
+      <button type="button" data-choice="d" aria-pressed="false">D · Mi trabajo</button>
+    </div>
+    <div class="view-controls">
+      <button type="button" id="compare" aria-pressed="false">Ver las cuatro</button>
+      <label><input type="checkbox" id="context" checked> Ver con el segundo bloque</label>
+    </div>
+  </div>
+  <main>
+    <p class="lab-note">Solo cambia la portada. La foto permanece en el segundo bloque. Los enlaces de las propuestas abren el home actual en otra pestaña.</p>
+    <div id="proposals">
+      <section class="option" id="option-a" aria-labelledby="label-a">
+        <div class="editor-note"><h2 id="label-a">A · Mi nombre primero</h2><p>Una portada breve: identidad, una descripción y dos acciones. Conserva el protagonismo del nombre y deja la presentación personal al bloque siguiente.</p></div>
+        <portada-propuesta variante="a"></portada-propuesta>
+      </section>
+      <section class="option" id="option-b" aria-labelledby="label-b" hidden>
+        <div class="editor-note"><h2 id="label-b">B · Mi perfil primero</h2><p>El rol ocupa el primer plano. Un entrevistador identifica qué perfil ofrezco antes de leer el about me. Menos efecto de carátula y más presentación profesional.</p></div>
+        <portada-propuesta variante="b"></portada-propuesta>
+      </section>
+      <section class="option" id="option-c" aria-labelledby="label-c" hidden>
+        <div class="editor-note"><h2 id="label-c">C · Un índice para explorar</h2><p>Una hoja que orienta: mi nombre a la izquierda y un recorrido a la derecha. Las líneas unen destinos de navegación, sin simular una arquitectura técnica.</p></div>
+        <portada-propuesta variante="c"></portada-propuesta>
+      </section>
+      <section class="option" id="option-d" aria-labelledby="label-d" hidden>
+        <div class="editor-note"><h2 id="label-d">D · Mi trabajo a un clic</h2><p>Presentación compacta seguida de dos entradas: experiencia y proyectos. Da protagonismo a lo que pueden explorar y convierte el cierre de la portada en una transición al contenido.</p></div>
+        <portada-propuesta variante="d"></portada-propuesta>
+      </section>
+    </div>
+    <section id="profile-context" aria-label="Referencia del segundo bloque aprobado">
+      <div class="transition"><span>Después de la portada</span><span>Quién soy y cómo trabajo</span></div>
+      <img src="assets/perfil-aprobado.png" width="2604" height="1838" alt="Captura del segundo bloque aprobado: retrato de Enrique, presentación personal, colaboración y tarjetas de Chambito, aprendizaje y EmuRV.">
+      <p class="lab-note">Referencia estática tomada de tu captura. El segundo bloque no se modificó. En «Ver las cuatro», esta referencia aparece una sola vez al final.</p>
+    </section>
+    <footer class="lab-footer"><p id="status" aria-live="polite">Mostrando A · Mi nombre primero.</p><p>Propuestas independientes. Sin fecha, sello API-FIRST ni cambios en el home.</p></footer>
+  </main>
+</body>
+</html>

@@ -10,6 +10,7 @@ import { EMAIL, LINKEDIN, LINKEDIN_LABEL, PORTRAIT, type Project } from '@/conte
 import { Rich, useLang } from '@/lib/i18n'
 import { SCREENS } from './screens'
 import { SystemMap } from './SystemMap'
+import { STACK_TITLE } from './stack'
 import { MethodCards } from './MethodCards'
 import { AppleIcon, GooglePlayIcon } from './StoreIcons'
 import { Viewer } from './Viewer'
@@ -83,6 +84,7 @@ export default function Mesa() {
   const { c, t, lang, toggle } = useLang()
   const reduce = useReducedMotion()
   const wide = useMedia('(min-width: 901px)')
+  const mapWide = useMedia('(min-width: 1080px)')
   const vw = useWidth()
   const [view, setView] = useState<{ p: Project; i: number } | null>(null)
   const [copied, setCopied] = useState(false)
@@ -249,17 +251,9 @@ export default function Mesa() {
 
       {/* ── 02 STACK: mapa de sistema en papel de dibujo ── */}
       <section id="stack" className="v6-sec">
-        <SecHead no="DWG. 02" title={c.stack.title} aside={t({ en: 'System map', es: 'Mapa de sistema' })} />
+        <SecHead no="DWG. 02" title={STACK_TITLE[lang]} aside={t({ en: 'System map', es: 'Mapa de sistema' })} />
         <Sheet className="v6-draft" tilt={-0.2} folio="02">
-          <SystemMap wide={wide} />
-          <div className="v6-draft-foot">
-            <p><Rich text={c.stack.note} /></p>
-            <dl className="v6-titleblock">
-              <div><dt>{t({ en: 'Drawing', es: 'Plano' })}</dt><dd>{t({ en: 'System map', es: 'Mapa de sistema' })}</dd></div>
-              <div><dt>{t({ en: 'Sheet', es: 'Hoja' })}</dt><dd>02</dd></div>
-              <div><dt>{t({ en: 'Drawn by', es: 'Dibujó' })}</dt><dd>E. Chyrnia</dd></div>
-            </dl>
-          </div>
+          <SystemMap wide={mapWide} />
         </Sheet>
       </section>
 

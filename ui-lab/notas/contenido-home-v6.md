@@ -165,51 +165,72 @@ Está todo el texto visible de la página, en el orden en que aparece, en inglé
 
 ---
 
-## 3. Stack — «DWG. 02» (mapa de sistema)
+## 3. Stack — «DWG. 02» (mapa de tecnologías)
 
-[stack.title] ✎
+> Actualizado el 2026-11-30 con el contenido que definiste. Los datos viven en `src/versions/mesa/stack.ts`.
+> AWS va al centro, conectada con las otras seis áreas: son asociaciones del stack, no la topología de un
+> sistema. Backend y AWS llevan énfasis rojo permanente. Cada tarjeta tiene un botón «Detalle» que despliega
+> la descripción dentro de la misma tarjeta.
+> Los textos en inglés son traducción mía de tu versión en español: revisalos.
+
+[stack.title]
 - EN: Technologies I work with
 - ES: Tecnologías que manejo
 
-[stack.aside] (a la derecha del título)
+[stack.aside]
 - EN: System map
 - ES: Mapa de sistema
 
-El primer grupo es el núcleo (caja roja del centro) y el último va con borde punteado (secundario).
+(Formato de los ítems: `ítem` y, debajo con `>`, las herramientas relacionadas.)
 
-[stack.core] ✎ CORE
-- EN: Backend & architecture — Java · Spring Boot / Modular architecture / REST APIs
-- ES: Backend & arquitectura — Java · Spring Boot / Arquitectura modular / APIs REST
+[stack.backend] (arriba a la izquierda, énfasis)
+- Título: Backend
+- Ítems: Java · Spring Boot > Spring Security / EN: REST APIs · OpenAPI — ES: APIs REST · OpenAPI
+- Detalle EN: I build services and business rules with Java and Spring Boot. I use Spring Security to secure the backend and OpenAPI to define the REST API contracts.
+- Detalle ES: Desarrollo servicios y reglas de negocio con Java y Spring Boot. Uso Spring Security para la seguridad del backend y OpenAPI para definir los contratos de las APIs REST.
 
-[stack.n02] ✎
-- EN: APIs, contracts & integration — OpenAPI · contract-first / Webhooks / Message queues
-- ES: APIs, contratos & integración — OpenAPI · contract-first / Webhooks / Colas de mensajería
+[stack.aws] (centro, énfasis)
+- Título EN: Architecture on AWS — ES: Arquitectura en AWS
+- Ítems: ECS Fargate · SQS · IAM / Terraform · Docker / CI/CD
+- Detalle EN: I design solutions on AWS, deploy services on ECS Fargate and work with SQS and IAM. I use Terraform for the infrastructure, Docker for containers and CI/CD to automate integration and deployment.
+- Detalle ES: Diseño soluciones en AWS, despliego servicios en ECS Fargate y trabajo con SQS e IAM. Uso Terraform para la infraestructura, Docker para los contenedores y CI/CD para automatizar la integración y el despliegue.
 
-[stack.n03] ✎
-- EN: Data & persistence — PostgreSQL / PostGIS · geospatial / Object storage · Redis
-- ES: Datos & persistencia — PostgreSQL / PostGIS · geoespacial / Almacenamiento de objetos · Redis
+[stack.data] (arriba a la derecha)
+- Título EN: Data & storage — ES: Datos y almacenamiento
+- Ítems: PostgreSQL > PostGIS · geolocation / geolocalización, Flyway · migrations / migraciones — Redis — S3 > S3 Glacier · archiving / archivado
+- Detalle EN: I work with PostgreSQL, PostGIS for geographic data and Flyway for migrations. I use Redis as a cache and S3 to store files, with S3 Glacier for archiving.
+- Detalle ES: Trabajo con PostgreSQL, PostGIS para datos geográficos y Flyway para las migraciones. Uso Redis como caché y S3 para almacenar archivos, con S3 Glacier para archivado.
 
-[stack.n04] ✎
-- EN: Security & identity — JWT · roles / Spring Security / Federated authentication (OAuth/OIDC)
-- ES: Seguridad & identidad — JWT · roles / Spring Security / Autenticación federada (OAuth/OIDC)
+[stack.web] (centro a la izquierda)
+- Título EN: Web & mobile — ES: Web y móvil
+- Ítems: TypeScript / React > Vite / React Native
+- Detalle EN: I build web interfaces with React and Vite, and mobile apps with React Native. I use TypeScript across these interfaces.
+- Detalle ES: Desarrollo interfaces web con React y Vite, y aplicaciones móviles con React Native. Uso TypeScript en estas interfaces.
 
-[stack.n05] ✎
-- EN: Cloud, deployment & DevOps — AWS · Docker / Terraform / CI/CD
-- ES: Cloud, despliegue & DevOps — AWS · Docker / Terraform / CI/CD
+[stack.payments] (centro a la derecha)
+- Título EN: Payment gateways — ES: Pasarelas de pago
+- Ítems: Payway · Bancard
+- Detalle EN: I integrated Payway and Bancard to process payments and check their results.
+- Detalle ES: Integré Payway y Bancard para procesar pagos y consultar sus resultados.
 
-[stack.n06] ✎ (secundario, borde punteado)
-- EN: Frontend (secondary) — TypeScript / React · Vite
-- ES: Frontend (secundario) — TypeScript / React · Vite
+[stack.billing] (abajo a la izquierda)
+- Título EN: Automated invoicing — ES: Facturación automática
+- Ítems: Koape > Paraguay / TusFacturas > Argentina
+- Nota separada EN: Asynchronous processing — ES: Procesamiento asíncrono
+- Detalle EN: I integrated Koape for Paraguay and TusFacturas for Argentina, with asynchronous processing to issue invoices.
+- Detalle ES: Integré Koape para Paraguay y TusFacturas para Argentina, con procesamiento asíncrono para la emisión de comprobantes.
 
-(Formato: `Título — ítem / ítem / ítem`.)
+[stack.kyc] (abajo a la derecha)
+- Título EN: Security & KYC — ES: Seguridad y KYC
+- Ítems: Didit > KYC and document validation / KYC y validación de documentos — Firebase > Gmail · iCloud · phone / teléfono
+- Detalle EN: I use Didit to verify identity and validate documents, and Firebase for sign-up and authentication.
+- Detalle ES: Uso Didit para verificar identidad y validar documentos, y Firebase para el registro y la autenticación.
 
-[stack.note] ✎ (nota al pie del plano)
-- EN: **About the frontend:** it's a secondary contribution; on several modules the interface was built by someone else on the team while my focus was the backend. **PostGIS** is PostgreSQL's geospatial extension (proximity search and location-based filters).
-- ES: **Sobre el frontend:** es un aporte secundario; en varios módulos la interfaz la desarrolló otra persona del equipo y mi foco fue el backend. **PostGIS** es la extensión geoespacial de PostgreSQL (búsquedas por cercanía y filtros por ubicación).
+[stack.details.button]
+- EN: Details
+- ES: Detalle
 
-[stack.titleblock] (rótulo del plano: etiqueta | valor)
-- EN: Drawing | System map · Sheet | 02 · Drawn by | E. Chyrnia
-- ES: Plano | Mapa de sistema · Hoja | 02 · Dibujó | E. Chyrnia
+(Se quitaron la nota «Sobre el frontend…» y el rótulo del plano.)
 
 ---
 

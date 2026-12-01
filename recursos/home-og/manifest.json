@@ -3,11 +3,11 @@
     "archivo": "og-home-mesa-v1.html",
     "fuente": "Creado para esta miniatura a partir de la apertura del HOME 06",
     "uso": "Fuente editable de la miniatura",
-    "bytes": 3927,
-    "sha256": "59a03b7a592ebadf29504ba3cdea41a839fa8d03bc547901fd7caa22eb25a948"
+    "bytes": 3900,
+    "sha256": "d15d5ffc85fe617782a377eb6f442cba047410793d34050003a98c1c76f8f070"
   },
   {
-    "archivo": "../../ui-lab/public/media/og-home-mesa-v1.jpg",
+    "archivo": "og-home-mesa-v1.jpg (publicado en media/)",
     "fuente": "Exportado con exportar.sh",
     "uso": "En uso: og:image y twitter:image del home; Destacados de LinkedIn",
     "bytes": 85607,
@@ -37,9 +37,9 @@
     "sha256": "01d285447409c8a588692162439a038b8cbd7871309ee20267b0d2d91c6e8e22"
   },
   {
-    "archivo": "../../ui-lab/public/media/portrait.jpg",
-    "fuente": "Retrato del home (sin cambios)",
-    "uso": "Retrato",
+    "archivo": "retrato.jpg",
+    "fuente": "media/portrait.jpg (= ui-lab/public/media/portrait.jpg)",
+    "uso": "Retrato, copia idéntica",
     "bytes": 74530,
     "sha256": "8bf6f47b9baf1ef820df0a295452897d6944571573be3a4195d1fef1cf111627",
     "px": "900x1199"

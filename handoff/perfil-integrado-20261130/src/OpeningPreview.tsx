@@ -40,10 +40,7 @@ export function OpeningPreview() {
       <div className={`v6-sec opening opening--${option}`}>
         <header className={`opening-identity${option === 'b' ? '' : ' v6-sheet'}`}>
           <h1>Enrique Emmanuel Rios Chyrnia</h1>
-          <p className="opening-role">
-            <span>{t({ es: 'Desarrollador Full Stack', en: 'Full Stack Developer' })}</span>
-            <span>{t({ es: 'Arquitectura de soluciones en AWS', en: 'Solutions Architecture on AWS' })}</span>
-          </p>
+          <p className="opening-role" lang="en">Full Stack Developer &amp; Solutions Architect</p>
         </header>
         <section id="perfil" className="opening-profile" aria-labelledby="opening-profile-title">
           <header className="v6-sechead">

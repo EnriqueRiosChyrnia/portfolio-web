@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>OG · HOME 06 Mesa · v1</title>
+<!--
+  Fuente editable de la miniatura del home (Open Graph / Twitter / Destacados de LinkedIn).
+  Lienzo fijo de 1200 × 627 px. Exportar con recursos/home-og/exportar.sh.
+  Materiales del HOME 06 «Mesa de trabajo»: plancha verde cuadriculada (mesa.css .v6),
+  papel crema (.v6-sheet), ficha de identidad (opening.css) y retrato con clip (profile-letter.css).
+  Texto permitido en la imagen: solo el nombre y el rol.
+-->
+<style>
+  @font-face { font-family: "Fraunces OG"; src: url("fuentes/fraunces-latin-opsz-normal.woff2") format("woff2"); font-weight: 100 900; }
+  @font-face { font-family: "Plex Mono OG"; src: url("fuentes/ibm-plex-mono-latin-500-normal.woff2") format("woff2"); font-weight: 500; }
+
+  :root {
+    --mat: #2e4a3c;
+    --mat-line: rgba(220, 236, 214, 0.09);
+    --mat-line-b: rgba(220, 236, 214, 0.18);
+    --paper: #f7f2e5;
+    --ink: #1f2520;
+    --ink-2: #3a4038;
+    --red: #a8322a;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #1a1d1a; }
+
+  .og {
+    position: relative;
+    width: 1200px; height: 627px; overflow: hidden;
+    background-color: var(--mat);
+    background-image:
+      linear-gradient(var(--mat-line-b) 1px, transparent 1px),
+      linear-gradient(90deg, var(--mat-line-b) 1px, transparent 1px),
+      linear-gradient(var(--mat-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--mat-line) 1px, transparent 1px);
+    background-size: 190px 190px, 190px 190px, 38px 38px, 38px 38px;
+    background-position: 36px 26px;
+  }
+
+  /* Papel del home: un solo material para las dos hojas */
+  .sheet {
+    position: absolute;
+    background-color: var(--paper);
+    background-image: radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.5), transparent 60%);
+    box-shadow: inset 0 0 90px rgba(120, 98, 58, 0.07), 0 1px 1px rgba(0, 0, 0, 0.2), 0 34px 54px -30px rgba(0, 0, 0, 0.75), 0 8px 20px rgba(0, 0, 0, 0.16);
+  }
+
+  /* Hoja derecha: la carta con el retrato */
+  .letter { left: 640px; top: 58px; width: 500px; height: 512px; }
+  .photo {
+    position: absolute; left: 92px; top: 46px; width: 330px; height: 420px;
+    transform: rotate(-2deg);
+    border-radius: 3px;
+    background: #111 url("retrato.jpg") no-repeat;
+    /* Encuadre más cerrado que en el home para que la cara se lea a 320 px */
+    background-size: 132% auto;
+    background-position: 50% 14%;
+    box-shadow: 0 1px 1px rgba(0, 0, 0, 0.25), 0 18px 26px -14px rgba(0, 0, 0, 0.55);
+  }
+  .photo::before { /* clip metálico, igual que .pa-a-photo::before */
+    content: ""; position: absolute; z-index: 2; top: -22px; left: 44px; width: 22px; height: 62px;
+    border: 3.5px solid #8f979c; border-radius: 12px; border-bottom-color: transparent;
+    filter: drop-shadow(1px 2px 1px rgba(0, 0, 0, 0.3));
+  }
+
+  /* Hoja izquierda: la ficha de identidad, apoyada encima y apenas girada */
+  .identity {
+    left: 60px; top: 86px; width: 640px; height: 452px;
+    padding: 50px 48px 0 52px;
+    transform: rotate(-0.8deg);
+    z-index: 2;
+  }
+  .identity h1 {
+    margin: 0;
+    font: 500 82px/1.02 "Fraunces OG", Georgia, serif;
+    font-variation-settings: "opsz" 72;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+  }
+  .identity p {
+    margin: 28px 0 0; padding-left: 18px;
+    border-left: 4px solid var(--red);
+    font: 500 34px/1.32 "Plex Mono OG", "Courier New", monospace;
+    letter-spacing: -0.01em;
+    color: var(--ink-2);
+  }
+</style>
+</head>
+<body>
+  <div class="og" role="img" aria-label="Enrique Emmanuel Rios Chyrnia, Full Stack Developer & Solutions Architect">
+    <div class="sheet letter"><div class="photo"></div></div>
+    <div class="sheet identity">
+      <h1>Enrique<br>Emmanuel<br>Rios Chyrnia</h1>
+      <p>Full Stack Developer &amp;<br>Solutions Architect</p>
+    </div>
+  </div>
+</body>
+</html>

@@ -10,13 +10,25 @@ import './profile-letter.css'
 /** Mantiene «RISC-V» en una sola línea */
 const nb = (s: string) => s.split(/(RISC-V)/).map((p, k) => (p === 'RISC-V' ? <span key={k} className="whitespace-nowrap">{p}</span> : p))
 
+/** Hoja crema con pinza (fondo compartido de las tres tarjetas). Registro: recursos/home-tarjetas-pinza/README.md */
+const PAPER = '/media/v6/tarjeta-papel-pinza.webp'
+
 /**
  * «Quién soy y cómo trabajo» — carta con foto (alternativa A).
  * Retrato que se inclina hacia quien lee, presentación que se enfoca palabra por palabra,
  * firma a mano y tres fichas con pestaña de color (los tonos de las carpetas de proyectos).
  * Devuelve el contenido de la hoja; quien lo usa pone la hoja (.v6-sheet.pa-a).
+ * `paper`: cada tarjeta es la foto de una hoja colgada de una pinza; títulos, textos y pestañas siguen en HTML/CSS.
  */
-export function ProfileLetter({ experienceHref, cardDecor }: { experienceHref: string; cardDecor?: (index: number) => ReactNode }) {
+export function ProfileLetter({
+  experienceHref,
+  cardDecor,
+  paper = false,
+}: {
+  experienceHref: string
+  cardDecor?: (index: number) => ReactNode
+  paper?: boolean
+}) {
   const { c, lang, t } = useLang()
   const reduce = useReducedMotion()
   const emurv = c.projects.items.find((p) => p.id === 'emurv')?.href
@@ -53,28 +65,37 @@ export function ProfileLetter({ experienceHref, cardDecor }: { experienceHref: s
           <p className="pa-a-team">{PROFILE_TEAM[lang]}</p>
         </div>
       </div>
-      <div className="pa-a-cards">
-        {PROFILE_CARDS.map((card, i) => (
-          <motion.article
-            key={card.id}
-            className="pa-a-card"
-            style={{ ['--tab' as string]: tabs[i] }}
-            initial={{ y: 26, opacity: 0, rotate: [-1.2, 0.8, -0.6][i] * 2 }}
-            whileInView={{ y: 0, opacity: 1, rotate: [-1.2, 0.8, -0.6][i] }}
-            whileHover={{ y: -5, rotate: 0 }}
-            viewport={{ once: true, margin: '-60px' }}
-            transition={{ type: 'spring', stiffness: 160, damping: 16, delay: 0.1 * i }}
-          >
-            {cardDecor?.(i)}
-            <h3><span>{card.title[lang]}</span></h3>
-            <p>{nb(card.text[lang])}</p>
-            {card.link && (
-              <a className="go" href={href(card)}>
-                {card.link.label[lang]} <span aria-hidden="true">→</span>
-              </a>
-            )}
-          </motion.article>
-        ))}
+      <div className={paper ? 'pa-a-cards pa-a-cards--paper' : 'pa-a-cards'}>
+        {PROFILE_CARDS.map((card, i) => {
+          const body = (
+            <>
+              <p>{nb(card.text[lang])}</p>
+              {card.link && (
+                <a className="go" href={href(card)}>
+                  {card.link.label[lang]} <span aria-hidden="true">→</span>
+                </a>
+              )}
+            </>
+          )
+          return (
+            <motion.article
+              key={card.id}
+              className={paper ? 'pa-a-card pa-a-card--paper' : 'pa-a-card'}
+              style={{ ['--tab' as string]: tabs[i], ...(paper ? { transformOrigin: '80.5% 12%' } : null) }}
+              initial={{ y: 26, opacity: 0, rotate: [-1.2, 0.8, -0.6][i] * 2 }}
+              whileInView={{ y: 0, opacity: 1, rotate: paper ? 0 : [-1.2, 0.8, -0.6][i] }}
+              whileHover={paper ? { rotate: [-0.8, 0.8, -0.8][i] } : { y: -5, rotate: 0 }}
+              viewport={{ once: true, margin: '-60px' }}
+              transition={{ type: 'spring', stiffness: 160, damping: 16, delay: 0.1 * i }}
+            >
+              {paper && <img className="pc-paper" src={PAPER} alt="" width={1440} height={1078} loading="lazy" decoding="async" />}
+              {paper && <span className="pc-edge" aria-hidden="true" />}
+              {cardDecor?.(i)}
+              <h3><span>{card.title[lang]}</span></h3>
+              {paper ? <div className="pc-copy">{body}</div> : body}
+            </motion.article>
+          )
+        })}
       </div>
       <span className="sr-only">{t({ en: 'Signed: Enrique', es: 'Firmado: Enrique' })}</span>
     </>

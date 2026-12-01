@@ -40,6 +40,7 @@ export function Opening({
         <div className="v6-sheet pa-a opening-letter" data-folio="EC · 01">
           <ProfileLetter
             experienceHref={experienceHref}
+            paper={finish === 'none'}
             cardDecor={finish === 'none' ? undefined : (i) => <CardFastener finish={finish} index={i} />}
           />
         </div>

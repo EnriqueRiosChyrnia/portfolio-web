@@ -22,3 +22,37 @@
 .pa-a .go:hover { text-decoration-thickness: 2px; }
 .pa-a .go:focus-visible { outline: 2px solid var(--red); outline-offset: 4px; }
 @media (prefers-reduced-motion: reduce) { .pa-a-photo { transform: rotate(-2deg); } }
+
+/* ── Tarjetas «papel con pinza» (home). Fondo: /media/v6/tarjeta-papel-pinza.webp (1440×1078, PNG transparente).
+   Medidas sobre la imagen: hoja x 10,35–90,14 %, y 26,62–87,85 %; pinza x 77–83,75 %, desde y 9,7 %.
+   Pestaña y franja superior en CSS (color de --tab); textos en HTML. Registro: recursos/home-tarjetas-pinza/README.md */
+.pa-a .pa-a-cards.pa-a-cards--paper {
+  grid-template-columns: minmax(0, 1fr); gap: 0; max-width: 460px;
+  margin: 18px auto 0; padding: 0; border: 0;
+}
+@media (max-width: 1079px) { .pa-a .pa-a-cards.pa-a-cards--paper { margin-inline: max(-22px, -6%); } }
+@media (min-width: 1080px) {
+  /* el margen negativo absorbe la zona transparente: los bordes de las hojas quedan alineados con la columna */
+  .pa-a .pa-a-cards.pa-a-cards--paper { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: none; margin-inline: -3.7%; }
+}
+.pa-a-card.pa-a-card--paper {
+  display: block; padding: 0; margin: 0; background: none; border: 0; box-shadow: none;
+  container-type: inline-size; color: var(--ink);
+}
+@media (max-width: 1079px) { .pa-a-card--paper + .pa-a-card--paper { margin-top: -14%; } }
+.pc-paper { display: block; width: 100%; height: auto; aspect-ratio: 1440 / 1078; filter: drop-shadow(0 8px 7px rgba(16, 28, 26, 0.44)); user-select: none; -webkit-user-drag: none; }
+.pc-edge { /* franja superior del color de la pestaña; el hueco deja libre la pinza */
+  position: absolute; left: 10.55%; right: 10%; top: 26.69%; height: 0.94%; pointer-events: none;
+  background: linear-gradient(90deg, var(--tab) 0 78.7%, transparent 78.7% 97.25%, var(--tab) 97.25%);
+}
+.pa-a-card--paper h3 { top: auto; bottom: 72.45%; left: 15%; max-width: 60%; }
+.pa-a-card--paper h3 span {
+  display: block; padding: 0.42em 0.6em 0.46em; border-radius: 5px 5px 0 0;
+  font-size: clamp(14px, 4.3cqi, 19px); line-height: 1.15; text-wrap: balance; text-shadow: none; color: #fff9ea;
+}
+@media (min-width: 1080px) { .pa-a-card--paper h3 span { white-space: nowrap; font-size: clamp(12px, 4.3cqi, 19px); } }
+.pc-copy {
+  position: absolute; inset: 36% 15% 15.5%; display: flex; flex-direction: column; align-items: flex-start; gap: 6px;
+}
+.pa-a-card--paper .pc-copy p { font-size: clamp(13px, 3.6cqi, 15.5px); line-height: 1.5; color: var(--ink); }
+.pa-a-card--paper .pc-copy .go { margin-top: auto; padding-top: 0; font-size: clamp(13px, 3.4cqi, 14.5px); }

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tarjetas del portafolio</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: #263d35;
+      background-image: linear-gradient(#fcf8e011 1px, transparent 1px),
+        linear-gradient(90deg, #fcf8e011 1px, transparent 1px);
+      background-size: 28px 28px;
+      color: #f7f2e5;
+      font-family: Georgia, serif;
+    }
+    main { max-width: 83rem; margin: auto; padding: 2.5rem .75rem 2rem; }
+    header { display: flex; gap: 1rem; align-items: center; justify-content: space-between; padding-inline: 4%; }
+    h1 { margin: 0; font-size: clamp(1.5rem, 4vw, 2.5rem); font-weight: 500; }
+    .language {
+      background: #f7f2e5; color: #263d35; border: 0; border-radius: 5px;
+      min-width: 44px; min-height: 44px; font: 600 .85rem system-ui; cursor: pointer;
+    }
+    .cards { display: grid; grid-template-columns: minmax(0, 1fr); max-width: 28rem; margin: 1rem auto 0; }
+    @media (min-width: 70rem) {
+      .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: none; }
+    }
+    .card { position: relative; container-type: inline-size; color: #252b22; }
+    .ochre { --accent: #7a5f25; }
+    .green { --accent: #4a5f40; }
+    .terracotta { --accent: #8a3f2c; }
+    .paper {
+      display: block; width: 100%; height: auto;
+      aspect-ratio: 3312 / 2480;
+      filter: drop-shadow(0 8px 7px #101c1a70);
+    }
+    /* The strip follows the scanned top edge. The gap leaves the clip clear. */
+    .edge {
+      position: absolute; inset-inline: 10.55% 10%; top: 26.69%; height: .94%;
+      background: linear-gradient(90deg, var(--accent) 0 78.7%, transparent 78.7% 97.25%, var(--accent) 97.25%);
+      pointer-events: none;
+    }
+    .card h2 {
+      position: absolute; bottom: 72.45%; left: 15%; max-width: 58%; margin: 0;
+      width: max-content; padding: .48em .55em; border-radius: 5px 5px 0 0;
+      background: var(--accent); color: #fff9ea;
+      font-size: clamp(.875rem, 3.8cqi, 1.25rem); line-height: 1.15;
+      text-wrap: balance;
+    }
+    .copy {
+      position: absolute; inset: 37% 15% 15%; display: flex; flex-direction: column;
+      align-items: flex-start; gap: .35rem;
+      font-size: clamp(.86rem, 3.58cqi, 1rem); line-height: 1.36;
+    }
+    .copy p { margin: 0; }
+    .copy a { color: #793327; font-weight: 600; text-underline-offset: .16em; margin-top: auto; }
+    .copy a:focus-visible, button:focus-visible { outline: 2px solid #b17e3a; outline-offset: 3px; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1 data-en="Who I am and how I work">Quién soy y cómo trabajo</h1>
+      <button class="language" type="button" aria-label="Switch to English">EN</button>
+    </header>
+    <section class="cards" aria-label="Perfil">
+      <article class="card ochre" aria-labelledby="chambito">
+        <img class="paper" src="../fondo/tarjeta-papel-pinza.webp" alt="" width="1440" height="1078">
+        <span class="edge" aria-hidden="true"></span>
+        <h2 id="chambito" data-en="My work at Chambito">Mi trabajo en Chambito</h2>
+        <div class="copy">
+          <p data-en="I work on backend and solution architecture on AWS.">Trabajo en backend y arquitectura de soluciones en AWS.</p>
+          <a href="https://portfolio.fil-grama.com/experiencia-backend-plataforma.html" data-en="See my experience →">Ver mi experiencia →</a>
+        </div>
+      </article>
+      <article class="card green" aria-labelledby="learning">
+        <img class="paper" src="../fondo/tarjeta-papel-pinza.webp" alt="" width="1440" height="1078">
+        <span class="edge" aria-hidden="true"></span>
+        <h2 id="learning" data-en="What I’m learning">Lo que estoy aprendiendo</h2>
+        <div class="copy">
+          <p data-en="I’m preparing for AWS certifications to back up what I’ve been learning on the job.">Estoy preparando certificaciones de AWS para respaldar lo que vengo aprendiendo en el trabajo.</p>
+        </div>
+      </article>
+      <article class="card terracotta" aria-labelledby="thesis">
+        <img class="paper" src="../fondo/tarjeta-papel-pinza.webp" alt="" width="1440" height="1078">
+        <span class="edge" aria-hidden="true"></span>
+        <h2 id="thesis" data-en="My thesis: EmuRV">Mi tesis: EmuRV</h2>
+        <div class="copy">
+          <p data-en="I’m finishing my Computer Engineering degree. My thesis is EmuRV, an educational RISC-V emulator.">Estoy terminando Ingeniería Informática. Mi tesis es EmuRV, un emulador educativo de RISC-V.</p>
+          <a href="https://portfolio.fil-grama.com/emurv.html" data-en="See the project →">Ver el proyecto →</a>
+        </div>
+      </article>
+    </section>
+  </main>
+  <script>
+    const language = document.querySelector('.language');
+    const copy = Array.from(document.querySelectorAll('[data-en]'), element => ({
+      element,
+      es: element.textContent,
+      en: element.dataset.en,
+    }));
+
+    language.addEventListener('click', () => {
+      const next = document.documentElement.lang === 'es' ? 'en' : 'es';
+      document.documentElement.lang = next;
+      for (const item of copy) item.element.textContent = item[next];
+      document.querySelector('.cards').setAttribute('aria-label', next === 'en' ? 'Profile' : 'Perfil');
+      language.textContent = next === 'en' ? 'ES' : 'EN';
+      language.setAttribute('aria-label', next === 'en' ? 'Cambiar a español' : 'Switch to English');
+    });
+  </script>
+</body>
+</html>

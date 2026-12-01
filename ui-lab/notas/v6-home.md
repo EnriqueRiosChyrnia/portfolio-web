@@ -74,3 +74,5 @@ Esta versión reúne las piezas que más le gustaron de las otras.
   pedido explícito.
 - Contenido real 1:1 de `src/content.ts`. Sin experiencia, skills ni cifras nuevas.
 - Después de cualquier `npx shadcn add`, volver a fijar `motion@14.14.0`.
+- Recursos gráficos del home: `../recursos/home-tarjetas-pinza/README.md` (tarjetas «papel con pinza»: qué
+  archivo se usa, de dónde sale y cómo se superponen pestaña, franja y textos).

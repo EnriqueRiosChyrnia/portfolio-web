@@ -1,0 +1,95 @@
+[
+  {
+    "archivo": "fondo/tarjeta-papel-pinza.webp",
+    "fuente": "Escritorio/Portafolio - Tarjetas con pinza/papel-con-pinza.webp",
+    "uso": "En uso: fondo de las tres tarjetas. Copia idéntica en ui-lab/public/media/v6/tarjeta-papel-pinza.webp",
+    "bytes": 54958,
+    "sha256": "b950147da329524d45b593c1c54d955611b93c70f2e02228de0205841255b013",
+    "px": "1440x1078"
+  },
+  {
+    "archivo": "originales/tarjeta-papel-pinza-franja-verde-3312.png",
+    "fuente": "Escritorio/Portafolio - Tarjetas con pinza/originales/papel-verde-sin-pestana.png",
+    "uso": "Original del fondo en uso (el .webp sale de acá, reducido a 1440 px)",
+    "bytes": 7646603,
+    "sha256": "7418247bcab5d296a33a34b4da28a94fa29e67e7608353a58f2a21c951b302e1",
+    "px": "3312x2480"
+  },
+  {
+    "archivo": "maqueta/maqueta-tarjetas.html",
+    "fuente": "Escritorio/Portafolio - Tarjetas con pinza/index.html",
+    "uso": "Maqueta aprobada: posición de pestaña, franja y textos",
+    "bytes": 5613,
+    "sha256": "c5eac2721159e58e0da94c34c298e9b03dafa74c00ec936f578233cd88cf152f"
+  },
+  {
+    "archivo": "maqueta/maqueta-tarjetas-escritorio-1280.jpg",
+    "fuente": "Escritorio/Portafolio - Tarjetas con pinza/vista-escritorio.jpg",
+    "uso": "Captura de la maqueta a 1280 px, para comparar",
+    "bytes": 79442,
+    "sha256": "475a36b8b4605c8ff7cc652326106d7c504a493a818b307397bd2958c9da1e1f",
+    "px": "1280x700"
+  },
+  {
+    "archivo": "generacion-elevenlabs/flujo-elevenlabs.md",
+    "fuente": "Escritorio/flujo-elevenlabs/FLUJO.md",
+    "uso": "Guía del flujo de ElevenLabs Flows y prompts",
+    "bytes": 6893,
+    "sha256": "12d46d947e416b7fd74c724659bc2ddd7f3d230ad619b095a2538ac3132acade"
+  },
+  {
+    "archivo": "generacion-elevenlabs/prompt-agente-chatgpt.md",
+    "fuente": "Escritorio/flujo-elevenlabs/PROMPT-CHATGPT.md",
+    "uso": "Prompt para que un agente de navegador arme el flujo sin generar",
+    "bytes": 10957,
+    "sha256": "4230df5677a4da9e9519cdcdbfffc86f8baa09b43f1d0117c9c2abedf337b412"
+  },
+  {
+    "archivo": "generacion-elevenlabs/captura-lienzo-flows.jpg",
+    "fuente": "Escritorio/flujo-elevenlabs/portfolio-papeles-con-pinza-lienzo.jpg",
+    "uso": "Captura del lienzo del flujo armado",
+    "bytes": 32236,
+    "sha256": "9a3d13a6dc6d56758a10f1c977d114f947f0ce3c870c5536072645986f2f77fe",
+    "px": "585x682"
+  },
+  {
+    "archivo": "generacion-elevenlabs/composicion-tarjeta-ocre.png",
+    "fuente": "Escritorio/flujo-elevenlabs/ref-1-ocre.png",
+    "uso": "Referencia de composición para la IA",
+    "bytes": 721618,
+    "sha256": "5f1afd024a8aa5190766e26a2fff4b62ce903d5e628d952f5fb785e4b9261d74",
+    "px": "1287x1140"
+  },
+  {
+    "archivo": "generacion-elevenlabs/composicion-tarjeta-verde.png",
+    "fuente": "Escritorio/flujo-elevenlabs/ref-2-verde.png",
+    "uso": "Referencia de composición para la IA",
+    "bytes": 719077,
+    "sha256": "28837621ae4f1b71d123caecc4f0579d498ef96f70c939c6d01d5e5914e36bde",
+    "px": "1287x1140"
+  },
+  {
+    "archivo": "generacion-elevenlabs/composicion-tarjeta-terracota.png",
+    "fuente": "Escritorio/flujo-elevenlabs/ref-3-terracota.png",
+    "uso": "Referencia de composición para la IA",
+    "bytes": 729341,
+    "sha256": "ce0f4a1431766f08e04808e331eb6b7f7f19f0d64acd0a85ccb8b11f2f53b163",
+    "px": "1287x1140"
+  },
+  {
+    "archivo": "generacion-elevenlabs/composicion-ficha-identidad.png",
+    "fuente": "Escritorio/flujo-elevenlabs/ref-4-identidad.png",
+    "uso": "Referencia de composición para la IA (ficha de identidad, aún no generada)",
+    "bytes": 865471,
+    "sha256": "b9d8c59faaf45bbd6841652ccb21bf2c942222a22bd3ba308fa6a525394302cf",
+    "px": "1320x1320"
+  },
+  {
+    "archivo": "generacion-elevenlabs/tarjeta-pinza-dibujada-en-codigo.png",
+    "fuente": "Escritorio/tarjeta-pinza-base.png",
+    "uso": "Captura de la tarjeta con pinza dibujada en código (antecedente)",
+    "bytes": 646962,
+    "sha256": "8147b8ce7219e6f7a75ee14829125f8e7341d49b21b6d52301672fb376aceb63",
+    "px": "1255x1040"
+  }
+]

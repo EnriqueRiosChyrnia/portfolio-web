@@ -5,7 +5,7 @@ import Folder from '@/components/Folder'
 import TearTicket from '@/components/TearTicket'
 import { NoiseTexture } from '@/components/ui/noise-texture'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
-import { EMAIL, LINKEDIN, LINKEDIN_LABEL, type Project } from '@/content'
+import { EMAIL, LINKEDIN, type Project } from '@/content'
 import { useLang } from '@/lib/i18n'
 import { SCREENS } from './screens'
 import { SystemMap } from './SystemMap'
@@ -13,6 +13,7 @@ import { STACK_TITLE } from './stack'
 import { Opening } from './Opening'
 import { CHAMBITO } from './chambito'
 import { PROJECT_CARD, PROJECTS_INTRO, PROJECTS_TITLE } from './projects'
+import { CONTACT } from './contact'
 import { ProjectTag } from './ProjectTag'
 import { ChambitoCard } from './ChambitoCard'
 import { Viewer } from './Viewer'
@@ -85,8 +86,46 @@ export default function Mesa() {
     opener.current = null
     if (el) requestAnimationFrame(() => requestAnimationFrame(() => el.isConnected && el.focus({ preventScroll: true })))
   }
-  const [copied, setCopied] = useState(false)
+  // Copiar email al rasgar el talón: 'ok' solo cuando el portapapeles confirma; 'fail' deja el email seleccionable.
+  const [copyState, setCopyState] = useState<'idle' | 'ok' | 'fail'>('idle')
   const [ticket, setTicket] = useState(0)
+  const againRef = useRef<HTMLButtonElement>(null)
+  const focusStub = useRef(false)
+  const copyEmail = () => {
+    const fallback = () => {
+      try {
+        const ta = document.createElement('textarea')
+        ta.value = EMAIL
+        ta.setAttribute('readonly', '')
+        ta.style.position = 'fixed'
+        ta.style.opacity = '0'
+        document.body.appendChild(ta)
+        ta.select()
+        const ok = document.execCommand('copy')
+        ta.remove()
+        return ok
+      } catch {
+        return false
+      }
+    }
+    const done = (ok: boolean) => setCopyState(ok ? 'ok' : 'fail')
+    if (navigator.clipboard?.writeText) navigator.clipboard.writeText(EMAIL).then(() => done(true), () => done(fallback()))
+    else done(fallback())
+  }
+  const resetTicket = () => {
+    focusStub.current = true
+    setCopyState('idle')
+    setTicket((k) => k + 1)
+  }
+  // al rasgar, el foco pasa a «Otro ticket»; al reponer el talón, vuelve a «Copiar email»
+  useEffect(() => {
+    if (copyState !== 'idle') againRef.current?.focus({ preventScroll: true })
+  }, [copyState])
+  useEffect(() => {
+    if (!focusStub.current) return
+    focusStub.current = false
+    requestAnimationFrame(() => document.querySelector<HTMLElement>('.v6-ticket [role="button"]')?.focus({ preventScroll: true }))
+  }, [ticket])
   const year = new Date().getFullYear()
   const folderSize = vw < 420 ? 1.02 : vw < 1000 ? 1.25 : vw < 1200 ? 1.12 : 1.3
   const ticketW = Math.min(460, vw - 56)
@@ -225,86 +264,79 @@ export default function Mesa() {
 
       <Viewer project={view?.p ?? null} start={view?.i ?? 0} onClose={closeView} />
 
-      {/* ── CONTACTO: ticket con talón ── */}
+      {/* ── CONTACTO: ticket con talón (texto en contact.ts). Rasgar copia el email: arrastre, clic, toque, Enter o Espacio ── */}
       <section id="contacto" className="v6-sec">
         <div className="v6-contact">
           <div>
-            <h2>{c.contact.title}</h2>
-            <p>{c.contact.p}</p>
+            <h2>{CONTACT.title[lang]}</h2>
+            <p>{CONTACT.invite[lang]}</p>
             <ul className="v6-links">
               <li><span>Email</span><a href={`mailto:${EMAIL}`}>{EMAIL}</a></li>
-              <li><span>LinkedIn</span><a href={LINKEDIN} target="_blank" rel="noopener">{LINKEDIN_LABEL}</a></li>
+              <li>
+                <span>LinkedIn</span>
+                <a href={LINKEDIN} target="_blank" rel="noopener" aria-label={CONTACT.linkedinAria[lang]}>
+                  {CONTACT.linkedin[lang]} <ArrowUpRight size={14} aria-hidden="true" className="inline align-[-2px]" />
+                </a>
+              </li>
             </ul>
-            <p className="v6-copied" aria-live="polite">
-              {copied && (
-                <>
-                  {t({ en: 'Email copied to the clipboard ✓', es: 'Email copiado al portapapeles ✓' })}
-                  <button
-                    type="button"
-                    className="v6-reprint"
-                    onClick={() => {
-                      setCopied(false)
-                      setTicket((k) => k + 1)
-                    }}
-                  >
-                    <RotateCcw size={14} aria-hidden="true" />
-                    {t({ en: 'New ticket', es: 'Otro ticket' })}
-                  </button>
-                </>
-              )}
-            </p>
           </div>
-          <motion.div
-            className="v6-ticket"
-            key={ticket}
-            initial={{ y: -40, rotate: -6, opacity: 0 }}
-            whileInView={{ y: 0, rotate: 0, opacity: 1 }}
-            viewport={{ once: true }}
-            transition={{ type: 'spring', stiffness: 140, damping: 14 }}
-          >
-            <TearTicket
-              width={ticketW}
-              height={224}
-              stubSize={ticketW < 400 ? 96 : 120}
-              radius={6}
-              holes={10}
-              background="#f7f2e5"
-              color="#1f2520"
-              border
-              borderColor="rgba(31,37,32,.25)"
-              stubBackground="#9b2a24"
-              ariaLabel={t({ en: 'Tear off the stub to copy the email', es: 'Arrancá el talón para copiar el email' })}
-              onTear={() => {
-                navigator.clipboard?.writeText(EMAIL).then(() => setCopied(true), () => setCopied(false))
-              }}
-              stub={
-                <div className="flex h-full flex-col items-center justify-center gap-1.5 text-[#fbf6ea]">
-                  <span className="font-[family-name:var(--font-cond)] text-[12px] font-semibold tracking-[0.22em] uppercase">
-                    {t({ en: 'Tear', es: 'Arrancar' })}
-                  </span>
-                  <span className="text-[22px] leading-none" aria-hidden="true">✂</span>
-                </div>
-              }
+          <div className="v6-ticket-col">
+            <motion.div
+              className="v6-ticket"
+              key={ticket}
+              initial={ticket === 0 ? { y: -40, rotate: -6, opacity: 0 } : false}
+              whileInView={{ y: 0, rotate: 0, opacity: 1 }}
+              viewport={{ once: true }}
+              transition={{ type: 'spring', stiffness: 140, damping: 14 }}
             >
-              <div className="v6-tk">
-                <span className="k">{t({ en: 'Admit one · contact', es: 'Pase · contacto' })}</span>
-                <div>
-                  <span className="k">Email</span>
-                  <div className="v">{EMAIL}</div>
-                  <span className="k mt-2 block">LinkedIn</span>
-                  <div className="v sm">{LINKEDIN_LABEL}</div>
+              <TearTicket
+                width={ticketW}
+                height={200}
+                stubSize={ticketW < 400 ? 104 : 120}
+                radius={6}
+                holes={9}
+                background="#f7f2e5"
+                color="#1f2520"
+                border
+                borderColor="rgba(31,37,32,.25)"
+                stubBackground="#9b2a24"
+                ariaLabel={CONTACT.copy[lang]}
+                tapToTear
+                onTear={copyEmail}
+                stub={
+                  <div className="v6-stub" aria-hidden="true">
+                    <span>{CONTACT.copy[lang]}</span>
+                    <span className="sc">✂</span>
+                  </div>
+                }
+              >
+                <div className="v6-tk">
+                  <span className="k">{CONTACT.pass[lang]}</span>
+                  <div>
+                    <div className="name">{CONTACT.name}</div>
+                    <div className="v">{EMAIL}</div>
+                  </div>
                 </div>
-                <span className="k">{c.contact.row}</span>
-              </div>
-            </TearTicket>
-          </motion.div>
+              </TearTicket>
+            </motion.div>
+            <div className="v6-copied" role="status" aria-live="polite">
+              {copyState === 'idle' && <span className="hint" aria-hidden="true">{CONTACT.hint[lang]}</span>}
+              {copyState === 'ok' && <span className="ok">{CONTACT.copied[lang]} ✓</span>}
+              {copyState === 'fail' && <span className="fail">{CONTACT.failed[lang]}</span>}
+              {copyState !== 'idle' && (
+                <button ref={againRef} type="button" className="v6-reprint" onClick={resetTicket}>
+                  <RotateCcw size={14} aria-hidden="true" />
+                  {CONTACT.again[lang]}
+                </button>
+              )}
+            </div>
+          </div>
         </div>
       </section>
 
       <footer className="v6-foot">
-        <span>*** END OF JOB ***</span>
         <span>© {year} Enrique Chyrnia</span>
-        <a href="#top">{t({ en: 'Back to top ↑', es: 'Volver arriba ↑' })}</a>
+        <a href="#top">{CONTACT.top[lang]} <span aria-hidden="true">↑</span></a>
       </footer>
     </div>
   )

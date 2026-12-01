@@ -52,6 +52,10 @@ export interface TearTicketProps {
   recenter?: boolean;
   disabled?: boolean;
   ariaLabel?: string;
+  /** Anuncio para lectores de pantalla al rasgar; vacío = sin anuncio propio (lo hace quien usa el ticket) */
+  usedLabel?: string;
+  /** Un clic o toque corto en el talón también lo rasga (además de arrastrar, Enter y Espacio) */
+  tapToTear?: boolean;
   className?: string;
 }
 
@@ -242,6 +246,8 @@ const TearTicket: React.FC<TearTicketProps> = ({
   recenter = true,
   disabled = false,
   ariaLabel = 'Tear off the stub',
+  usedLabel = '',
+  tapToTear = false,
   className = ''
 }) => {
   const reduce = useReducedMotion();
@@ -545,6 +551,44 @@ const TearTicket: React.FC<TearTicketProps> = ({
     setInstant(true);
     finish();
   };
+  /** Rasga el talón sin arrastre (clic, toque, Enter o Espacio): se suelta y cae; con movimiento reducido se desvanece. */
+  const tearAnimated = () => {
+    const s = sim.current;
+    if (disabled || used || s.phase === 'drop') return;
+    if (cfg.current.reduce) {
+      const el = stubRef.current;
+      if (el) {
+        el.style.transition = 'opacity 180ms ease';
+        el.style.opacity = '0';
+      }
+      window.setTimeout(() => {
+        if (el) {
+          el.style.transition = '';
+          el.style.opacity = '';
+        }
+        tearNow();
+      }, 190);
+      return;
+    }
+    const now = performance.now();
+    if (s.theta < 0.01) {
+      const end = geo.ends[0];
+      s.sign = -1 * (geo.vertical ? -1 : 1);
+      s.hinge = { x: end.x, y: end.y };
+      s.hingeV = end.v;
+      if (stubRef.current) stubRef.current.style.transformOrigin = `${s.hinge.x}px ${s.hinge.y}px`;
+    }
+    s.snapped = geo.bridges.map(() => true);
+    s.snapAt = geo.bridges.map(() => now);
+    s.bv -= 560;
+    s.vx = geo.vertical ? 0 : 260;
+    s.vy = -320;
+    s.spin = 2.4 * s.sign;
+    s.age = 0;
+    s.fade = 1;
+    s.phase = 'drop';
+    run();
+  };
   const onStubDown = (e: PointerEvent<HTMLDivElement>) => {
     const s = sim.current;
     if (disabled || used || e.button !== 0 || s.id !== null || s.phase === 'drop') return;
@@ -611,6 +655,15 @@ const TearTicket: React.FC<TearTicketProps> = ({
       s.age = 0;
       s.phase = 'drop';
     } else if (s.phase === 'held') {
+      const p = local(e);
+      const tap = tapToTear && Math.hypot(p.x - s.start.x, p.y - s.start.y) < 8 && performance.now() - s.pt < 500 && s.theta < 0.08;
+      if (tap) {
+        s.theta = 0;
+        s.sx = 0;
+        s.sy = 0;
+        tearAnimated();
+        return;
+      }
       s.phase = 'return';
     }
     run();
@@ -618,7 +671,7 @@ const TearTicket: React.FC<TearTicketProps> = ({
   const onStubKey = (e: KeyboardEvent<HTMLDivElement>) => {
     if (disabled || used || (e.key !== 'Enter' && e.key !== ' ')) return;
     e.preventDefault();
-    if (!e.repeat) tearNow();
+    if (!e.repeat) tearAnimated();
   };
 
   useEffect(() => {
@@ -764,7 +817,7 @@ const TearTicket: React.FC<TearTicketProps> = ({
         </motion.div>
       </div>
       <span className="absolute h-px w-px overflow-hidden whitespace-nowrap [clip-path:inset(50%)]" role="status">
-        {used ? 'Used' : ''}
+        {used ? usedLabel : ''}
       </span>
     </div>
   );

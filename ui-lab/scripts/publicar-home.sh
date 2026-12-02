@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Compila el HOME 06 y lo copia a la raíz de un checkout del sitio (por ejemplo, el worktree de main).
+# Compila el HOME 06 y la experiencia laboral (Chambito) y los copia a la raíz de un checkout del sitio (por ejemplo, el worktree de main).
 # Uso: scripts/publicar-home.sh <raíz-del-sitio>
-# Escribe: index.html (reemplaza al anterior), app/ (JS, CSS, fuentes) y media/ (imágenes del home).
+# Escribe: index.html y experiencia-backend-plataforma.html (reemplazan a los anteriores), app/ (JS, CSS, fuentes, textura kraft) y media/.
 # No toca las páginas de proyectos ni assets/. Revisar con `git status` y commitear a mano.
 set -euo pipefail
 dest="${1:?Indicá la raíz del sitio}"
@@ -12,6 +12,7 @@ npm run build:home
 rm -rf "$dest/app" "$dest/media"
 cp -R dist-home/app "$dest/app"
 cp dist-home/home.html "$dest/index.html"
+cp dist-home/experiencia-backend-plataforma.html "$dest/experiencia-backend-plataforma.html"
 mkdir -p "$dest/media"
 cp -R public/media/. "$dest/media/"
-echo "Home copiado a $dest"
+echo "Home y experiencia copiados a $dest"

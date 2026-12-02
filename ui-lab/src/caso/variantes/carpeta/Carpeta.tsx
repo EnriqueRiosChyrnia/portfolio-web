@@ -7,6 +7,10 @@ import { CHAMBITO, CLOSE, HERO, MATCH, PANEL, PLAN, SIGNUP, STACK, UI } from '..
 import { Brand, Decisions, HOME, LangButton, Plan, Points, ReviewQueue, ShipTable, StackList, StateFlow, Stores, useDecision, useTitle } from '../shared'
 import './carpeta.css'
 
+// El acabado Miel queda solo en el laboratorio; el build de producción publica Avena.
+if (import.meta.env.DEV) void import('./carpeta-miel.css')
+const KRAFT = import.meta.env.DEV && new URLSearchParams(window.location.search).get('carton') === 'miel' ? 'miel' : 'avena'
+
 /* Variante 1 · Carpeta archivada.
    Una carpeta abierta sobre la tabla verde: la solapa (izquierda) presenta el caso;
    las pestañas del borde son el índice y cada una abre una hoja con un solo cometido. */
@@ -29,7 +33,7 @@ function fromHash(): SheetId {
 export default function Carpeta() {
   const { lang, t } = useLang()
   const reduce = useReducedMotion()
-  useTitle({ en: 'Chambito case · Archived folder', es: 'Caso Chambito · Carpeta archivada' })
+  useTitle({ en: 'My work at Chambito · Enrique Chyrnia', es: 'Mi trabajo en Chambito · Enrique Chyrnia' })
   const [cur, setCur] = useState<SheetId>(fromHash)
   const dec = useDecision()
   const tabs = useRef<(HTMLButtonElement | null)[]>([])
@@ -44,7 +48,11 @@ export default function Carpeta() {
   const open = (id: SheetId, focusTab = false, scroll = false) => {
     setCur(id)
     history.replaceState(null, '', `#${id}`)
-    if (focusTab) tabs.current[SHEETS.findIndex((s) => s.id === id)]?.focus({ preventScroll: scroll })
+    const tab = tabs.current[SHEETS.findIndex((s) => s.id === id)]
+    if (focusTab) tab?.focus({ preventScroll: scroll })
+    // En móvil la fila de pestañas se desplaza en horizontal: la elegida queda a la vista sin mover la página.
+    const row = tab?.parentElement
+    if (tab && row && row.scrollWidth > row.clientWidth) row.scrollTo({ left: tab.offsetLeft - 18, behavior: reduce ? 'auto' : 'smooth' })
     if (scroll) {
       const top = sheetTop.current
       if (top && top.getBoundingClientRect().top < 64) top.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' })
@@ -70,7 +78,7 @@ export default function Carpeta() {
       </header>
 
       <main className="cf-desk">
-        <div className="cf-folder" data-kraft={new URLSearchParams(window.location.search).get('carton') === 'miel' ? 'miel' : 'avena'}>
+        <div className="cf-folder" data-kraft={KRAFT}>
           {/* Solapa: la presentación del caso */}
           <aside className="cf-flap" aria-labelledby="cf-title">
             <span className="cf-flap-tab" aria-hidden="true">Chambito</span>

@@ -1,0 +1,8 @@
+/* Acabado «Miel»: solo para comparar en el laboratorio (?carton=miel). No entra en el build publicado, que usa Avena. */
+@media (min-width: 1001px) {
+  .cf-folder[data-kraft='miel'] {
+    background-image:
+      linear-gradient(100deg, rgba(255, 240, 204, 0.35), rgba(128, 85, 34, 0.08)),
+      url('./kraft-miel.webp');
+  }
+}

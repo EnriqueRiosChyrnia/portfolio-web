@@ -38,11 +38,11 @@ export const PLAN = {
     provider: { t: { en: 'Provider app', es: 'App de prestadores' } },
     staff: { t: { en: 'Staff panel', es: 'Panel de staff' } },
     gateway: { t: { en: 'Gateway', es: 'Puerta de entrada' }, s: { en: 'checks the token and routes', es: 'verifica el token y reparte' } },
-    services: { t: { en: 'Microservices', es: 'Microservicios' }, s: { en: 'ECS Fargate · one IAM role each', es: 'ECS Fargate · un rol de IAM cada uno' } },
+    services: { t: { en: 'Microservices', es: 'Microservicios' } },
     rds: { t: { en: 'RDS', es: 'RDS' }, s: { en: 'database', es: 'base de datos' } },
     s3: { t: { en: 'S3', es: 'S3' }, s: { en: 'file storage', es: 'almacenamiento de archivos' } },
     secrets: { t: { en: 'Secrets Manager', es: 'Secrets Manager' }, s: { en: 'temporary credentials via STS', es: 'credenciales temporales vía STS' } },
-    region: { t: { en: 'Second region', es: 'Segunda región' }, s: { en: 'document and face checks', es: 'verificación de documento y rostro' } },
+    region: { t: { en: 'Second region', es: 'Segunda región' }, s: { en: 'AWS face and document recognition services', es: 'servicios de AWS para reconocimiento de rostro y documentos' } },
   } as Record<NodeId, { t: L; s?: L }>,
   tf: { en: 'Infrastructure written in Terraform', es: 'Infraestructura escrita en Terraform' } as L,
   aria: {

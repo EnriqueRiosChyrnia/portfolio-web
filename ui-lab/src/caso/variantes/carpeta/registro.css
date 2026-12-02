@@ -10,7 +10,7 @@
 .rg-cell.verifying { grid-area: 1 / 3; }
 .rg-cell.approved { grid-area: 1 / 4; }
 .rg-cell.back { grid-area: 2 / 3 / 3 / 5; }
-.rg-cell.back .rg-node { flex: 0 1 auto; width: min(100%, 300px); }
+.rg-cell.back .rg-node { flex: 0 1 auto; width: min(calc(100% - 52px), 300px); } /* deja libre la esquina del botón play/pausa */
 
 .rg-node {
   position: relative; flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 3px; min-height: 52px;
@@ -27,8 +27,14 @@
 /* Paso actual: borde doble y rótulo «ahora» encima; no cambia el tamaño de nada */
 .rg-node.is-now { box-shadow: 0 0 0 3px var(--k-surface), 0 0 0 5.5px var(--k-ink); }
 .rg-node.back.is-now { box-shadow: 0 0 0 3px var(--k-surface), 0 0 0 5.5px var(--k-bad); }
-.rg-now { position: absolute; left: 50%; top: -11px; transform: translateX(-50%); padding: 0 7px; background: var(--k-ink); color: var(--leaf, #fbf6e9); border-radius: 3px; font: 700 10.5px/1.6 var(--font-cond); letter-spacing: 0.14em; text-transform: uppercase; white-space: nowrap; }
+.rg-now { position: absolute; left: 16px; top: -11px; padding: 0 7px; background: var(--k-ink); color: var(--leaf, #fbf6e9); border-radius: 3px; font: 700 10.5px/1.6 var(--font-cond); letter-spacing: 0.14em; text-transform: uppercase; white-space: nowrap; }
 .rg-node.back .rg-now { background: var(--k-bad); }
+
+/* Play / pausa: solo ícono, en la esquina inferior derecha del diagrama */
+.rg-play { position: absolute; right: 12px; bottom: 12px; z-index: 4; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 1.5px solid var(--k-ink); border-radius: 50%; background: var(--leaf, #fbf6e9); color: var(--k-ink); cursor: pointer; box-shadow: 2px 2px 0 rgba(63, 45, 29, 0.14); transition: background-color 0.15s ease, color 0.15s ease; }
+.rg-play:hover { background: var(--k-ink); color: var(--leaf, #fbf6e9); }
+.rg-play svg { translate: 1px 0; }
+.rg-play.is-playing svg { translate: 0 0; }
 
 /* Conectores (decorativos) */
 .rg-lines { position: absolute; inset: 0; z-index: 1; overflow: visible; pointer-events: none; }
@@ -68,11 +74,6 @@
 .rg-rows li.is-now { background: rgba(143, 58, 32, 0.12); box-shadow: inset 3px 0 0 var(--k-accent); }
 .rg-receipt-foot { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; margin-top: 10px; padding-top: 8px; border-top: 1px dashed rgba(43, 34, 25, 0.3); }
 .rg-receipt-foot .k-log-cap { margin: 0; padding: 0; border: 0; }
-.rg-play { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 6px 12px; border: 1.5px solid var(--k-ink); border-radius: 2px; background: transparent; color: var(--k-ink); font: 700 12px/1.2 var(--font-cond); letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; }
-.rg-play-label { display: grid; }
-.rg-play-label > span { grid-area: 1 / 1; justify-self: start; }
-.rg-play-label > .ghost { visibility: hidden; }
-.rg-play:hover, .rg-play[aria-pressed="true"] { background: var(--k-ink); color: var(--leaf, #fbf6e9); }
 .rg-rows .nd-line { display: none; }
 /* Angosto: «Día siguiente» en su propia línea dentro de la misma fila, para no ensanchar la columna de la hora */
 @media (max-width: 480px) {

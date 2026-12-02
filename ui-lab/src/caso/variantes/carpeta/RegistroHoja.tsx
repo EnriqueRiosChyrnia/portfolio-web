@@ -1,6 +1,6 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState, type RefObject } from 'react'
 import { useReducedMotion } from 'motion/react'
-import { Pause, Play, RotateCcw } from 'lucide-react'
+import { Pause, Play } from 'lucide-react'
 import { useLang } from '@/lib/i18n'
 import { Points } from '../shared'
 import { REGISTRO as R, RUN, type State } from './registro'
@@ -23,10 +23,15 @@ function useGeometry(box: RefObject<HTMLDivElement | null>, nodes: RefObject<Rec
     const el = box.current
     if (!el) return
     const calc = () => {
-      const o = el.getBoundingClientRect()
+      // Coordenadas de layout (offset*), no getBoundingClientRect: la hoja entra con una leve rotación animada
+      // y las medidas transformadas dejaban flechas torcidas.
+      const o = { width: el.clientWidth, height: el.clientHeight }
       const r = (s: State) => {
-        const b = nodes.current[s]!.getBoundingClientRect()
-        return { l: b.left - o.left, r: b.right - o.left, t: b.top - o.top, b: b.bottom - o.top, cx: (b.left + b.right) / 2 - o.left, cy: (b.top + b.bottom) / 2 - o.top }
+        const n = nodes.current[s]!
+        let x = 0, y = 0
+        for (let e: HTMLElement | null = n; e && e !== el; e = e.offsetParent as HTMLElement | null) { x += e.offsetLeft; y += e.offsetTop }
+        const w = n.offsetWidth, h = n.offsetHeight
+        return { l: x, r: x + w, t: y, b: y + h, cx: x + w / 2, cy: y + h / 2 }
       }
       const d = r('draft'), s = r('submitted'), v = r('verifying'), a = r('approved'), k = r('back')
       const vertical = s.t > d.b - 1
@@ -68,17 +73,20 @@ export function RegistroHoja() {
   const geo = useGeometry(box, nodes, [lang])
 
   // -1 = sin reproducir: el historial se ve completo y sin resaltar.
+  // Al abrir la hoja el ejemplo se reproduce solo, salvo con movimiento reducido (ahí espera al botón).
   const [step, setStep] = useState(-1)
-  const [playing, setPlaying] = useState(false)
+  const [playing, setPlaying] = useState(!reduce)
+  const [manual, setManual] = useState(false) // el aviso para lectores de pantalla solo habla si lo pidió la persona
   useEffect(() => {
     if (!playing) return
     const id = window.setTimeout(() => {
       if (step >= RUN.length - 1) { setPlaying(false); return }
       setStep((s) => s + 1)
-    }, step < 0 ? 0 : reduce ? 1600 : 1300)
+    }, step < 0 ? (manual ? 0 : 700) : reduce ? 1600 : 1300)
     return () => window.clearTimeout(id)
-  }, [playing, step, reduce])
+  }, [playing, step, reduce, manual])
   const toggle = () => {
+    setManual(true)
     if (playing) return setPlaying(false)
     if (step >= RUN.length - 1) setStep(-1)
     setPlaying(true)
@@ -123,6 +131,15 @@ export function RegistroHoja() {
               <span className="rg-tag res" aria-hidden="true" style={{ left: geo.resAt.x, top: geo.resAt.y, maxWidth: geo.resAt.maxW, transform: 'translate(-50%, -100%)' }}>↺ {R.resubmit[lang]}</span>
             </>
           )}
+          <button
+            type="button"
+            className={`rg-play ${playing ? 'is-playing' : ''}`}
+            onClick={toggle}
+            aria-label={playing ? R.pause[lang] : done ? R.replay[lang] : R.play[lang]}
+            title={playing ? R.pause[lang] : done ? R.replay[lang] : R.play[lang]}
+          >
+            {playing ? <Pause size={16} aria-hidden="true" /> : <Play size={16} aria-hidden="true" />}
+          </button>
         </div>
       </figure>
 
@@ -144,18 +161,8 @@ export function RegistroHoja() {
           </ol>
           <div className="rg-receipt-foot">
             <p className="k-log-cap">{R.logCap[lang]}</p>
-            <button type="button" className="rg-play" onClick={toggle} aria-pressed={playing}>
-              {playing ? <Pause size={14} aria-hidden="true" /> : done ? <RotateCcw size={14} aria-hidden="true" /> : <Play size={14} aria-hidden="true" />}
-              {/* Los tres rótulos ocupan la misma celda: el botón reserva el ancho del más largo y no hace saltar la hoja */}
-              <span className="rg-play-label">
-                {[R.play, R.pause, R.replay].map((l, i) => {
-                  const on = (playing ? R.pause : done ? R.replay : R.play) === l
-                  return <span key={i} className={on ? '' : 'ghost'} aria-hidden={on ? undefined : true}>{l[lang]}</span>
-                })}
-              </span>
-            </button>
           </div>
-          <p className="sr-only" aria-live="polite">{step >= 0 ? `${RUN[step].nextDay ? R.nextDay[lang] + ' · ' : ''}${RUN[step].at} · ${R.states[RUN[step].from][lang]} → ${R.states[RUN[step].to][lang]} · ${R.actors[RUN[step].by][lang]}` : ''}</p>
+          <p className="sr-only" aria-live="polite">{manual && step >= 0 ? `${RUN[step].nextDay ? R.nextDay[lang] + ' · ' : ''}${RUN[step].at} · ${R.states[RUN[step].from][lang]} → ${R.states[RUN[step].to][lang]} · ${R.actors[RUN[step].by][lang]}` : ''}</p>
         </div>
       </div>
 

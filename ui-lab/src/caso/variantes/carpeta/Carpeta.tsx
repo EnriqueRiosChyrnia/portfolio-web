@@ -8,7 +8,7 @@ import { Brand, Decisions, HOME, LangButton, Plan, Points, ReviewQueue, ShipTabl
 import './carpeta.css'
 
 /* Variante 1 · Carpeta archivada.
-   Una carpeta abierta sobre la tabla verde: la solapa (izquierda) presenta el caso y queda a mano;
+   Una carpeta abierta sobre la tabla verde: la solapa (izquierda) presenta el caso;
    las pestañas del borde son el índice y cada una abre una hoja con un solo cometido. */
 
 const SHEETS = [
@@ -44,10 +44,10 @@ export default function Carpeta() {
   const open = (id: SheetId, focusTab = false, scroll = false) => {
     setCur(id)
     history.replaceState(null, '', `#${id}`)
-    if (focusTab) tabs.current[SHEETS.findIndex((s) => s.id === id)]?.focus()
+    if (focusTab) tabs.current[SHEETS.findIndex((s) => s.id === id)]?.focus({ preventScroll: scroll })
     if (scroll) {
       const top = sheetTop.current
-      if (top && top.getBoundingClientRect().top < 0) top.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' })
+      if (top && top.getBoundingClientRect().top < 64) top.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' })
     }
   }
   const onKey = (e: KeyboardEvent) => {
@@ -70,8 +70,8 @@ export default function Carpeta() {
       </header>
 
       <main className="cf-desk">
-        <div className="cf-folder">
-          {/* Solapa: la presentación del caso, siempre a mano */}
+        <div className="cf-folder" data-kraft={new URLSearchParams(window.location.search).get('carton') === 'miel' ? 'miel' : 'avena'}>
+          {/* Solapa: la presentación del caso */}
           <aside className="cf-flap" aria-labelledby="cf-title">
             <span className="cf-flap-tab" aria-hidden="true">Chambito</span>
             <p className="cf-kicker">{HERO.kicker[lang]} · {HERO.company}</p>

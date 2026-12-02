@@ -1,0 +1,86 @@
+/* ─── Hoja 02 · Registro de prestadores (carpeta) ─── */
+
+/* Diagrama a todo el ancho de la hoja */
+.rg-figure { margin: 0; }
+.rg-flow { position: relative; container-type: inline-size; padding: 26px clamp(14px, 2.4vw, 24px) 22px; background: var(--k-surface); border: 1.5px solid var(--k-ink); }
+.rg-grid { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 44px; row-gap: 62px; margin: 0; padding: 0; list-style: none; }
+.rg-cell { display: flex; min-width: 0; }
+.rg-cell.draft { grid-area: 1 / 1; }
+.rg-cell.submitted { grid-area: 1 / 2; }
+.rg-cell.verifying { grid-area: 1 / 3; }
+.rg-cell.approved { grid-area: 1 / 4; }
+.rg-cell.back { grid-area: 2 / 3 / 3 / 5; }
+.rg-cell.back .rg-node { flex: 0 1 auto; width: min(100%, 300px); }
+
+.rg-node {
+  position: relative; flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 3px; min-height: 52px;
+  padding: 9px 12px 10px; background: var(--leaf, #fbf6e9); border: 1.5px solid var(--k-ink); border-radius: 26px;
+  box-shadow: 2px 2px 0 rgba(63, 45, 29, 0.14); transition: box-shadow 0.25s ease, background-color 0.25s ease;
+}
+.rg-name { font: 700 15px/1.2 var(--font-cond); letter-spacing: 0.02em; color: var(--k-ink); overflow-wrap: anywhere; }
+.rg-node.approved { border-width: 2.5px; }
+.rg-node.approved .rg-name::after { content: " ✓"; }
+.rg-node.back { border-style: dashed; border-color: var(--k-bad); border-radius: 10px; background: #fbefe6; }
+.rg-node.back .rg-name { color: var(--k-bad); }
+.rg-node.back .rg-name::before { content: "↺ "; }
+.rg-sub { font-size: 12px; line-height: 1.35; color: var(--k-ink2); }
+/* Paso actual: borde doble y rótulo «ahora» encima; no cambia el tamaño de nada */
+.rg-node.is-now { box-shadow: 0 0 0 3px var(--k-surface), 0 0 0 5.5px var(--k-ink); }
+.rg-node.back.is-now { box-shadow: 0 0 0 3px var(--k-surface), 0 0 0 5.5px var(--k-bad); }
+.rg-now { position: absolute; left: 50%; top: -11px; transform: translateX(-50%); padding: 0 7px; background: var(--k-ink); color: var(--leaf, #fbf6e9); border-radius: 3px; font: 700 10.5px/1.6 var(--font-cond); letter-spacing: 0.14em; text-transform: uppercase; white-space: nowrap; }
+.rg-node.back .rg-now { background: var(--k-bad); }
+
+/* Conectores (decorativos) */
+.rg-lines { position: absolute; inset: 0; z-index: 1; overflow: visible; pointer-events: none; }
+.rg-path { fill: none; stroke: var(--k-ink); stroke-width: 1.8; }
+.rg-path.back { stroke: var(--k-bad); stroke-dasharray: 6 4; }
+.rg-head { fill: var(--k-ink); }
+.rg-head.back { fill: var(--k-bad); }
+.rg-tag { position: absolute; z-index: 3; padding: 0 4px; background: var(--k-surface); font: 600 11.5px/1.35 var(--font-cond); letter-spacing: 0.06em; color: var(--k-bad); text-align: center; pointer-events: none; }
+.rg-tag.send { white-space: nowrap; }
+
+/* Angosto: recorrido vertical y devolución al costado de «En verificación» */
+@container (max-width: 600px) {
+  .rg-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 40px; row-gap: 36px; }
+  .rg-cell.draft { grid-area: 1 / 1; }
+  .rg-cell.submitted { grid-area: 2 / 1; }
+  .rg-cell.verifying { grid-area: 3 / 1; }
+  .rg-cell.approved { grid-area: 4 / 1; }
+  .rg-cell.back { grid-area: 3 / 2; }
+  .rg-cell.back .rg-node { flex: 1; width: auto; }
+}
+
+/* Recibo debajo del diagrama, compacto */
+.rg-receipt-wrap { display: flex; justify-content: center; margin-top: 26px; }
+.cf .rg-receipt { width: min(100%, 520px); min-height: 0; padding: 20px 16px 18px; font-size: 12.5px; rotate: 0.8deg; }
+.k-log .rg-rows { display: block; min-height: 0; margin: 8px 0 0; padding: 0; list-style: none; }
+.k-log .rg-rows li { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 12px; padding: 3px 6px; margin: 0 -6px; border-radius: 3px; transition: background-color 0.2s ease; }
+.rg-rows .at { flex: none; min-width: 3.4em; }
+.rg-rows .mv { flex: 1 1 0; }
+.rg-rows .by { flex: none; margin-left: auto; }
+.rg-rows .at { color: var(--k-log-muted); white-space: nowrap; }
+.rg-rows .at .nd { font-weight: 600; color: var(--k-log-ink); }
+.rg-rows .mv { min-width: 0; }
+.rg-rows b { font-weight: 600; }
+.rg-rows b.bad { color: #9b2f1f; }
+.rg-rows b.good { color: #3f6b2e; }
+.rg-rows .by { color: var(--k-log-accent); text-align: right; }
+.rg-rows li.is-now { background: rgba(143, 58, 32, 0.12); box-shadow: inset 3px 0 0 var(--k-accent); }
+.rg-receipt-foot { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; margin-top: 10px; padding-top: 8px; border-top: 1px dashed rgba(43, 34, 25, 0.3); }
+.rg-receipt-foot .k-log-cap { margin: 0; padding: 0; border: 0; }
+.rg-play { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 6px 12px; border: 1.5px solid var(--k-ink); border-radius: 2px; background: transparent; color: var(--k-ink); font: 700 12px/1.2 var(--font-cond); letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; }
+.rg-play-label { display: grid; }
+.rg-play-label > span { grid-area: 1 / 1; justify-self: start; }
+.rg-play-label > .ghost { visibility: hidden; }
+.rg-play:hover, .rg-play[aria-pressed="true"] { background: var(--k-ink); color: var(--leaf, #fbf6e9); }
+.rg-rows .nd-line { display: none; }
+/* Angosto: «Día siguiente» en su propia línea dentro de la misma fila, para no ensanchar la columna de la hora */
+@media (max-width: 480px) {
+  .k-log .rg-rows li { column-gap: 8px; }
+  .rg-rows .nd-line { display: block; flex-basis: 100%; font-weight: 600; color: var(--k-log-ink); }
+  .rg-rows .at .nd { display: none; }
+}
+
+.rg-points { margin-top: 40px; }
+@media (max-width: 600px) { .rg-points { margin-top: 52px; } }
+.rg.still .rg-node, .rg.still .rg-rows li { transition: none; }

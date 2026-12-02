@@ -3,9 +3,11 @@ import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { ArrowLeft, ArrowRight, ArrowUpRight, Mail } from 'lucide-react'
 import { EMAIL, LINKEDIN } from '@/content'
 import { useLang } from '@/lib/i18n'
-import { CHAMBITO, CLOSE, HERO, MATCH, PANEL, PLAN, SIGNUP, STACK, UI } from '../content'
-import { Brand, Decisions, HOME, LangButton, Plan, Points, ReviewQueue, ShipTable, StackList, StateFlow, Stores, useDecision, useTitle } from '../shared'
+import { CHAMBITO, CLOSE, HERO, MATCH, PANEL, PLAN, STACK, UI } from '../content'
+import { Brand, Decisions, HOME, LangButton, Plan, Points, ReviewQueue, ShipTable, StackList, Stores, useDecision, useTitle } from '../shared'
 import './carpeta.css'
+import { RegistroHoja } from './RegistroHoja'
+import { REGISTRO } from './registro'
 
 // El acabado Miel queda solo en el laboratorio; el build de producción publica Avena.
 if (import.meta.env.DEV) void import('./carpeta-miel.css')
@@ -160,10 +162,9 @@ export default function Carpeta() {
                   )}
                   {cur === 'registro' && (
                     <>
-                      <SheetHead no="02" title={SIGNUP.title[lang]} />
-                      <p className="cf-lede">{SIGNUP.lede[lang]}</p>
-                      <StateFlow receipt />
-                      <Points items={SIGNUP.points} className="cf-points" />
+                      <SheetHead no="02" title={REGISTRO.title[lang]} />
+                      <p className="cf-lede">{REGISTRO.lede[lang]}</p>
+                      <RegistroHoja />
                     </>
                   )}
                   {cur === 'panel' && (

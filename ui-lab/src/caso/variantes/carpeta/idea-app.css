@@ -1,14 +1,21 @@
-/* ─── «La idea de la app es:» · ficha a todo el ancho de la hoja ─── */
+/* ─── «La idea de la app es:» · ficha a todo el ancho de la hoja ───
+   Base (card angosta): gráfico arriba, leyenda debajo de las ondas, texto en su bloque y clip CSS.
+   Desde 640 px de ancho de card (container query): dos columnas, papel marfil continuo, clip de acero
+   y sombra de contacto. Assets: Escritorio/Chambito - Fondo de la nota/ (papel-marfil.webp,
+   clip-acero.webp), copiados acá como nota-*.webp. */
+
+.ia-wrap { container-type: inline-size; container-name: ia; margin-top: 34px; }
 .ia {
-  position: relative; display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 0; margin-top: 34px;
+  position: relative; display: grid; grid-template-columns: 1fr;
   background: #fbf6e6; border: 1px solid var(--k-line); border-top: 4px solid var(--k-accent);
   box-shadow: 0 14px 22px -16px rgba(0, 0, 0, 0.55);
 }
 .ia-clip { position: absolute; z-index: 3; top: -20px; left: 30px; width: 16px; height: 46px; border: 3px solid #8f979c; border-radius: 9px; border-bottom-color: transparent; filter: drop-shadow(1px 2px 1px rgba(0, 0, 0, 0.3)); }
 .ia-clip::after { content: ""; position: absolute; left: 2px; top: 8px; width: 6px; height: 28px; border: 2.5px solid #8f979c; border-top: 0; border-radius: 0 0 6px 6px; }
+.ia-clip-img { display: none; }
 
-/* Visual: ondas + prestadores */
-.ia-visual { position: relative; min-height: 220px; overflow: hidden; border-right: 1px dashed var(--k-line);
+/* Gráfico: cuadrícula tenue, ondas, prestadores y leyenda */
+.ia-visual { position: relative; min-height: 230px; overflow: hidden; border-bottom: 1px dashed var(--k-line);
   background-color: #f7f3e6; background-image: linear-gradient(rgba(63, 45, 29, 0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(63, 45, 29, 0.06) 1px, transparent 1px); background-size: 20px 20px; }
 .ia-rings { bottom: 24px !important; -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 35%, transparent 72%) !important; mask-image: radial-gradient(circle at 50% 50%, #000 35%, transparent 72%) !important; }
 .ia-rings > div { background: rgba(143, 58, 32, 0.07) !important; border-color: rgba(143, 58, 32, 0.45) !important; box-shadow: none !important; --duration: 3s; }
@@ -23,8 +30,7 @@
 .ia-legend { position: absolute; left: 10px; right: 10px; bottom: 8px; z-index: 3; display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 12px; font: 600 11px/1.5 var(--font-cond); letter-spacing: 0.08em; text-transform: uppercase; color: var(--k-ink2); }
 .ia-legend > span { display: inline-flex; align-items: center; gap: 5px; padding: 0 3px; background: rgba(247, 243, 230, 0.85); }
 .ia-legend .k { display: inline-block; width: 9px; height: 9px; border-radius: 50%; border: 2px solid var(--k-ink); }
-.ia-legend .k.pin { background: var(--k-accent); border-color: var(--k-accent); }
-.ia-legend .k.w1 { background: var(--k-accent); border-color: var(--k-accent); }
+.ia-legend .k.pin, .ia-legend .k.w1 { background: var(--k-accent); border-color: var(--k-accent); }
 .ia-legend .k.w2 { background: #c9852f; border-color: #c9852f; }
 @media (prefers-reduced-motion: reduce) {
   .ia-dot.w1 { animation: none; background: var(--k-accent); border-color: var(--k-accent); }
@@ -33,13 +39,21 @@
 }
 
 /* Texto */
-.ia-text { padding: 26px 30px 26px; align-self: center; }
+.ia-text { padding: 20px 18px 22px; align-self: center; }
 .ia-text h3 { margin: 0; font-family: var(--font-hand); font-weight: 600; font-size: 27px; line-height: 1.1; color: var(--k-ink); }
 .ia-text p { margin: 10px 0 0; max-width: 64ch; font-size: 14px; line-height: 1.75; color: var(--k-ink2); }
 
-/* Angosto: el visual arriba, a todo el ancho, y el texto debajo */
-@media (max-width: 760px) {
-  .ia { grid-template-columns: 1fr; }
-  .ia-visual { min-height: 230px; border-right: 0; border-bottom: 1px dashed var(--k-line); }
-  .ia-text { padding: 20px 18px 22px; }
+/* Card ancha: dos columnas sobre papel marfil, recto, con clip de acero y sombra de contacto */
+@container ia (min-width: 640px) {
+  .ia {
+    grid-template-columns: 260px minmax(0, 1fr);
+    background: #faf3e2 url('./nota-papel-marfil.webp') repeat 0 0 / 512px 512px;
+    border-color: rgba(63, 45, 29, 0.22); border-top-color: var(--k-accent);
+    box-shadow: 0 1px 1px rgba(40, 25, 10, 0.14), 0 3px 6px -2px rgba(40, 25, 10, 0.16), 0 16px 22px -18px rgba(40, 25, 10, 0.5);
+  }
+  .ia-clip { display: none; }
+  .ia-clip-img { display: block; position: absolute; z-index: 3; top: -22px; left: 32px; width: 22px; height: auto; pointer-events: none; filter: drop-shadow(1px 2px 1.5px rgba(0, 0, 0, 0.28)); }
+  .ia-visual { min-height: 220px; border-bottom: 0; border-right: 1px dashed var(--k-line); background-color: transparent; }
+  .ia-legend > span { background: rgba(250, 243, 226, 0.88); }
+  .ia-text { padding: 26px 30px; }
 }

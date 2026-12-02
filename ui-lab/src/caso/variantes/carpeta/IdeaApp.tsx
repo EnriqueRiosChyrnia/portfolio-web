@@ -2,6 +2,7 @@ import { MapPin } from 'lucide-react'
 import { Ripple } from '@/components/ui/ripple'
 import { useLang } from '@/lib/i18n'
 import { MATCH } from '../content'
+import clipAcero from './nota-clip-acero.webp'
 import './idea-app.css'
 
 /* «La idea de la app es:» (hoja 01 de la carpeta).
@@ -25,8 +26,10 @@ const PROVIDERS: { x: number; y: number; w: 0 | 1 | 2 }[] = [
 export function IdeaApp() {
   const { lang } = useLang()
   return (
+    <div className="ia-wrap">
     <aside className="ia" aria-labelledby="ia-title">
       <span className="ia-clip" aria-hidden="true" />
+      <img className="ia-clip-img" src={clipAcero} alt="" aria-hidden="true" width={22} height={65} />
       <div className="ia-visual" aria-hidden="true">
         <Ripple className="ia-rings" mainCircleSize={84} mainCircleOpacity={0.22} numCircles={4} />
         {PROVIDERS.map((p, i) => (
@@ -44,5 +47,6 @@ export function IdeaApp() {
         <p>{MATCH.body[lang]}</p>
       </div>
     </aside>
+    </div>
   )
 }

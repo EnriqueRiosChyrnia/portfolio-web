@@ -27,6 +27,9 @@ const SHEETS = [
 ] as const
 type SheetId = (typeof SHEETS)[number]['id']
 
+// Título de la nota del plano, solo en la carpeta (02/12/2026). El cuerpo es MATCH.body.
+const MATCH_TITLE = { en: 'The idea behind the app:', es: 'La idea de la app es:' }
+
 const COLORS = { path: '#3f2d1d', a: '#8f3a20', b: '#3f2d1d', alt: '#8f3a20', altB: '#c9852f' }
 
 function fromHash(): SheetId {
@@ -148,13 +151,13 @@ export default function Carpeta() {
                     <>
                       <SheetHead no="01" title={PLAN.title[lang]} />
                       <div className="cf-lamina">
-                        <Plan focus={dec.focus} colors={COLORS} badges />
+                        <Plan focus={dec.focus} colors={COLORS} badges caption={false} />
                       </div>
                       <p className="cf-hint">{UI.pick[lang]}</p>
                       <Decisions value={dec.sel} onSelect={dec.select} onPreview={dec.setPeek} className="cf-decs" />
                       <div className="cf-slip">
                         <span className="cf-clip" aria-hidden="true" />
-                        <strong>{MATCH.title[lang]}</strong>
+                        <strong>{MATCH_TITLE[lang]}</strong>
                         <p>{MATCH.body[lang]}</p>
                       </div>
                     </>

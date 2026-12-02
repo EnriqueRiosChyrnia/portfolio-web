@@ -100,13 +100,15 @@ export type BeamColors = { path: string; a: string; b: string; alt: string; altB
  * (el cuaderno lo usa en móvil para dejar cada nota junto a lo que explica).
  */
 export function Plan({
-  focus, colors, badges = false, after, onBadge,
+  focus, colors, badges = false, after, onBadge, caption = true,
 }: {
   focus: string | null
   colors: BeamColors
   badges?: boolean
   after?: Partial<Record<NodeId, ReactNode>>
   onBadge?: (id: string) => void
+  /** Pie con «Infraestructura escrita en Terraform» y «Diagrama redibujado…». La carpeta no lo usa. */
+  caption?: boolean
 }) {
   const { lang } = useLang()
   const reduce = useReducedMotion()
@@ -186,10 +188,12 @@ export function Plan({
         {beam('secrets', 'services', { delay: 2.4, curvature: -14 })}
         {beam('services', 'region', { delay: 2.8, alt: true })}
       </div>
-      <figcaption className="k-plan-cap">
-        <span><Wrench size={12} aria-hidden="true" /> {PLAN.tf[lang]}</span>
-        <span>{UI.simplified[lang]}</span>
-      </figcaption>
+      {caption && (
+        <figcaption className="k-plan-cap">
+          <span><Wrench size={12} aria-hidden="true" /> {PLAN.tf[lang]}</span>
+          <span>{UI.simplified[lang]}</span>
+        </figcaption>
+      )}
     </figure>
   )
 }

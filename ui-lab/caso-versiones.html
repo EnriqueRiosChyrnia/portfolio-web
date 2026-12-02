@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Caso Chambito · versiones para comparar</title>
+<meta name="robots" content="noindex">
+<style>
+  :root { --mat: #2e4a3c; --l: rgba(220,236,214,.09); --lb: rgba(220,236,214,.18); --paper: #f7f2e5; --ink: #1f2520; --ink2: #3a4038; --red: #a8322a; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; color: var(--ink); font: 15px/1.6 "IBM Plex Mono", ui-monospace, monospace;
+    background-color: var(--mat);
+    background-image: linear-gradient(var(--lb) 1px, transparent 1px), linear-gradient(90deg, var(--lb) 1px, transparent 1px), linear-gradient(var(--l) 1px, transparent 1px), linear-gradient(90deg, var(--l) 1px, transparent 1px);
+    background-size: 190px 190px, 190px 190px, 38px 38px, 38px 38px; padding: 48px 16px 64px; }
+  main { max-width: 1040px; margin: 0 auto; }
+  h1 { margin: 0; color: #f0f4ec; font: 500 clamp(28px, 4vw, 44px)/1.1 Georgia, serif; letter-spacing: -.02em; }
+  .sub { margin: 10px 0 30px; color: #cfdacb; max-width: 64ch; }
+  ol { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; margin: 0; padding: 0; list-style: none; }
+  li a { display: flex; flex-direction: column; gap: 6px; height: 100%; padding: 20px 18px 18px; background: var(--paper); color: var(--ink); text-decoration: none; border-top: 5px solid var(--c, var(--ink)); box-shadow: 0 18px 30px -18px rgba(0,0,0,.8); transition: transform .15s ease; }
+  li a:hover { transform: translateY(-3px); }
+  li a:focus-visible { outline: 3px solid #f0ce58; outline-offset: 3px; }
+  .n { font: 700 12px/1 "IBM Plex Sans Condensed", "Arial Narrow", sans-serif; letter-spacing: .18em; text-transform: uppercase; color: var(--c, var(--red)); }
+  strong { font: 600 21px/1.2 Georgia, serif; }
+  p { margin: 0; font-size: 13px; color: var(--ink2); }
+  code { margin-top: auto; padding-top: 10px; font-size: 11.5px; color: #6b6e5f; }
+  .ref { --c: #5d6257; }
+  footer { margin-top: 26px; color: #cfdacb; font-size: 12.5px; }
+  footer a { color: #f0f4ec; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Caso Chambito · versiones</h1>
+  <p class="sub">Índice local para comparar. La primera es la referencia; las otras tres usan la misma base de contenido, con las correcciones editoriales aplicadas por igual.</p>
+  <ol>
+    <li class="ref"><a href="/experiencia.html"><span class="n">Referencia</span><strong>Mesa de trabajo</strong><p>El rediseño anterior, sin cambios: hojas sobre la tabla verde.</p><code>/experiencia.html</code></a></li>
+    <li style="--c:#8f3a20"><a href="/caso-carpeta.html"><span class="n">Versión 1</span><strong>Carpeta archivada</strong><p>Carpeta abierta: solapa con el caso, pestañas como índice y una hoja por tema.</p><code>/caso-carpeta.html</code></a></li>
+    <li style="--c:#1b2d4f"><a href="/caso-cuaderno.html"><span class="n">Versión 2</span><strong>Cuaderno de ingeniería</strong><p>El plano al centro, con llamadas numeradas y notas al margen.</p><code>/caso-cuaderno.html</code></a></li>
+    <li style="--c:#b5791e"><a href="/caso-operaciones.html"><span class="n">Versión 3</span><strong>Mesa de operaciones</strong><p>Tres situaciones con paneles oscuros y un riel que marca el paso actual.</p><code>/caso-operaciones.html</code></a></li>
+  </ol>
+  <footer>Rama <code style="color:#f0f4ec">experiment/caso-chambito</code> · solo local · <a href="/mesa">volver a la home del laboratorio</a></footer>
+</main>
+</body>
+</html>

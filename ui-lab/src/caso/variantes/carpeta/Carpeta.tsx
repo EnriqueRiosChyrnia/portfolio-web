@@ -3,10 +3,11 @@ import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { ArrowLeft, ArrowRight, ArrowUpRight, Mail } from 'lucide-react'
 import { EMAIL, LINKEDIN } from '@/content'
 import { useLang } from '@/lib/i18n'
-import { CHAMBITO, CLOSE, HERO, MATCH, PANEL, PLAN, UI } from '../content'
+import { CHAMBITO, CLOSE, HERO, PANEL, PLAN, UI } from '../content'
 import { Brand, Decisions, HOME, LangButton, Plan, Points, ReviewQueue, Stores, useDecision, useTitle } from '../shared'
 import './carpeta.css'
 import { RegistroHoja } from './RegistroHoja'
+import { IdeaApp } from './IdeaApp'
 import { REGISTRO } from './registro'
 import { TecnologiasHoja } from './TecnologiasHoja'
 import { TECNOLOGIAS } from './tecnologias'
@@ -27,9 +28,6 @@ const SHEETS = [
 ] as const
 type SheetId = (typeof SHEETS)[number]['id']
 
-// Título de la nota del plano, solo en la carpeta (02/12/2026). El cuerpo es MATCH.body.
-const MATCH_TITLE = { en: 'The idea behind the app:', es: 'La idea de la app es:' }
-
 const COLORS = { path: '#3f2d1d', a: '#8f3a20', b: '#3f2d1d', alt: '#8f3a20', altB: '#c9852f' }
 
 function fromHash(): SheetId {
@@ -42,7 +40,7 @@ export default function Carpeta() {
   const reduce = useReducedMotion()
   useTitle({ en: 'My work at Chambito · Enrique Chyrnia', es: 'Mi trabajo en Chambito · Enrique Chyrnia' })
   const [cur, setCur] = useState<SheetId>(fromHash)
-  const dec = useDecision()
+  const dec = useDecision(null) // todas cerradas al cargar
   const tabs = useRef<(HTMLButtonElement | null)[]>([])
   const sheetTop = useRef<HTMLDivElement>(null)
 
@@ -153,13 +151,8 @@ export default function Carpeta() {
                       <div className="cf-lamina">
                         <Plan focus={dec.focus} colors={COLORS} badges caption={false} />
                       </div>
-                      <p className="cf-hint">{UI.pick[lang]}</p>
                       <Decisions value={dec.sel} onSelect={dec.select} onPreview={dec.setPeek} className="cf-decs" />
-                      <div className="cf-slip">
-                        <span className="cf-clip" aria-hidden="true" />
-                        <strong>{MATCH_TITLE[lang]}</strong>
-                        <p>{MATCH.body[lang]}</p>
-                      </div>
+                      <IdeaApp />
                     </>
                   )}
                   {cur === 'registro' && (

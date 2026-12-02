@@ -115,7 +115,7 @@
 }
 .cf-lamina .k-plan-cap { margin-top: 16px; }
 .cf-hint { margin: 22px 0 10px; font: 600 12px/1.4 var(--font-cond); letter-spacing: 0.14em; text-transform: uppercase; color: var(--k-muted); }
-.cf-decs { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+.cf-decs { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; margin-top: 22px; }
 @media (max-width: 760px) { .cf-decs { grid-template-columns: 1fr; } }
 
 /* Nota sujeta con clip */

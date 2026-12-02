@@ -149,9 +149,6 @@ export default function Carpeta() {
                       <SheetHead no="01" title={PLAN.title[lang]} />
                       <div className="cf-lamina">
                         <Plan focus={dec.focus} colors={COLORS} badges />
-                        <span className="cf-titleblock" aria-hidden="true">
-                          <b>CHAMBITO</b><i>{t({ en: 'Sheet 01 · not to scale', es: 'Lámina 01 · sin escala' })}</i>
-                        </span>
                       </div>
                       <p className="cf-hint">{UI.pick[lang]}</p>
                       <Decisions value={dec.sel} onSelect={dec.select} onPreview={dec.setPeek} className="cf-decs" />

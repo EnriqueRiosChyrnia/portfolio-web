@@ -111,12 +111,9 @@
 .cf-lamina {
   position: relative; padding: clamp(16px, 2.6vw, 28px) clamp(14px, 2.4vw, 26px) 54px;
   background-color: #f7f3e6; background-image: linear-gradient(rgba(63, 45, 29, 0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(63, 45, 29, 0.07) 1px, transparent 1px);
-  background-size: 20px 20px; padding-bottom: 76px; border: 1.5px solid var(--k-ink); outline: 1px solid var(--k-ink); outline-offset: -7px;
+  background-size: 20px 20px; padding-bottom: clamp(16px, 2.6vw, 28px); border: 1.5px solid var(--k-ink); outline: 1px solid var(--k-ink); outline-offset: -7px;
 }
 .cf-lamina .k-plan-cap { margin-top: 16px; }
-.cf-titleblock { position: absolute; right: -1.5px; bottom: -1.5px; display: grid; border: 1.5px solid var(--k-ink); background: #f7f3e6; font: 600 10.5px/1.5 var(--font-cond); letter-spacing: 0.14em; text-transform: uppercase; }
-.cf-titleblock b { padding: 3px 10px; border-bottom: 1px solid var(--k-ink); }
-.cf-titleblock i { padding: 3px 10px; font-style: normal; color: var(--k-muted); }
 .cf-hint { margin: 22px 0 10px; font: 600 12px/1.4 var(--font-cond); letter-spacing: 0.14em; text-transform: uppercase; color: var(--k-muted); }
 .cf-decs { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
 @media (max-width: 760px) { .cf-decs { grid-template-columns: 1fr; } }

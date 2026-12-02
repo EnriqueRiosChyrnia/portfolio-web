@@ -64,7 +64,16 @@ function useGeometry(box: RefObject<HTMLDivElement | null>, nodes: RefObject<Rec
   return geo
 }
 
+// Alternativas en evaluación (02/12/2026): ?registro=a (teletipo), b (recibo plegado), c (dos columnas).
+type Variant = 'actual' | 'a' | 'b' | 'c'
+const VARIANT: Variant = (() => {
+  const v = new URLSearchParams(window.location.search).get('registro')
+  return v === 'a' || v === 'b' || v === 'c' ? v : 'actual'
+})()
+const L2 = { showAll: { en: 'Show full history', es: 'Ver historial completo' } }
+
 export function RegistroHoja() {
+  const variant = VARIANT
   const { lang } = useLang()
   const reduce = useReducedMotion()
   const mk = useId().replace(/:/g, '')
@@ -105,8 +114,41 @@ export function RegistroHoja() {
     </div>
   )
 
+  const logHead = (
+    <div className="k-log-head">
+      <span className="k-tag">{R.illustrative[lang]}</span>
+      <span className="k-log-title">{R.logTitle[lang]}</span>
+    </div>
+  )
+  const rows = (
+    <ol className="rg-rows" aria-label={`${R.logTitle[lang]} · ${R.illustrative[lang]}`}>
+      {RUN.map((r, i) => (
+        <li key={i} className={`${i === step ? 'is-now' : ''} ${r.nextDay ? 'next-day' : ''}`} aria-current={i === step ? 'step' : undefined}>
+          {r.nextDay && <span className="nd-line" aria-hidden="true">{R.nextDay[lang]} ·</span>}
+          <span className="at">{r.nextDay ? <><span className="nd">{R.nextDay[lang]} · </span>{r.at}</> : r.at}</span>
+          <span className="mv">{R.states[r.from][lang]} <span aria-hidden="true">→</span><span className="sr-only">→</span> <b className={r.to === 'back' ? 'bad' : r.to === 'approved' ? 'good' : ''}>{R.states[r.to][lang]}</b></span>
+          <span className="by">{R.actors[r.by][lang]}</span>
+        </li>
+      ))}
+    </ol>
+  )
+  const lineText = (i: number) => {
+    const r = RUN[i]
+    return `${r.nextDay ? R.nextDay[lang] + ' · ' : ''}${r.at} · ${R.states[r.from][lang]} → ${R.states[r.to][lang]} · ${R.actors[r.by][lang]}`
+  }
+  const line = (i: number) => {
+    const r = RUN[i]
+    return (
+      <>
+        <span className="at">{r.nextDay ? `${R.nextDay[lang]} · ` : ''}{r.at}</span>{' '}
+        <span className="mv">{R.states[r.from][lang]} → <b className={r.to === 'back' ? 'bad' : r.to === 'approved' ? 'good' : ''}>{R.states[r.to][lang]}</b></span>{' '}
+        <span className="by">· {R.actors[r.by][lang]}</span>
+      </>
+    )
+  }
+
   return (
-    <div className={`rg ${reduce ? 'still' : ''}`}>
+    <div className={`rg v-${variant} ${reduce ? 'still' : ''}`}>
       <figure className="rg-figure">
         <figcaption className="sr-only">{R.flowLabel[lang]}. {R.flowText[lang]}</figcaption>
         <div className="rg-flow" ref={box}>
@@ -143,30 +185,64 @@ export function RegistroHoja() {
         </div>
       </figure>
 
-      <div className="rg-receipt-wrap">
-        <div className="k-log receipt rg-receipt">
-          <div className="k-log-head">
-            <span className="k-tag">{R.illustrative[lang]}</span>
-            <span className="k-log-title">{R.logTitle[lang]}</span>
+      {variant === 'actual' && (
+        <>
+          <div className="rg-receipt-wrap">
+            <div className="k-log receipt rg-receipt">
+              {logHead}
+              {rows}
+              <div className="rg-receipt-foot"><p className="k-log-cap">{R.logCap[lang]}</p></div>
+            </div>
           </div>
-          <ol className="rg-rows" aria-label={`${R.logTitle[lang]} · ${R.illustrative[lang]}`}>
-            {RUN.map((r, i) => (
-              <li key={i} className={`${i === step ? 'is-now' : ''} ${r.nextDay ? 'next-day' : ''}`} aria-current={i === step ? 'step' : undefined}>
-                {r.nextDay && <span className="nd-line" aria-hidden="true">{R.nextDay[lang]} ·</span>}
-                <span className="at">{r.nextDay ? <><span className="nd">{R.nextDay[lang]} · </span>{r.at}</> : r.at}</span>
-                <span className="mv">{R.states[r.from][lang]} <span aria-hidden="true">→</span><span className="sr-only">→</span> <b className={r.to === 'back' ? 'bad' : r.to === 'approved' ? 'good' : ''}>{R.states[r.to][lang]}</b></span>
-                <span className="by">{R.actors[r.by][lang]}</span>
-              </li>
-            ))}
-          </ol>
-          <div className="rg-receipt-foot">
-            <p className="k-log-cap">{R.logCap[lang]}</p>
-          </div>
-          <p className="sr-only" aria-live="polite">{manual && step >= 0 ? `${RUN[step].nextDay ? R.nextDay[lang] + ' · ' : ''}${RUN[step].at} · ${R.states[RUN[step].from][lang]} → ${R.states[RUN[step].to][lang]} · ${R.actors[RUN[step].by][lang]}` : ''}</p>
-        </div>
-      </div>
+          <Points items={R.points} className="cf-points rg-points" />
+        </>
+      )}
 
-      <Points items={R.points} className="cf-points rg-points" />
+      {/* A · Teletipo: una sola línea pegada al diagrama con el cambio actual y siete puntos de avance */}
+      {variant === 'a' && (
+        <>
+          <div className="rg-ticker" role="group" aria-label={`${R.logTitle[lang]} · ${R.illustrative[lang]}`}>
+            <span className="k-tag">{R.illustrative[lang]}</span>
+            <ol className="rg-ticks" aria-hidden="true">
+              {RUN.map((r, i) => <li key={i} className={`${i <= step ? 'on' : ''} ${i === step ? 'now' : ''} ${r.to === 'back' ? 'bad' : r.to === 'approved' ? 'good' : ''}`} />)}
+            </ol>
+            <p className="rg-ticker-line">
+              {step >= 0 ? line(step) : R.logCap[lang]}
+            </p>
+          </div>
+          <Points items={R.points} className="cf-points rg-points two" />
+        </>
+      )}
+
+      {/* B · Recibo plegado: el talón muestra el último cambio; el historial completo se despliega */}
+      {variant === 'b' && (
+        <>
+          <div className="rg-stub k-log receipt">
+            {logHead}
+            <p className="rg-stub-line">{line(step >= 0 ? step : RUN.length - 1)}</p>
+            <details className="rg-stub-more">
+              <summary>{L2.showAll[lang]} ({RUN.length})</summary>
+              {rows}
+              <p className="k-log-cap">{R.logCap[lang]}</p>
+            </details>
+          </div>
+          <Points items={R.points} className="cf-points rg-points two" />
+        </>
+      )}
+
+      {/* C · Dos columnas: recibo compacto a la izquierda, los dos textos a la derecha */}
+      {variant === 'c' && (
+        <div className="rg-duo">
+          <div className="k-log receipt rg-receipt compact">
+            {logHead}
+            {rows}
+            <div className="rg-receipt-foot"><p className="k-log-cap">{R.logCap[lang]}</p></div>
+          </div>
+          <Points items={R.points} className="cf-points rg-points stacked" />
+        </div>
+      )}
+
+      <p className="sr-only" aria-live="polite">{manual && step >= 0 ? lineText(step) : ''}</p>
     </div>
   )
 }

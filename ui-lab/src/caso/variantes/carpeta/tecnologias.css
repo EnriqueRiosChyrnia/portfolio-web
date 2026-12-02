@@ -1,0 +1,34 @@
+/* ─── Hoja 04 · Tecnologías (carpeta) ─── */
+
+/* Un solo recuadro; 2 × 2 según el ancho de la hoja */
+.tc-box { container-type: inline-size; background: #f7f0de; border: 1px solid var(--k-line); }
+.tc-grid { display: grid; grid-template-columns: 1fr; }
+.tc-group { min-width: 0; padding: 18px 22px 20px; }
+.tc-group + .tc-group { border-top: 1px solid var(--k-line); }
+.tc-group h3 { margin: 0; font-family: var(--font-fraunces); font-weight: 560; font-size: 21px; line-height: 1.2; font-variation-settings: "opsz" 40; }
+.tc-group .use { margin: 4px 0 0; font-size: 13px; line-height: 1.55; color: var(--k-ink2); }
+.tc-group ul { margin: 10px 0 0; padding: 0; list-style: none; display: grid; gap: 3px; font-size: 13.5px; line-height: 1.5; }
+.tc-group li::before { content: "· "; color: var(--k-accent); font-weight: 700; }
+@container (min-width: 480px) {
+  .tc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tc-group + .tc-group { border-top: 0; }
+  .tc-group:nth-child(even) { border-left: 1px solid var(--k-line); }
+  .tc-group:nth-child(n + 3) { border-top: 1px solid var(--k-line); }
+}
+
+/* Desplegable: cerrado al cargar, con indicador que gira al abrir */
+.tc-checks { margin-top: 18px; border: 1px solid var(--k-line); background: var(--k-surface); }
+.tc-checks summary { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 10px 16px; cursor: pointer; list-style: none; font: 700 13px/1.3 var(--font-cond); letter-spacing: 0.12em; text-transform: uppercase; color: var(--k-accent); }
+.tc-checks summary::-webkit-details-marker { display: none; }
+.tc-checks summary:hover { background: rgba(143, 58, 32, 0.05); }
+.tc-checks .chev { flex: none; transition: transform 0.2s ease; }
+.tc-checks[open] .chev { transform: rotate(90deg); }
+.tc-checks ul { display: grid; gap: 0; margin: 0; padding: 0 16px 6px; list-style: none; border-top: 1px dashed var(--k-line); }
+.tc-checks li { display: grid; gap: 2px; padding: 10px 0; }
+.tc-checks li + li { border-top: 1px solid var(--k-line); }
+.tc-checks strong { font-size: 14px; font-weight: 600; line-height: 1.5; }
+.tc-checks span { font-size: 13px; line-height: 1.55; color: var(--k-ink2); }
+@media (prefers-reduced-motion: reduce) { .tc-checks .chev { transition: none; } }
+
+/* Nota al pie, discreta */
+.tc-note { margin: 22px 0 0; font-size: 12px; line-height: 1.6; color: var(--k-muted); }

@@ -21,6 +21,7 @@ http.createServer((req, res) => {
   if (fs.existsSync(file) && fs.statSync(file).isDirectory()) file = path.join(file, 'index.html')
   else if (!fs.existsSync(file) && fs.existsSync(file + '.html')) file += '.html'
   if (!fs.existsSync(file)) { res.writeHead(404, { 'Content-Type': 'text/plain' }); return res.end('404') }
-  res.writeHead(200, { 'Content-Type': TYPES[path.extname(file)] ?? 'application/octet-stream' })
+  // Sin caché: es para revisar builds locales y cada publicación cambia index/experiencia.
+  res.writeHead(200, { 'Content-Type': TYPES[path.extname(file)] ?? 'application/octet-stream', 'Cache-Control': 'no-cache' })
   fs.createReadStream(file).pipe(res)
 }).listen(port, () => console.log(`Sitio en http://localhost:${port}/ (raíz: ${root})`))

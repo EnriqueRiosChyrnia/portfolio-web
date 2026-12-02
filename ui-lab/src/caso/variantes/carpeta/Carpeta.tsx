@@ -3,11 +3,13 @@ import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { ArrowLeft, ArrowRight, ArrowUpRight, Mail } from 'lucide-react'
 import { EMAIL, LINKEDIN } from '@/content'
 import { useLang } from '@/lib/i18n'
-import { CHAMBITO, CLOSE, HERO, MATCH, PANEL, PLAN, STACK, UI } from '../content'
-import { Brand, Decisions, HOME, LangButton, Plan, Points, ReviewQueue, ShipTable, StackList, Stores, useDecision, useTitle } from '../shared'
+import { CHAMBITO, CLOSE, HERO, MATCH, PANEL, PLAN, UI } from '../content'
+import { Brand, Decisions, HOME, LangButton, Plan, Points, ReviewQueue, Stores, useDecision, useTitle } from '../shared'
 import './carpeta.css'
 import { RegistroHoja } from './RegistroHoja'
 import { REGISTRO } from './registro'
+import { TecnologiasHoja } from './TecnologiasHoja'
+import { TECNOLOGIAS } from './tecnologias'
 
 // El acabado Miel queda solo en el laboratorio; el build de producción publica Avena.
 if (import.meta.env.DEV) void import('./carpeta-miel.css')
@@ -177,15 +179,13 @@ export default function Carpeta() {
                   )}
                   {cur === 'tecnologias' && (
                     <>
-                      <SheetHead no="04" title={STACK.title[lang]} />
-                      <StackList />
-                      <div className="cf-ship"><ShipTable /></div>
-                      <p className="cf-disc">{CLOSE.disc[lang]}</p>
+                      <SheetHead no="04" title={TECNOLOGIAS.title[lang]} />
+                      <TecnologiasHoja />
                     </>
                   )}
                   <div className="cf-next">
                     <button type="button" className="cf-btn" onClick={() => open(next.id, true, true)}>
-                      {idx === SHEETS.length - 1 ? t({ en: 'Back to the first sheet', es: 'Volver a la primera hoja' }) : `${t({ en: 'Next sheet', es: 'Hoja siguiente' })}: ${next.tab[lang]}`}
+                      {idx === SHEETS.length - 1 ? TECNOLOGIAS.back[lang] : `${t({ en: 'Next sheet', es: 'Hoja siguiente' })}: ${next.tab[lang]}`}
                       <ArrowRight size={14} aria-hidden="true" />
                     </button>
                     <span className="folio" aria-hidden="true">EC · {String(idx + 1).padStart(2, '0')}/{String(SHEETS.length).padStart(2, '0')}</span>

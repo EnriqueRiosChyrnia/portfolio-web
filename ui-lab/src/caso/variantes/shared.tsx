@@ -138,9 +138,11 @@ export function Plan({
           <span className="k-nt">{n.t[lang]}</span>
           {id === 'services' && (
             <span className="k-tiles" aria-hidden="true">
-              {Array.from({ length: 7 }, (_, i) => (
-                <span key={i} className={`tile ${i === 6 ? 'doc' : ''}`}><KeyRound size={10} className={focus === 'iam' ? 'key on' : 'key'} /></span>
+              {/* Sin cantidad: unas llaves y «…» indican un rol de IAM por servicio */}
+              {Array.from({ length: 4 }, (_, i) => (
+                <span key={i} className={`tile ${i === 3 ? 'doc' : ''}`}><KeyRound size={10} className={focus === 'iam' ? 'key on' : 'key'} /></span>
               ))}
+              <span className="tile more">…</span>
             </span>
           )}
           {n.s && <span className="k-ns">{n.s[lang]}</span>}

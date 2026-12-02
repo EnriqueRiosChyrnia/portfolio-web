@@ -38,7 +38,7 @@ export const PLAN = {
     provider: { t: { en: 'Provider app', es: 'App de prestadores' } },
     staff: { t: { en: 'Staff panel', es: 'Panel de staff' } },
     gateway: { t: { en: 'Gateway', es: 'Puerta de entrada' }, s: { en: 'checks the token and routes', es: 'verifica el token y reparte' } },
-    services: { t: { en: '7 services', es: '7 servicios' }, s: { en: 'ECS Fargate · one IAM role each', es: 'ECS Fargate · un rol de IAM cada uno' } },
+    services: { t: { en: 'Microservices', es: 'Microservicios' }, s: { en: 'ECS Fargate · one IAM role each', es: 'ECS Fargate · un rol de IAM cada uno' } },
     rds: { t: { en: 'RDS', es: 'RDS' }, s: { en: 'one instance · one database per service', es: 'una instancia · una base por servicio' } },
     s3: { t: { en: 'S3', es: 'S3' }, s: { en: 'files · the database keeps the key', es: 'archivos · la base guarda la clave' } },
     secrets: { t: { en: 'Secrets Manager', es: 'Secrets Manager' }, s: { en: 'temporary credentials via STS', es: 'credenciales temporales vía STS' } },
@@ -46,8 +46,8 @@ export const PLAN = {
   } as Record<NodeId, { t: L; s?: L }>,
   tf: { en: 'Infrastructure written in Terraform', es: 'Infraestructura escrita en Terraform' } as L,
   aria: {
-    en: 'Simplified diagram. Customer, provider and staff apps go through one gateway to seven services on ECS Fargate, each with its own IAM role. The services use one RDS instance with a database per service, S3 for files, and Secrets Manager with STS. Document and face checks go to a second region.',
-    es: 'Diagrama simplificado. Las apps de clientes, prestadores y staff pasan por una puerta de entrada hacia siete servicios en ECS Fargate, cada uno con su rol de IAM. Los servicios usan una instancia de RDS con una base por servicio, S3 para archivos y Secrets Manager con STS. La verificación de documento y rostro va a una segunda región.',
+    en: 'Simplified diagram. Customer, provider and staff apps go through one gateway to the microservices on ECS Fargate, each with its own IAM role. The services use one RDS instance with a database per service, S3 for files, and Secrets Manager with STS. Document and face checks go to a second region.',
+    es: 'Diagrama simplificado. Las apps de clientes, prestadores y staff pasan por una puerta de entrada hacia los microservicios en ECS Fargate, cada uno con su rol de IAM. Los servicios usan una instancia de RDS con una base por servicio, S3 para archivos y Secrets Manager con STS. La verificación de documento y rostro va a una segunda región.',
   } as L,
 }
 
@@ -58,7 +58,7 @@ export const DECISIONS: Decision[] = [
     id: 'door',
     anchor: 'gateway',
     nodes: ['client', 'provider', 'staff', 'gateway', 'services', 'rds'],
-    title: { en: 'Seven services, one door', es: 'Siete servicios, una sola puerta' },
+    title: { en: 'Microservices, one door', es: 'Microservicios, una sola puerta' },
     brief: { en: 'Every app comes in through one gateway; each service owns its database.', es: 'Todas las apps entran por una sola puerta y cada servicio es dueño de su base.' },
     detail: {
       en: 'Each service runs as its own ECS Fargate task. The databases share one RDS instance, so keeping them separate doesn’t add an instance per service.',

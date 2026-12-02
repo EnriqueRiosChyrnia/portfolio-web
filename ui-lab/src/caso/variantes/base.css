@@ -59,9 +59,10 @@ body { background: var(--mat); }
 .k-node.gateway .k-ns { color: color-mix(in srgb, var(--k-surface) 80%, transparent); }
 .k-node.region { border-style: dashed; border-color: var(--k-accent); }
 .k-node.region .k-nt { color: var(--k-accent); }
-.k-tiles { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; width: 100%; margin: 6px 0 5px; }
+.k-tiles { display: grid; grid-template-columns: repeat(5, minmax(0, 26px)); gap: 4px; width: 100%; margin: 6px 0 5px; }
 .k-tiles .tile { display: grid; place-items: center; aspect-ratio: 1; border: 1px solid var(--k-line); border-radius: 1px; }
 .k-tiles .tile.doc { border-color: var(--k-accent); }
+.k-tiles .tile.more { border-style: dashed; color: var(--k-muted); font-size: 12px; line-height: 1; }
 .k-tiles .key { color: var(--k-muted); transition: color 0.25s ease, transform 0.25s ease; }
 .k-tiles .key.on { color: var(--k-accent); transform: rotate(-20deg) scale(1.15); }
 .k-badge { position: absolute; top: -11px; right: -11px; z-index: 3; display: grid; place-items: center; width: 24px; height: 24px; padding: 0; border-radius: 50%; border: 1.5px solid var(--k-accent); background: var(--k-surface); color: var(--k-accent); font: 700 12px/1 var(--font-cond); }

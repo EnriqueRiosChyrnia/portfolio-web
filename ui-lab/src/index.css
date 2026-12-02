@@ -181,7 +181,8 @@
     }
 }
 /* Laboratorio */
-html { background: #1b1c1e; }
+html { background: #1b1c1e; overscroll-behavior-y: none; }
+html:has(.v6, .k-root) { background-color: #2e4a3c; }
 body { margin: 0; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
 :where(a, button, [role="button"], [tabindex]):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) {

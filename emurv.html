@@ -45,7 +45,7 @@ if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
     --stripw:48px;
   }
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
+  html{background:var(--desk);overscroll-behavior-y:none;scroll-behavior:smooth}
   body{margin:0;color:var(--ink);
     font-family:"IBM Plex Mono","Courier New",monospace;
     font-size:14.5px;line-height:26px;

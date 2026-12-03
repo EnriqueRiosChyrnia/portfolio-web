@@ -1,0 +1,44 @@
+/* ─── Acabados aprobados (03/12/2026) ───
+   Combinación elegida en el comparador «Papeles para las hojas»: Algodón marfil + Cuaderno tenue +
+   Papel mate de 4 px (lámina) + Tinta sin borde (recuadros del plano).
+   Las superficies propias (nota de las oleadas, historial de Registro, fichas de Cola, inventario de
+   Tecnologías) no cambian: la textura y el rayado se ven en los márgenes y entre bloques. */
+
+/* Hoja activa: papel de algodón (repetición de 570 px, igual en toda resolución y alto de hoja)
+   con el rayado «Cuaderno tenue»: una línea suave cada 30 px. */
+.cf .cf-sheet {
+  background-color: #fbf6e9;
+  background-image:
+    repeating-linear-gradient(180deg, transparent 0 29px, rgba(63, 45, 29, 0.065) 29px 30px),
+    url('./papel-algodon.webp');
+  background-size: auto, 570px 570px;
+}
+
+/* Lámina del plano: papel de dibujo mate con su cuadrícula fina encima, borde exterior suave,
+   radio de 4 px y sombra de contacto corta (sin el marco doble anterior). */
+.cf .cf-lamina {
+  --grid-ink: rgba(91, 71, 46, 0.095);
+  border: 1px solid #a09177; outline: 0; border-radius: 4px;
+  background-color: #f2ead6;
+  background-image:
+    linear-gradient(90deg, var(--grid-ink) 1px, transparent 1px),
+    linear-gradient(180deg, var(--grid-ink) 1px, transparent 1px),
+    url('./papel-dibujo-mate.webp');
+  background-size: 22px 22px, 22px 22px, 560px 560px;
+  background-position: -1px -1px, -1px -1px, 0 0;
+  box-shadow: 0 1px 0 rgba(67, 46, 24, 0.2), 0 3px 5px -3px rgba(67, 46, 24, 0.33);
+}
+
+/* Recuadros «tinta sin borde»: en reposo sin contorno; los claros con marfil semitransparente para que
+   asomen el grano y la cuadrícula. La transparencia va solo en el fondo: texto, íconos y conectores nítidos. */
+.cf .cf-lamina .k-node { border-color: transparent; border-radius: 2px; background: rgba(251, 245, 229, 0.66); }
+/* «Puerta de entrada»: relleno marrón con el papel mezclado, como tinta sobre papel */
+.cf .cf-lamina .k-node.gateway {
+  color: #fff8e9; border-color: transparent;
+  background-color: #795d43; background-image: url('./papel-dibujo-mate.webp');
+  background-size: 560px 560px; background-blend-mode: multiply;
+}
+.cf .cf-lamina .k-node.gateway .k-ns { color: rgba(255, 248, 233, 0.82); }
+/* Roles y estados que se conservan: segunda región punteada y nodos de la decisión activa */
+.cf .cf-lamina .k-node.region { border-color: var(--k-accent); border-style: dashed; }
+.cf .cf-lamina .k-node.lit { border-color: var(--k-accent); }

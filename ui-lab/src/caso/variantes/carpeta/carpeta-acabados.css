@@ -42,3 +42,57 @@
 /* Roles y estados que se conservan: segunda región punteada y nodos de la decisión activa */
 .cf .cf-lamina .k-node.region { border-color: var(--k-accent); border-style: dashed; }
 .cf .cf-lamina .k-node.lit { border-color: var(--k-accent); }
+
+/* ─── Registro, Cola y Tecnologías: la misma lámina de papel mate y recuadros sin borde que el Plano ─── */
+
+
+.cf {
+  --pm-grid: rgba(91, 71, 46, 0.095);
+  --pm-fill: rgba(251, 245, 229, 0.66);
+}
+
+/* Registro: el diagrama de estados como lámina cuadriculada y el teletipo como su pie */
+.cf .rg-flow {
+  border: 1px solid #a09177; border-bottom: 0; border-radius: 4px 4px 0 0;
+  background-color: #f2ead6;
+  background-image:
+    linear-gradient(90deg, var(--pm-grid) 1px, transparent 1px),
+    linear-gradient(180deg, var(--pm-grid) 1px, transparent 1px),
+    url('./papel-dibujo-mate.webp');
+  background-size: 22px 22px, 22px 22px, 560px 560px;
+  background-position: -1px -1px, -1px -1px, 0 0;
+}
+.cf .rg-ticker {
+  margin-top: 0; border: 1px solid #a09177; border-top: 1px dashed rgba(91, 71, 46, 0.4); border-radius: 0 0 4px 4px;
+  background: rgba(251, 245, 229, 0.82);
+  box-shadow: 0 1px 0 rgba(67, 46, 24, 0.2), 0 3px 5px -3px rgba(67, 46, 24, 0.33);
+}
+.cf .rg-node { border-color: transparent; background: var(--pm-fill); box-shadow: none; }
+.cf .rg-node.approved { border-color: var(--k-ink); border-width: 2px; }
+.cf .rg-node.back { border-color: var(--k-bad); background: rgba(251, 236, 226, 0.78); }
+.cf .rg-node.is-now { box-shadow: 0 0 0 3px #f2ead6, 0 0 0 5.5px var(--k-ink); }
+.cf .rg-node.back.is-now { box-shadow: 0 0 0 3px #f2ead6, 0 0 0 5.5px var(--k-bad); }
+.cf .rg-tag { background: rgba(242, 234, 214, 0.92); }
+
+/* Cola: el tablero como lámina; columnas sin contorno, la vencida conserva el punteado; fichas sin cambios */
+.cf .k-board {
+  padding: 10px; border: 1px solid #a09177; border-radius: 4px;
+  background-color: #f2ead6;
+  background-image:
+    linear-gradient(90deg, var(--pm-grid) 1px, transparent 1px),
+    linear-gradient(180deg, var(--pm-grid) 1px, transparent 1px),
+    url('./papel-dibujo-mate.webp');
+  background-size: 22px 22px, 22px 22px, 560px 560px;
+  background-position: -1px -1px, -1px -1px, 0 0;
+  box-shadow: 0 1px 0 rgba(67, 46, 24, 0.2), 0 3px 5px -3px rgba(67, 46, 24, 0.33);
+}
+.cf .k-qcol { border-color: transparent; border-radius: 2px; background: var(--pm-fill); }
+.cf .k-qcol.expired { border-color: var(--k-bad); border-style: dashed; }
+
+/* Tecnologías: el inventario en papel mate liso (es una lista, no un dibujo: sin cuadrícula) */
+.cf .tc-box {
+  border: 1px solid #a09177; border-radius: 4px;
+  background-color: #f2ead6; background-image: url('./papel-dibujo-mate.webp'); background-size: 560px 560px;
+  box-shadow: 0 1px 0 rgba(67, 46, 24, 0.2), 0 3px 5px -3px rgba(67, 46, 24, 0.33);
+}
+.cf .tc-group + .tc-group { border-color: rgba(91, 71, 46, 0.22); }

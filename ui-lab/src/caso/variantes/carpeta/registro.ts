@@ -40,7 +40,6 @@ export const REGISTRO = {
   play: { en: 'Play example', es: 'Reproducir ejemplo' } as L,
   pause: { en: 'Pause', es: 'Pausar' } as L,
   replay: { en: 'Play again', es: 'Reproducir de nuevo' } as L,
-  cols: { at: { en: 'Time', es: 'Hora' }, change: { en: 'Change', es: 'Cambio' }, by: { en: 'By', es: 'Quién' } } as Record<'at' | 'change' | 'by', L>,
   points: [
     {
       t: { en: 'Professional documents', es: 'Documentos profesionales' },

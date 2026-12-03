@@ -1,6 +1,8 @@
+import type React from 'react'
 import { useEffect, useId, useLayoutEffect, useRef, useState, type RefObject } from 'react'
-import { useReducedMotion } from 'motion/react'
-import { Pause, Play } from 'lucide-react'
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
+import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react'
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
 import { useLang } from '@/lib/i18n'
 import { Points } from '../shared'
 import { REGISTRO as R, RUN, type State } from './registro'
@@ -10,8 +12,8 @@ import './registro.css'
    El diagrama es una grilla con los estados como texto; los conectores son un SVG decorativo que se
    calcula a partir de la posición real de cada estado, así cada flecha llega a su destino en cualquier
    ancho. Ancho: recorrido en una fila y la devolución como rama debajo. Angosto: recorrido vertical con
-   la devolución al costado de «En verificación». El historial se ve completo desde el inicio; «Reproducir
-   ejemplo» solo resalta la fila y el estado de cada paso, sin agregar filas ni mover la hoja. */
+   la devolución al costado de «En verificación». Debajo, el teletipo muestra un cambio del ejemplo a la vez
+   (siete puntos de avance) con controles de paso anterior, reproducir/pausar y paso siguiente. */
 
 const MAIN: State[] = ['draft', 'submitted', 'verifying', 'approved']
 type Pt = { x: number; y: number }
@@ -64,16 +66,15 @@ function useGeometry(box: RefObject<HTMLDivElement | null>, nodes: RefObject<Rec
   return geo
 }
 
-// Alternativas en evaluación (02/12/2026): ?registro=a (teletipo), b (recibo plegado), c (dos columnas).
-type Variant = 'actual' | 'a' | 'b' | 'c'
-const VARIANT: Variant = (() => {
-  const v = new URLSearchParams(window.location.search).get('registro')
-  return v === 'a' || v === 'b' || v === 'c' ? v : 'actual'
-})()
-const L2 = { showAll: { en: 'Show full history', es: 'Ver historial completo' } }
+const L2 = {
+  prev: { en: 'Previous step', es: 'Paso anterior' },
+  next: { en: 'Next step', es: 'Paso siguiente' },
+  controls: { en: 'Example controls', es: 'Controles del ejemplo' },
+}
+// Tooltip de shadcn con la tinta y el papel de la carpeta (el portal queda fuera de .cf, por eso los colores van fijos).
+const TIP = { '--foreground': '#3f2d1d', '--background': '#fdf9ef' } as React.CSSProperties
 
 export function RegistroHoja() {
-  const variant = VARIANT
   const { lang } = useLang()
   const reduce = useReducedMotion()
   const mk = useId().replace(/:/g, '')
@@ -100,6 +101,15 @@ export function RegistroHoja() {
     if (step >= RUN.length - 1) setStep(-1)
     setPlaying(true)
   }
+  // Paso a paso: pausa la reproducción y se mueve uno hacia atrás o adelante.
+  const dir = useRef<1 | -1>(1)
+  const go = (d: 1 | -1) => {
+    setManual(true)
+    setPlaying(false)
+    dir.current = d
+    setStep((s) => Math.min(RUN.length - 1, Math.max(0, s + d)))
+  }
+  useEffect(() => { if (playing) dir.current = 1 }, [playing, step])
   const done = !playing && step >= RUN.length - 1
   const cur: State | null = step >= 0 ? RUN[step].to : null
   const node = (s: State) => (
@@ -108,30 +118,12 @@ export function RegistroHoja() {
       className={`rg-node ${s} ${cur === s ? 'is-now' : ''}`}
       aria-current={cur === s ? 'step' : undefined}
     >
-      {cur === s && <span className="rg-now" aria-hidden="true">{R.now[lang]}</span>}
+      {cur === s && <motion.span layoutId={`${mk}-now`} transition={{ type: 'spring', stiffness: 420, damping: 34 }} className="rg-now" aria-hidden="true">{R.now[lang]}</motion.span>}
       <span className="rg-name">{R.states[s][lang]}</span>
       {s === 'back' && <span className="rg-sub">{R.backNote[lang]}</span>}
     </div>
   )
 
-  const logHead = (
-    <div className="k-log-head">
-      <span className="k-tag">{R.illustrative[lang]}</span>
-      <span className="k-log-title">{R.logTitle[lang]}</span>
-    </div>
-  )
-  const rows = (
-    <ol className="rg-rows" aria-label={`${R.logTitle[lang]} · ${R.illustrative[lang]}`}>
-      {RUN.map((r, i) => (
-        <li key={i} className={`${i === step ? 'is-now' : ''} ${r.nextDay ? 'next-day' : ''}`} aria-current={i === step ? 'step' : undefined}>
-          {r.nextDay && <span className="nd-line" aria-hidden="true">{R.nextDay[lang]} ·</span>}
-          <span className="at">{r.nextDay ? <><span className="nd">{R.nextDay[lang]} · </span>{r.at}</> : r.at}</span>
-          <span className="mv">{R.states[r.from][lang]} <span aria-hidden="true">→</span><span className="sr-only">→</span> <b className={r.to === 'back' ? 'bad' : r.to === 'approved' ? 'good' : ''}>{R.states[r.to][lang]}</b></span>
-          <span className="by">{R.actors[r.by][lang]}</span>
-        </li>
-      ))}
-    </ol>
-  )
   const lineText = (i: number) => {
     const r = RUN[i]
     return `${r.nextDay ? R.nextDay[lang] + ' · ' : ''}${r.at} · ${R.states[r.from][lang]} → ${R.states[r.to][lang]} · ${R.actors[r.by][lang]}`
@@ -148,7 +140,7 @@ export function RegistroHoja() {
   }
 
   return (
-    <div className={`rg v-${variant} ${reduce ? 'still' : ''}`}>
+    <div className={`rg ${reduce ? 'still' : ''}`}>
       <figure className="rg-figure">
         <figcaption className="sr-only">{R.flowLabel[lang]}. {R.flowText[lang]}</figcaption>
         <div className="rg-flow" ref={box}>
@@ -173,75 +165,68 @@ export function RegistroHoja() {
               <span className="rg-tag res" aria-hidden="true" style={{ left: geo.resAt.x, top: geo.resAt.y, maxWidth: geo.resAt.maxW, transform: 'translate(-50%, -100%)' }}>↺ {R.resubmit[lang]}</span>
             </>
           )}
-          <button
-            type="button"
-            className={`rg-play ${playing ? 'is-playing' : ''}`}
-            onClick={toggle}
-            aria-label={playing ? R.pause[lang] : done ? R.replay[lang] : R.play[lang]}
-            title={playing ? R.pause[lang] : done ? R.replay[lang] : R.play[lang]}
-          >
-            {playing ? <Pause size={16} aria-hidden="true" /> : <Play size={16} aria-hidden="true" />}
-          </button>
         </div>
       </figure>
 
-      {variant === 'actual' && (
-        <>
-          <div className="rg-receipt-wrap">
-            <div className="k-log receipt rg-receipt">
-              {logHead}
-              {rows}
-              <div className="rg-receipt-foot"><p className="k-log-cap">{R.logCap[lang]}</p></div>
-            </div>
-          </div>
-          <Points items={R.points} className="cf-points rg-points" />
-        </>
-      )}
-
-      {/* A · Teletipo: una sola línea pegada al diagrama con el cambio actual y siete puntos de avance */}
-      {variant === 'a' && (
-        <>
-          <div className="rg-ticker" role="group" aria-label={`${R.logTitle[lang]} · ${R.illustrative[lang]}`}>
-            <span className="k-tag">{R.illustrative[lang]}</span>
-            <ol className="rg-ticks" aria-hidden="true">
-              {RUN.map((r, i) => <li key={i} className={`${i <= step ? 'on' : ''} ${i === step ? 'now' : ''} ${r.to === 'back' ? 'bad' : r.to === 'approved' ? 'good' : ''}`} />)}
-            </ol>
-            <p className="rg-ticker-line">
+      <div className="rg-ticker" role="group" aria-label={`${R.logTitle[lang]} · ${R.illustrative[lang]}`}>
+        <span className="k-tag">{R.illustrative[lang]}</span>
+        <ol className="rg-ticks" aria-hidden="true">
+          {RUN.map((r, i) => <li key={i} className={`${i <= step ? 'on' : ''} ${i === step ? 'now' : ''} ${r.to === 'back' ? 'bad' : r.to === 'approved' ? 'good' : ''}`} />)}
+        </ol>
+        <p className="rg-ticker-line">
+          <AnimatePresence mode="wait" initial={false} custom={dir.current}>
+            <motion.span
+              key={step}
+              className="rg-ticker-text"
+              custom={dir.current}
+              variants={{
+                in: (d: number) => ({ opacity: 0, x: d * 14 }),
+                on: { opacity: 1, x: 0 },
+                out: (d: number) => ({ opacity: 0, x: d * -14 }),
+              }}
+              initial="in" animate="on" exit="out"
+              transition={{ duration: 0.16, ease: 'easeOut' }}
+            >
               {step >= 0 ? line(step) : R.logCap[lang]}
-            </p>
+            </motion.span>
+          </AnimatePresence>
+        </p>
+        <TooltipProvider delayDuration={300}>
+          <div
+            className="rg-ctrl"
+            role="group"
+            aria-label={L2.controls[lang]}
+            onKeyDown={(e) => {
+              if (e.key === 'ArrowLeft' && step > 0) { e.preventDefault(); go(-1) }
+              if (e.key === 'ArrowRight' && step < RUN.length - 1) { e.preventDefault(); go(1) }
+            }}
+          >
+            {([
+              { k: 'prev', label: L2.prev[lang], icon: <ChevronLeft size={17} />, on: () => go(-1), off: step <= 0 },
+              { k: 'play', label: playing ? R.pause[lang] : done ? R.replay[lang] : R.play[lang], icon: playing ? <Pause size={15} /> : <Play size={15} className="nudge" />, on: toggle, off: false },
+              { k: 'next', label: L2.next[lang], icon: <ChevronRight size={17} />, on: () => go(1), off: step >= RUN.length - 1 },
+            ] as const).map((b) => (
+              <Tooltip key={b.k}>
+                <TooltipTrigger asChild>
+                  <motion.button
+                    type="button"
+                    className={`rg-ctrl-btn ${b.k}`}
+                    onClick={b.on}
+                    disabled={b.off}
+                    aria-label={b.label}
+                    whileTap={b.off ? undefined : { scale: 0.88 }}
+                  >
+                    <span aria-hidden="true" className="ico">{b.icon}</span>
+                  </motion.button>
+                </TooltipTrigger>
+                <TooltipContent side="top" sideOffset={6} style={TIP} className="rg-tip">{b.label}</TooltipContent>
+              </Tooltip>
+            ))}
+            <span className="rg-ctrl-count" aria-hidden="true">{step >= 0 ? step + 1 : 0}/{RUN.length}</span>
           </div>
-          <Points items={R.points} className="cf-points rg-points two" />
-        </>
-      )}
-
-      {/* B · Recibo plegado: el talón muestra el último cambio; el historial completo se despliega */}
-      {variant === 'b' && (
-        <>
-          <div className="rg-stub k-log receipt">
-            {logHead}
-            <p className="rg-stub-line">{line(step >= 0 ? step : RUN.length - 1)}</p>
-            <details className="rg-stub-more">
-              <summary>{L2.showAll[lang]} ({RUN.length})</summary>
-              {rows}
-              <p className="k-log-cap">{R.logCap[lang]}</p>
-            </details>
-          </div>
-          <Points items={R.points} className="cf-points rg-points two" />
-        </>
-      )}
-
-      {/* C · Dos columnas: recibo compacto a la izquierda, los dos textos a la derecha */}
-      {variant === 'c' && (
-        <div className="rg-duo">
-          <div className="k-log receipt rg-receipt compact">
-            {logHead}
-            {rows}
-            <div className="rg-receipt-foot"><p className="k-log-cap">{R.logCap[lang]}</p></div>
-          </div>
-          <Points items={R.points} className="cf-points rg-points stacked" />
-        </div>
-      )}
-
+        </TooltipProvider>
+      </div>
+      <Points items={R.points} className="cf-points rg-points two" />
       <p className="sr-only" aria-live="polite">{manual && step >= 0 ? lineText(step) : ''}</p>
     </div>
   )

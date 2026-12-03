@@ -10,7 +10,7 @@
 .rg-cell.verifying { grid-area: 1 / 3; }
 .rg-cell.approved { grid-area: 1 / 4; }
 .rg-cell.back { grid-area: 2 / 3 / 3 / 5; }
-.rg-cell.back .rg-node { flex: 0 1 auto; width: min(calc(100% - 52px), 300px); } /* deja libre la esquina del botón play/pausa */
+.rg-cell.back .rg-node { flex: 0 1 auto; width: min(calc(100% - 52px), 300px); }
 
 .rg-node {
   position: relative; flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 3px; min-height: 52px;
@@ -29,12 +29,6 @@
 .rg-node.back.is-now { box-shadow: 0 0 0 3px var(--k-surface), 0 0 0 5.5px var(--k-bad); }
 .rg-now { position: absolute; left: 16px; top: -11px; padding: 0 7px; background: var(--k-ink); color: var(--leaf, #fbf6e9); border-radius: 3px; font: 700 10.5px/1.6 var(--font-cond); letter-spacing: 0.14em; text-transform: uppercase; white-space: nowrap; }
 .rg-node.back .rg-now { background: var(--k-bad); }
-
-/* Play / pausa: solo ícono, en la esquina inferior derecha del diagrama */
-.rg-play { position: absolute; right: 12px; bottom: 12px; z-index: 4; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 1.5px solid var(--k-ink); border-radius: 50%; background: var(--leaf, #fbf6e9); color: var(--k-ink); cursor: pointer; box-shadow: 2px 2px 0 rgba(63, 45, 29, 0.14); transition: background-color 0.15s ease, color 0.15s ease; }
-.rg-play:hover { background: var(--k-ink); color: var(--leaf, #fbf6e9); }
-.rg-play svg { translate: 1px 0; }
-.rg-play.is-playing svg { translate: 0 0; }
 
 /* Conectores (decorativos) */
 .rg-lines { position: absolute; inset: 0; z-index: 1; overflow: visible; pointer-events: none; }
@@ -56,38 +50,11 @@
   .rg-cell.back .rg-node { flex: 1; width: auto; }
 }
 
-/* Recibo debajo del diagrama, compacto */
-.rg-receipt-wrap { display: flex; justify-content: center; margin-top: 26px; }
-.cf .rg-receipt { width: min(100%, 520px); min-height: 0; padding: 20px 16px 18px; font-size: 12.5px; rotate: 0.8deg; }
-.k-log .rg-rows { display: block; min-height: 0; margin: 8px 0 0; padding: 0; list-style: none; }
-.k-log .rg-rows li { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 12px; padding: 3px 6px; margin: 0 -6px; border-radius: 3px; transition: background-color 0.2s ease; }
-.rg-rows .at { flex: none; min-width: 3.4em; }
-.rg-rows .mv { flex: 1 1 0; }
-.rg-rows .by { flex: none; margin-left: auto; }
-.rg-rows .at { color: var(--k-log-muted); white-space: nowrap; }
-.rg-rows .at .nd { font-weight: 600; color: var(--k-log-ink); }
-.rg-rows .mv { min-width: 0; }
-.rg-rows b { font-weight: 600; }
-.rg-rows b.bad { color: #9b2f1f; }
-.rg-rows b.good { color: #3f6b2e; }
-.rg-rows .by { color: var(--k-log-accent); text-align: right; }
-.rg-rows li.is-now { background: rgba(143, 58, 32, 0.12); box-shadow: inset 3px 0 0 var(--k-accent); }
-.rg-receipt-foot { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; margin-top: 10px; padding-top: 8px; border-top: 1px dashed rgba(43, 34, 25, 0.3); }
-.rg-receipt-foot .k-log-cap { margin: 0; padding: 0; border: 0; }
-.rg-rows .nd-line { display: none; }
-/* Angosto: «Día siguiente» en su propia línea dentro de la misma fila, para no ensanchar la columna de la hora */
-@media (max-width: 480px) {
-  .k-log .rg-rows li { column-gap: 8px; }
-  .rg-rows .nd-line { display: block; flex-basis: 100%; font-weight: 600; color: var(--k-log-ink); }
-  .rg-rows .at .nd { display: none; }
-}
-
 .rg-points { margin-top: 40px; }
 @media (max-width: 600px) { .rg-points { margin-top: 52px; } }
-.rg.still .rg-node, .rg.still .rg-rows li { transition: none; }
+.rg.still .rg-node { transition: none; }
 
-/* ── Alternativas en evaluación ── */
-/* A · Teletipo */
+/* Teletipo: el cambio actual del ejemplo, pegado al diagrama */
 .rg-ticker { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: -1.5px; padding: 10px 16px; background: #fffdf6; border: 1.5px solid var(--k-ink); border-top-style: dashed; font-size: 13px; }
 .rg-ticker .k-tag { color: var(--k-accent); }
 .rg-ticks { display: flex; gap: 5px; margin: 0; padding: 0; list-style: none; }
@@ -96,25 +63,24 @@
 .rg-ticks li.on.bad { background: var(--k-bad); border-color: var(--k-bad); }
 .rg-ticks li.on.good { background: #3f6b2e; border-color: #3f6b2e; }
 .rg-ticks li.now { box-shadow: 0 0 0 2px #fffdf6, 0 0 0 3.5px var(--k-ink); }
-.rg-ticker-line { flex: 1 1 260px; margin: 0; min-height: 1.6em; color: var(--k-ink2); }
+.rg-ticker-line { flex: 1 1 0; min-width: 200px; margin: 0; min-height: 1.6em; color: var(--k-ink2); }
 .rg-ticker-line .at { color: var(--k-muted); }
-.rg-ticker-line b.bad, .rg-stub-line b.bad { color: #9b2f1f; }
-.rg-ticker-line b.good, .rg-stub-line b.good { color: #3f6b2e; }
-.rg-ticker-line .by, .rg-stub-line .by { color: var(--k-accent); }
+.rg-ticker-line b.bad { color: #9b2f1f; }
+.rg-ticker-line b.good { color: #3f6b2e; }
+.rg-ticker-line .by { color: var(--k-accent); }
 .rg-points.two { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 28px; }
 @media (max-width: 760px) { .rg-points.two { grid-template-columns: 1fr; } }
 
-/* B · Recibo plegado */
-.cf .rg-stub { width: min(100%, 560px); margin: 22px auto 0; min-height: 0; padding: 18px 16px 12px; rotate: 0.5deg; font-size: 12.5px; }
-.rg-stub-line { margin: 10px 0 0; color: var(--k-log-ink); }
-.rg-stub-line .at { color: var(--k-log-muted); }
-.rg-stub-more { margin-top: 8px; border-top: 1px dashed rgba(43, 34, 25, 0.3); padding-top: 6px; }
-.rg-stub-more summary { cursor: pointer; padding: 4px 0; font: 700 11.5px/1.4 var(--font-cond); letter-spacing: 0.12em; text-transform: uppercase; color: var(--k-accent); }
-.rg-stub-more .k-log-cap { margin-top: 6px; }
-
-/* C · Dos columnas */
-.rg-duo { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 24px 30px; align-items: start; margin-top: 24px; }
-@media (max-width: 1180px) { .rg-duo { grid-template-columns: 1fr; } }
-.cf .rg-receipt.compact { width: 100%; padding: 16px 14px 12px; font-size: 12px; rotate: -0.6deg; }
-.rg-receipt.compact .k-log .rg-rows li, .cf .rg-receipt.compact .rg-rows li { padding: 2px 6px; }
-.rg-points.stacked { grid-template-columns: 1fr; gap: 20px; margin-top: 4px; }
+/* Controles paso a paso (anterior · reproducir/pausar · siguiente) al final del teletipo */
+.rg-ticker-text { display: inline-block; }
+.rg-ctrl { display: inline-flex; align-items: center; gap: 0; margin-left: auto; padding: 2px; border: 1.5px solid var(--k-ink); border-radius: 999px; background: var(--leaf, #fbf6e9); box-shadow: 2px 2px 0 rgba(63, 45, 29, 0.14); }
+.rg-ctrl-btn { display: grid; place-items: center; width: 34px; height: 30px; padding: 0; border: 0; border-radius: 999px; background: transparent; color: var(--k-ink); cursor: pointer; transition: background-color 0.15s ease, color 0.15s ease, opacity 0.15s ease; }
+.rg-ctrl-btn.play { width: 38px; background: var(--k-ink); color: var(--leaf, #fbf6e9); }
+.rg-ctrl-btn .nudge { translate: 1px 0; }
+.rg-ctrl-btn:not(:disabled):hover { background: rgba(63, 45, 29, 0.1); }
+.rg-ctrl-btn.play:not(:disabled):hover { background: var(--k-accent); }
+.rg-ctrl-btn:disabled { opacity: 0.3; cursor: default; }
+.rg-ctrl-btn:focus-visible { outline: 2px solid var(--k-accent); outline-offset: 2px; }
+.rg-ctrl-count { min-width: 3.2em; padding: 0 10px 0 6px; font: 600 12px/1 var(--font-mono, ui-monospace, monospace); color: var(--k-muted); text-align: right; font-variant-numeric: tabular-nums; }
+.rg-tip { font: 600 11.5px/1.3 var(--font-cond); letter-spacing: 0.06em; border-radius: 4px; }
+@media (max-width: 560px) { .rg-ctrl { margin-left: 0; } }

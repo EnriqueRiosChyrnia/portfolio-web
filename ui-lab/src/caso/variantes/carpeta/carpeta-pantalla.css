@@ -1,0 +1,99 @@
+/* ─── Carpeta a pantalla (versión publicada) ───
+   Escritorio: sin scroll. La carpeta conserva el diseño y las proporciones de la página publicada y se reduce
+   entera hasta entrar en la mesa verde, centrada, con margen arriba y abajo. Pantallas angostas (≤1000px) o
+   muy bajas: igual que la página publicada. */
+
+/* Copia oculta para medir las hojas (mismo ancho que la hoja visible) */
+.cf.pantalla .pf-probe { position: absolute; top: 0; left: 0; right: 0; visibility: hidden; pointer-events: none; z-index: -1; }
+.cf.pantalla .pf-probe > .cf-sheet { position: absolute; top: 0; left: 0; right: 0; min-height: 0; }
+
+@media (min-width: 1001px) and (min-height: 560px) {
+  /* Con las decisiones cerradas la carpeta entra justo en la ventana; si se abre una, la página crece y scrollea */
+  .cf.pantalla { padding-bottom: 0; }
+  .cf.pantalla .cf-desk { max-width: none; padding: 40px 24px 16px; }
+  .cf.pantalla .pf-fit { position: relative; }
+  /* La carpeta mantiene su ancho de diseño (1320px como máximo) y se reduce desde el borde superior, centrada */
+  .cf.pantalla .cf-folder {
+    width: min(1320px, calc(100vw - 48px)); margin: 0 auto;
+    transform: scale(var(--pf-scale, 1)); transform-origin: 50% 0;
+  }
+  /* Todas las hojas con el alto de la más larga: la carpeta no cambia de tamaño al cambiar de pestaña */
+  .cf.pantalla .cf-stack > .cf-sheet { min-height: var(--pf-sheet-h, 560px); }
+
+  /* ── Lectura: el texto más chico sube de cuerpo (la carpeta se ve reducida) ── */
+  .cf.pantalla .cf-kicker { font-size: 13.5px; }
+  .cf.pantalla .cf-contrib { font-size: 18px; }
+  .cf.pantalla .cf-app p { font-size: 14.5px; line-height: 1.5; }
+  .cf.pantalla .cf-facts > div { font-size: 14.5px; }
+  .cf.pantalla .cf-facts dt { font-size: 12.5px; }
+  .cf.pantalla .cf-contact p { font-size: 18px; }
+  .cf.pantalla .cf-tab { font-size: 14px; }
+  .cf.pantalla .cf-btn { font-size: 13.5px; }
+  .cf.pantalla .cf-next .folio { font-size: 12.5px; }
+  .cf.pantalla .k-nt { font-size: 15.5px; }
+  .cf.pantalla .k-col.apps .k-nt { font-size: 14.5px; }
+  .cf.pantalla .k-ns { font-size: 14px; line-height: 1.4; }
+  .cf.pantalla .k-badge { width: 26px; height: 26px; font-size: 13.5px; }
+  .cf.pantalla .k-dec-btn .n { font-size: 13.5px; }
+  .cf.pantalla .k-dec-btn .t { font-size: 19.5px; }
+  .cf.pantalla .k-dec-body .brief { font-size: 15.5px; }
+  .cf.pantalla .k-more, .cf.pantalla .k-more summary { font-size: 14px; }
+  .cf.pantalla .ia-text p { font-size: 15.5px; line-height: 1.65; }
+  .cf.pantalla .ia-legend { font-size: 12.5px; }
+  .cf.pantalla .k-tag { font-size: 12.5px; }
+  .cf.pantalla .k-points strong { font-size: 19px; }
+  .cf.pantalla .k-points span { font-size: 15px; }
+  .cf.pantalla .k-stack-g h3 { font-size: 21px; }
+  .cf.pantalla .k-stack-g .use, .cf.pantalla .k-stack-g ul { font-size: 15px; }
+  .cf.pantalla .cf-disc { font-size: 13.5px; }
+  .cf.pantalla .k-q-cap, .cf.pantalla .k-card { font-size: 15px; }
+  .cf.pantalla .k-qh { font-size: 13.5px; }
+  .cf.pantalla .rg-name { font-size: 16.5px; }
+  .cf.pantalla .rg-sub { font-size: 13.5px; }
+  .cf.pantalla .rg-tag { font-size: 13px; }
+  .cf.pantalla .rg-ticker { font-size: 14.5px; }
+  .cf.pantalla .rg-ctrl-count { font-size: 13px; }
+  .cf.pantalla .tc-group .use { font-size: 15px; }
+  .cf.pantalla .tc-group ul { font-size: 15.5px; }
+  .cf.pantalla .tc-note { font-size: 13.5px; }
+  .cf.pantalla .cf-stores .k-store span { font-size: 15px; }
+  .cf.pantalla .cf-stores .k-store small { font-size: 10.5px; }
+
+  /* ── Aire vertical: menos relleno donde no hay texto, para que la reducción sea menor ── */
+  .cf.pantalla .cf-flap { padding: 28px 26px 24px; }
+  .cf.pantalla .cf-stores .k-stores { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cf.pantalla .cf-stores .k-store { min-width: 0; padding: 6px 10px 7px; gap: 8px; }
+  .cf.pantalla .cf-stores .k-store span { white-space: nowrap; }
+  .cf.pantalla .cf-papers { padding-top: 18px; padding-bottom: 22px; }
+  .cf.pantalla .cf-sheet { padding: 30px 34px 26px; }
+  .cf.pantalla .cf-sheet-head { margin-bottom: 18px; }
+  .cf.pantalla .cf-lamina { padding: 18px 20px; }
+  .cf.pantalla .cf-decs { margin-top: 16px; }
+  .cf.pantalla .ia-wrap { margin-top: 26px; }
+  .cf.pantalla .ia-visual { min-height: 0; }
+  .cf.pantalla .ia-text { padding: 20px 26px; }
+  .cf.pantalla .cf-next { margin-top: 20px; padding-top: 12px; }
+}
+
+/* ── Rendimiento: oleadas de «La idea de la app» ──
+   Las keyframes originales animan background y border-color, que repintan en cada cuadro (~60–85 ms de CPU
+   por segundo en reposo). Acá el color va en una capa ::after que solo cambia de opacidad, que el navegador
+   anima en la GPU sin repintar. Mismo ciclo y mismos colores. */
+.cf.pantalla .ia-dot.w1, .cf.pantalla .ia-dot.w2 { animation: none; }
+.cf.pantalla .ia-dot.w1::after, .cf.pantalla .ia-dot.w2::after {
+  content: ""; position: absolute; inset: -2px; border-radius: 50%; background: var(--k-accent);
+  opacity: 0; animation: pf-ia-on 4s ease-in-out infinite; will-change: opacity;
+}
+.cf.pantalla .ia-dot.w2::after { background: #c9852f; animation-name: pf-ia-on2; }
+@keyframes pf-ia-on { 0%, 8% { opacity: 0; } 18%, 88% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes pf-ia-on2 { 0%, 38% { opacity: 0; } 48%, 88% { opacity: 1; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .cf.pantalla .ia-dot.w1::after, .cf.pantalla .ia-dot.w2::after { animation: none; opacity: 1; }
+}
+
+/* ── Rendimiento: barra de vencimiento del lease (Cola) ──
+   La original anima width (recalcula el layout en cada cuadro). Acá anima transform: scaleX desde la izquierda,
+   que corre en la GPU. Misma duración y mismo vaciado. */
+.cf.pantalla .k-lease .bar { width: 100%; transform-origin: 0 50%; transform: scaleX(0); will-change: transform; }
+.cf.pantalla .k-lease.on .bar { animation-name: pf-bar; }
+@keyframes pf-bar { from { transform: scaleX(1); } to { transform: scaleX(0); } }

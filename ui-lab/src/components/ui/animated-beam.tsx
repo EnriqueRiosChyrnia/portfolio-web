@@ -74,18 +74,22 @@ export const AnimatedBeam: React.FC<AnimatedBeamProps> = ({
         const rectA = fromRef.current.getBoundingClientRect()
         const rectB = toRef.current.getBoundingClientRect()
 
-        const svgWidth = containerRect.width
-        const svgHeight = containerRect.height
+        // Coordenadas en el espacio del contenedor: si un ancestro está escalado (transform: scale), las medidas
+        // de pantalla se dividen por esa escala para que el SVG, que también se escala, no la aplique dos veces.
+        const sx = containerRef.current.offsetWidth ? containerRect.width / containerRef.current.offsetWidth : 1
+        const sy = containerRef.current.offsetHeight ? containerRect.height / containerRef.current.offsetHeight : 1
+        const svgWidth = containerRect.width / sx
+        const svgHeight = containerRect.height / sy
         setSvgDimensions({ width: svgWidth, height: svgHeight })
 
         const startX =
-          rectA.left - containerRect.left + rectA.width / 2 + startXOffset
+          (rectA.left - containerRect.left + rectA.width / 2) / sx + startXOffset
         const startY =
-          rectA.top - containerRect.top + rectA.height / 2 + startYOffset
+          (rectA.top - containerRect.top + rectA.height / 2) / sy + startYOffset
         const endX =
-          rectB.left - containerRect.left + rectB.width / 2 + endXOffset
+          (rectB.left - containerRect.left + rectB.width / 2) / sx + endXOffset
         const endY =
-          rectB.top - containerRect.top + rectB.height / 2 + endYOffset
+          (rectB.top - containerRect.top + rectB.height / 2) / sy + endYOffset
 
         const controlY = startY - curvature
         const d = `M ${startX},${startY} Q ${

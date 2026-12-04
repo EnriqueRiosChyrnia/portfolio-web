@@ -1,10 +1,11 @@
-import type { ReactNode } from 'react'
+import { useEffect, type ReactNode } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
 import TiltedCard from '@/components/TiltedCard'
 import BlurText from '@/components/BlurText'
 import { MEDIA, PORTRAIT } from '@/content'
 import { useLang } from '@/lib/i18n'
 import { PROFILE_CARDS, PROFILE_INTRO, PROFILE_TEAM, type ProfileCard } from './profile'
+import awsBadge from './aws-certified-cloud-practitioner.png'
 import './profile-letter.css'
 
 /** Mantiene «RISC-V» en una sola línea */
@@ -12,6 +13,7 @@ const nb = (s: string) => s.split(/(RISC-V)/).map((p, k) => (p === 'RISC-V' ? <s
 
 /** Hoja crema con pinza (fondo compartido de las tres tarjetas). Registro: recursos/home-tarjetas-pinza/README.md */
 const PAPER = MEDIA + 'v6/tarjeta-papel-pinza.webp'
+const CREDENTIAL = 'https://www.credly.com/badges/3174d481-1945-48ee-b1f0-50667d706d40/public_url'
 
 /**
  * «Quién soy y cómo trabajo» — carta con foto (alternativa A).
@@ -31,6 +33,12 @@ export function ProfileLetter({
 }) {
   const { c, lang, t } = useLang()
   const reduce = useReducedMotion()
+
+  useEffect(() => {
+    if (paper && window.location.hash === '#certificacion-aws') {
+      document.getElementById('certificacion-aws')?.scrollIntoView({ behavior: 'instant' })
+    }
+  }, [paper])
   const emurv = c.projects.items.find((p) => p.id === 'emurv')?.href
   const href = (card: ProfileCard) => (card.link?.to === 'experience' ? experienceHref : emurv)
   const tabs = ['#7a5f25', '#4a5f40', '#8a3f2c']
@@ -67,6 +75,7 @@ export function ProfileLetter({
       </div>
       <div className={paper ? 'pa-a-cards pa-a-cards--paper' : 'pa-a-cards'}>
         {PROFILE_CARDS.map((card, i) => {
+          const certification = paper && card.id === 'learning'
           const body = (
             <>
               <p>{nb(card.text[lang])}</p>
@@ -80,7 +89,7 @@ export function ProfileLetter({
           return (
             <motion.article
               key={card.id}
-              className={paper ? 'pa-a-card pa-a-card--paper' : 'pa-a-card'}
+              className={`pa-a-card${paper ? ' pa-a-card--paper' : ''}${certification ? ' pa-a-card--certification' : ''}`}
               style={{ ['--tab' as string]: tabs[i], ...(paper ? { transformOrigin: '80.5% 12%' } : null) }}
               initial={{ y: 26, opacity: 0, rotate: [-1.2, 0.8, -0.6][i] * 2 }}
               whileInView={{ y: 0, opacity: 1, rotate: paper ? 0 : [-1.2, 0.8, -0.6][i] }}
@@ -88,11 +97,34 @@ export function ProfileLetter({
               viewport={{ once: true, margin: '-60px' }}
               transition={{ type: 'spring', stiffness: 160, damping: 16, delay: 0.1 * i }}
             >
-              {paper && <img className="pc-paper" src={PAPER} alt="" width={1440} height={1078} loading="lazy" decoding="async" />}
-              {paper && <span className="pc-edge" aria-hidden="true" />}
-              {cardDecor?.(i)}
-              <h3><span>{card.title[lang]}</span></h3>
-              {paper ? <div className="pc-copy">{body}</div> : body}
+              {certification ? (
+                <div className="pc-certificate" id="certificacion-aws">
+                  <h3><span>{t({ es: 'Certificación AWS', en: 'AWS certification' })}</span></h3>
+                  <div className="pc-credential">
+                    <img src={awsBadge} alt="" width={600} height={600} loading="lazy" decoding="async" />
+                    <div>
+                      <p className="pc-credential-name" lang="en">AWS Certified Cloud Practitioner</p>
+                      <a className="go pc-credential-link" href={CREDENTIAL}>
+                        {t({ es: 'Ver credencial', en: 'View credential' })} <span aria-hidden="true">↗</span>
+                      </a>
+                    </div>
+                  </div>
+                  <p className="pc-credential-next">
+                    {t({
+                      es: 'Ahora me estoy preparando para el examen AWS Solutions Architect – Associate.',
+                      en: 'I’m now preparing for the AWS Solutions Architect – Associate exam.',
+                    })}
+                  </p>
+                </div>
+              ) : (
+                <>
+                  {paper && <img className="pc-paper" src={PAPER} alt="" width={1440} height={1078} loading="lazy" decoding="async" />}
+                  {paper && <span className="pc-edge" aria-hidden="true" />}
+                  {cardDecor?.(i)}
+                  <h3><span>{card.title[lang]}</span></h3>
+                  {paper ? <div className="pc-copy">{body}</div> : body}
+                </>
+              )}
             </motion.article>
           )
         })}

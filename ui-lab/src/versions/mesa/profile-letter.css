@@ -27,7 +27,7 @@
    Medidas sobre la imagen: hoja x 10,35–90,14 %, y 26,62–87,85 %; pinza x 77–83,75 %, desde y 9,7 %.
    Pestaña y franja superior en CSS (color de --tab); textos en HTML. Registro: recursos/home-tarjetas-pinza/README.md */
 .pa-a .pa-a-cards.pa-a-cards--paper {
-  grid-template-columns: minmax(0, 1fr); gap: 0; max-width: 460px;
+  grid-template-columns: minmax(0, 1fr); align-items: start; gap: 0; max-width: 460px;
   margin: 18px auto 0; padding: 0; border: 0;
 }
 @media (max-width: 1079px) { .pa-a .pa-a-cards.pa-a-cards--paper { margin-inline: max(-22px, -6%); } }
@@ -56,3 +56,49 @@
 }
 .pa-a-card--paper .pc-copy p { font-size: clamp(13px, 3.6cqi, 15.5px); line-height: 1.5; color: var(--ink); }
 .pa-a-card--paper .pc-copy .go { margin-top: auto; padding-top: 0; font-size: clamp(13px, 3.4cqi, 14.5px); }
+
+/* La ficha de certificación crece con el texto en vez de superponerlo al papel. */
+.pa-a-card--paper.pa-a-card--certification {
+  padding: 20% 10% 13%;
+}
+
+.pc-certificate {
+  position: relative;
+  scroll-margin-top: 128px;
+  padding: 20px clamp(12px, 4.8cqi, 19px) 15px;
+  background: #faf4e4 url('../../caso/variantes/carpeta/nota-papel-marfil.webp') center / 560px;
+  border: 1px solid rgba(63, 45, 29, .25);
+  border-top: 3px solid var(--tab);
+  border-radius: 0 0 3px 3px;
+  box-shadow: 0 9px 14px -9px rgba(16, 28, 26, .62);
+}
+
+.pc-certificate::after {
+  content: '';
+  position: absolute;
+  top: -19px;
+  right: 11%;
+  width: 17px;
+  height: 50px;
+  background: url('../../caso/variantes/carpeta/nota-clip-acero.webp') center / contain no-repeat;
+  filter: drop-shadow(1px 2px 1px #30251955);
+  pointer-events: none;
+}
+
+.pa-a-card--certification .pc-certificate h3 {
+  inset: 0 auto auto 5.5%;
+  max-width: 74%;
+  transform: translateY(-100%);
+}
+
+.pc-credential {
+  display: grid;
+  grid-template-columns: clamp(74px, 23cqi, 92px) minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+}
+
+.pc-credential img { display: block; width: 100%; height: auto; }
+.pc-credential .pc-credential-name { font-size: clamp(14px, 4cqi, 16px); font-weight: 700; line-height: 1.28; color: var(--ink); }
+.pa-a-card--certification .pc-credential-link { display: inline-flex; align-items: center; gap: 4px; padding-top: 0; margin-top: 5px; font-size: 13px; line-height: 1.35; }
+.pc-certificate .pc-credential-next { margin-top: 10px; padding-top: 9px; border-top: 1px dashed rgba(63,45,29,.35); font-size: 13px; line-height: 1.45; }

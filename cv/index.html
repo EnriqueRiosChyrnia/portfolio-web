@@ -10,9 +10,9 @@
    CV · diseño «Plano»
    La página no muestra fecha a propósito: la fecha de la última
    actualización se lleva en cv/LEEME.md.
-   El CV como lámina técnica. El retrato, a color, es la vista principal
-   y tiene el mismo ancho que la columna lateral para que las verticales
-   sigan de arriba abajo. Experiencia en tabla de revisiones, habilidades
+   El CV como lámina técnica. El retrato, a color, es la vista principal;
+   va a la derecha, con el mismo ancho que la columna lateral, para que
+   las verticales sigan de arriba abajo. Experiencia en tabla de revisiones, habilidades
    en tabla de especificación.
    Ediciones anteriores: cv/anteriores/.
    ===================================================================== */
@@ -220,6 +220,16 @@ a:focus-visible { outline: 1.5px solid var(--linea); outline-offset: 2px; }
 .rotulo__datos--fila .celda:last-child { border-right: 0; }
 .rotulo__datos--fila dd { white-space: nowrap; }
 
+/* ---------- Retrato y lateral a la derecha ----------
+   Solo cambia el orden visual; en el documento (y al copiar el texto del
+   PDF) el nombre y la experiencia siguen leyéndose primero. */
+.rotulo--retrato { grid-template-columns: 1fr 50mm; }
+.rotulo--retrato .vista { order: 2; border-right: 0; }
+.rotulo--retrato .rotulo__cuerpo { order: 1; border-right: var(--marco); }
+.contenido:not(.contenido--completo) { grid-template-columns: 1fr 50mm; }
+.especificacion { order: 2; border-right: 0; border-left: var(--marco); }
+.cuerpo { order: 1; }
+
 /* Rótulo reducido de la hoja 2 */
 .rotulo--hoja2 { grid-template-columns: 1fr 50mm; }   /* la celda «Hoja» cae sobre el lateral de la hoja 1 */
 .rotulo--hoja2 .rotulo__titulo { padding: 2.6mm 4.5mm; flex-direction: row; flex-wrap: wrap; align-items: baseline; justify-content: flex-start; column-gap: 4mm; min-width: 0; }
@@ -230,6 +240,8 @@ a:focus-visible { outline: 1.5px solid var(--linea); outline-offset: 2px; }
 /* El espacio de Archivo es angosto: en los pesos semibold los lectores de
    PDF pegaban las palabras. Un poco más de espacio lo evita. */
 .rev__puesto, .proyecto h3, .dato h3, .tabla-spec th, .nombre { word-spacing: 0.1em; }
+/* El resto del texto, un poco menos: suficiente para que los ATS separen las palabras. */
+body { word-spacing: 0.06em; }
 
 @page { size: A4 portrait; margin: 0; }
 @media print {

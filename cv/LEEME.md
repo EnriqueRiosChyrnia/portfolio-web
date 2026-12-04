@@ -5,7 +5,7 @@ Al cambiar el CV, actualizá esta línea: es el único lugar donde queda la fech
 
 | Edición | Archivo | Dirección pública |
 |---|---|---|
-| Vigente (4 de diciembre de 2026), diseño «Plano» | `cv/index.html` | `/cv/` |
+| Vigente (4 de diciembre de 2026), diseño «Plano» con el retrato a la derecha | `cv/index.html` | `/cv/` |
 | 26 de julio de 2026, réplica del PDF de Reactive Resume | `cv/anteriores/2026-07-26/index.html` | sin enlace, con `noindex` |
 
 Cada edición lleva sus propios assets. Para archivar la vigente antes de un cambio grande, copiá `cv/index.html` y `cv/assets/` a `cv/anteriores/AAAA-MM-DD/` y agregale `<meta name="robots" content="noindex">`.

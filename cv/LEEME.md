@@ -5,14 +5,19 @@ Al cambiar el CV, actualizá esta línea: es el único lugar donde queda la fech
 
 | Edición | Archivo | Dirección pública |
 |---|---|---|
-| Vigente (4 de diciembre de 2026), diseño «Plano» con el retrato a la derecha | `cv/index.html` | `/cv/` |
+| Vigente (4 de diciembre de 2026), diseño «Plano», español | `cv/index.html` | `/cv/?lang=es` |
+| Vigente, inglés | `cv/en/index.html` | `/cv/en/` |
 | 26 de julio de 2026, réplica del PDF de Reactive Resume | `cv/anteriores/2026-07-26/index.html` | sin enlace, con `noindex` |
 
-Cada edición lleva sus propios assets. Para archivar la vigente antes de un cambio grande, copiá `cv/index.html` y `cv/assets/` a `cv/anteriores/AAAA-MM-DD/` y agregale `<meta name="robots" content="noindex">`.
+Cada edición lleva sus propios assets. Para archivar la vigente antes de un cambio grande, copiá ambas páginas, los estilos, el script de idioma y los assets a `cv/anteriores/AAAA-MM-DD/`. Conservá `noindex` y actualizá los enlaces entre versiones.
 
 ## Edición vigente
 
-Todo está en un solo archivo: `cv/index.html` (los estilos van en el `<style>` de la cabecera). Fuentes Archivo y Archivo Condensed en instancias estáticas (OFL) y el retrato en `cv/assets/`.
+Las dos páginas vigentes comparten `cv/cv.css`, las fuentes Archivo y Archivo Condensed y el retrato de `cv/assets/`. Al editar experiencia o proyectos, actualizá ambos documentos.
+
+El home enlaza a la URL explícita de cada idioma. Al abrir `/cv/` directamente, `cv/idioma.js` recupera la preferencia `site-lang` del portafolio cuando está disponible. El selector del CV actualiza esa misma preferencia. Las dos URLs explícitas también funcionan sin JavaScript.
+
+Para previsualizar la edición vigente, ejecutá `python3 -m http.server 5220 --bind 127.0.0.1` desde la raíz y abrí `http://127.0.0.1:5220/cv/`.
 
 - Cada experiencia es una fila `<tr>` de la tabla `revisiones`; cada proyecto, un `<article class="proyecto">`. Para agregar uno, copiá uno completo.
 - Para exportar, mismo procedimiento que abajo («Guardar una copia en PDF»).
@@ -57,7 +62,7 @@ Si el contenido excede las dos hojas, el navegador agrega páginas sin cortar te
 
 ## Guardar una copia en PDF
 
-1. Abrí `cv/anteriores/2026-07-26/index.html` en Chrome.
+1. Abrí la edición y el idioma que quieras exportar.
 2. Hacé clic en **Exportar a PDF** (arriba a la derecha), o `⌘P`.
 3. En el diálogo:
    - Destino: **Guardar como PDF**

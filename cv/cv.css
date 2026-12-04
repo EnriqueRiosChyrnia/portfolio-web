@@ -1,0 +1,285 @@
+/* =====================================================================
+   CV · diseño «Plano»
+   La página no muestra fecha a propósito: la fecha de la última
+   actualización se lleva en cv/LEEME.md.
+   El CV como lámina técnica. El retrato, a color, es la vista principal;
+   va a la derecha, con el mismo ancho que la columna lateral, para que
+   las verticales sigan de arriba abajo. Experiencia en tabla de revisiones, habilidades
+   en tabla de especificación.
+   Ediciones anteriores: cv/anteriores/.
+   ===================================================================== */
+@font-face { font-family: "Archivo CV"; src: url("assets/Archivo-400.woff2") format("woff2"); font-weight: 400; }
+@font-face { font-family: "Archivo CV"; src: url("assets/Archivo-500.woff2") format("woff2"); font-weight: 500; }
+@font-face { font-family: "Archivo CV"; src: url("assets/Archivo-650.woff2") format("woff2"); font-weight: 650; }
+/* Instancias estáticas (ancho 76): las fuentes variables se incrustan en
+   el PDF como Type 3 y los lectores pierden los espacios entre palabras. */
+@font-face { font-family: "Archivo CV Cond"; src: url("assets/ArchivoCond-520.woff2") format("woff2"); font-weight: 520; }
+@font-face { font-family: "Archivo CV Cond"; src: url("assets/ArchivoCond-680.woff2") format("woff2"); font-weight: 680; }
+@font-face { font-family: "Archivo CV Cond"; src: url("assets/ArchivoCond-760.woff2") format("woff2"); font-weight: 760; }
+
+:root {
+  --papel: #F9FAFB;
+  --tinta: #14283C;      /* tinta de plano */
+  --linea: #2F5F8F;      /* trazo azul: reglas y marcos */
+  --tenue: #5E7083;      /* cotas y datos secundarios */
+  --trama: #E4EAF0;      /* filas alternas y fondo de celdas */
+  --marco: 0.6pt solid var(--linea);
+}
+
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body {
+  margin: 0;
+  padding: 56px 0 40px;
+  background: #3B4A5A;
+  color: var(--tinta);
+  font: 400 8.9pt/1.36 "Archivo CV", sans-serif;
+  font-feature-settings: "tnum" 0;
+}
+h1, h2, h3, p, ul, dl, dd, table { margin: 0; padding: 0; }
+ul { list-style: none; }
+a { color: inherit; text-decoration-color: color-mix(in srgb, var(--linea) 55%, transparent); text-underline-offset: 2px; }
+a:focus-visible { outline: 1.5px solid var(--linea); outline-offset: 2px; }
+
+.herramientas { position: fixed; top: 8px; right: 16px; z-index: 5; display: flex; gap: 8px; }
+.herramientas :is(a, button) {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 44px;
+  text-decoration: none;
+  font: 650 13px/1 "Archivo CV", sans-serif;
+  color: var(--papel); background: var(--tinta);
+  border: 1px solid #8FA8C2; border-radius: 3px; padding: 9px 14px; cursor: pointer;
+}
+.herramientas a { background: #f1d481; color: var(--tinta); border-color: #f1d481; }
+.herramientas :is(a, button):focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+/* ---------- Lámina ---------- */
+.lamina {
+  width: 210mm;
+  min-height: 297mm;
+  margin: 0 auto 28px;
+  padding: 7mm;
+  background: var(--papel);
+  box-shadow: 0 6px 30px rgba(0, 0, 0, .4);
+}
+.marco {
+  border: 1.2pt solid var(--linea);
+  box-sizing: border-box;
+  min-height: calc(297mm - 14mm - 1px);
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- Rótulo ---------- */
+.rotulo {
+  display: grid;
+  grid-template-columns: 27mm 1fr 50mm;
+  border-bottom: 1.2pt solid var(--linea);
+}
+.rotulo > * { border-right: var(--marco); }
+.rotulo > :last-child { border-right: 0; }
+.rotulo__retrato { padding: 2.2mm; }
+.rotulo__retrato img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; filter: grayscale(1) contrast(1.05); }
+
+.rotulo__titulo { padding: 3mm 4.5mm 3mm; display: flex; flex-direction: column; justify-content: space-between; }
+.nombre {
+  font-size: 28pt;
+  line-height: .95;
+  font-weight: 760;
+  font-family: "Archivo CV Cond", "Archivo CV", sans-serif;
+  word-spacing: 0.1em;
+}
+.cargo { margin-top: 2.5mm; font-size: 11pt; font-weight: 500; color: var(--linea); }
+
+.rotulo__datos { display: grid; grid-template-rows: repeat(5, 1fr); }
+.celda { padding: 1.1mm 2.6mm; border-bottom: var(--marco); display: flex; flex-direction: column; justify-content: center; }
+.celda:last-child { border-bottom: 0; }
+.celda dt { font-size: 6.6pt; color: var(--tenue); font-weight: 520; font-family: "Archivo CV Cond", "Archivo CV", sans-serif; }
+.celda dd { font-size: 8.6pt; font-weight: 500; line-height: 1.25; }
+
+.contenido { flex: 1; display: grid; grid-template-columns: 50mm 1fr; }
+.contenido--completo { grid-template-columns: 1fr; }
+
+.especificacion { border-right: var(--marco); padding: 4mm 3.5mm 4mm; }
+.cuerpo { padding: 4mm 4.5mm 4mm; }
+
+/* ---------- Secciones ---------- */
+.seccion + .seccion { margin-top: 4.5mm; }
+.seccion__titulo {
+  display: flex;
+  align-items: baseline;
+  gap: 2.5mm;
+  font-size: 12.5pt;
+  font-weight: 680;
+  font-family: "Archivo CV Cond", "Archivo CV", sans-serif;
+  word-spacing: 0.08em;
+  padding-bottom: 1.2mm;
+  margin-bottom: 2.6mm;
+  border-bottom: 1pt solid var(--tinta);
+}
+.seccion__titulo small { margin-left: auto; font-size: 7pt; font-weight: 400; color: var(--tenue); font-family: "Archivo CV", sans-serif; }
+
+.resumen { font-size: 9.4pt; line-height: 1.42; }
+
+/* Lateral: datos cortos */
+.dato + .dato { margin-top: 3mm; }
+.dato h3 { font-size: 9.4pt; font-weight: 650; }
+.dato p { color: var(--tinta); }
+.dato .tenue { color: var(--tenue); font-size: 8.6pt; }
+
+/* ---------- Tabla de revisiones (experiencia) ---------- */
+.revisiones { width: 100%; border-collapse: collapse; }
+.revisiones th, .revisiones td { text-align: left; vertical-align: top; }
+.revisiones thead th {
+  font-size: 6.8pt; font-weight: 520; color: var(--tenue); font-family: "Archivo CV Cond", "Archivo CV", sans-serif;
+  padding: 0 0 1mm; border-bottom: var(--marco);
+}
+.revisiones tbody tr { break-inside: avoid; }
+.revisiones tbody td { padding: 2mm 0 2.2mm; border-bottom: var(--marco); }
+.revisiones tbody tr:last-child td { border-bottom: 0; }
+.rev__fecha {
+  width: 19mm; padding-right: 2.5mm !important;
+  font-size: 8.6pt; font-weight: 520; color: var(--linea);
+  font-family: "Archivo CV Cond", "Archivo CV", sans-serif;
+  font-feature-settings: "tnum" 1;
+}
+.rev__puesto { font-size: 10.2pt; font-weight: 650; line-height: 1.25; }
+.rev__rol { color: var(--tenue); margin-top: .4mm; }
+.rev__lista { margin-top: 1.2mm; }
+.rev__lista li { position: relative; padding-left: 3.4mm; }
+.rev__lista li + li { margin-top: .6mm; }
+.rev__lista li::before {
+  content: ""; position: absolute; left: 0; top: .62em;
+  width: 1.6mm; height: 0; border-top: 0.8pt solid var(--linea);
+}
+
+/* ---------- Hoja 2 ---------- */
+.tabla-spec { width: 100%; border-collapse: collapse; font-size: 9pt; }
+.tabla-spec th, .tabla-spec td { text-align: left; vertical-align: top; padding: 1.1mm 2.5mm; border-bottom: var(--marco); }
+.tabla-spec th { width: 42mm; font-weight: 650; }
+.tabla-spec tr:nth-child(odd) td, .tabla-spec tr:nth-child(odd) th { background: var(--trama); }
+
+.proyecto { break-inside: avoid; display: grid; grid-template-columns: 19mm 1fr; column-gap: 2.5mm; padding: 2.4mm 0 2.6mm; border-bottom: var(--marco); }
+.proyecto:last-child { border-bottom: 0; }
+.proyecto__fecha { font-size: 8.6pt; font-weight: 520; font-family: "Archivo CV Cond", "Archivo CV", sans-serif; color: var(--linea); font-feature-settings: "tnum" 1; padding-top: .3mm; }
+.proyecto h3 { font-size: 10.4pt; font-weight: 650; line-height: 1.25; }
+.proyecto__bajada { margin-top: 1mm; }
+.proyecto .rev__lista { margin-top: 1.2mm; }
+.stack { margin-top: 1.8mm; display: flex; flex-wrap: wrap; gap: 1mm; }
+.stack li {
+  font-size: 8pt; font-weight: 520; font-family: "Archivo CV Cond", "Archivo CV", sans-serif;
+  padding: .3mm 1.6mm; border: var(--marco); color: var(--linea);
+}
+
+/* ---------- Rótulo con retrato (hoja 1) ---------- */
+.rotulo--retrato { grid-template-columns: 50mm 1fr; }   /* mismo ancho que el lateral: las verticales siguen */
+.vista {
+  position: relative;
+  margin: 0;
+  background: #0A0A0B;
+  min-height: 62.5mm;   /* 4:5 */
+}
+.vista img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover; object-position: 50% 30%;
+}
+/* Marcas de encuadre del plano, en las cuatro esquinas */
+.vista::after {
+  content: ""; position: absolute; inset: 2.6mm; pointer-events: none;
+  --m: rgba(249, 250, 251, .8);
+  background:
+    linear-gradient(var(--m), var(--m)) left top / 4mm .6pt,
+    linear-gradient(var(--m), var(--m)) left top / .6pt 4mm,
+    linear-gradient(var(--m), var(--m)) right top / 4mm .6pt,
+    linear-gradient(var(--m), var(--m)) right top / .6pt 4mm,
+    linear-gradient(var(--m), var(--m)) left bottom / 4mm .6pt,
+    linear-gradient(var(--m), var(--m)) left bottom / .6pt 4mm,
+    linear-gradient(var(--m), var(--m)) right bottom / 4mm .6pt,
+    linear-gradient(var(--m), var(--m)) right bottom / .6pt 4mm;
+  background-repeat: no-repeat;
+}
+.rotulo__cuerpo { display: flex; flex-direction: column; min-width: 0; }
+.rotulo--retrato .rotulo__titulo { padding: 4mm 5mm 3mm; justify-content: flex-start; }
+.rotulo--retrato .nombre { font-size: 31pt; }
+.rotulo__resumen { padding: 0 5mm 3.6mm; flex: 1; }
+.rotulo__resumen .resumen { font-size: 9.2pt; line-height: 1.4; }
+.rotulo__datos--fila {
+  display: grid;
+  grid-template-rows: none;
+  grid-template-columns: 1.5fr 1.1fr 1fr auto;
+  border-top: var(--marco);
+}
+.rotulo__datos--fila .celda { border-bottom: 0; border-right: var(--marco); padding: 1.4mm 2.4mm; }
+.rotulo__datos--fila .celda:last-child { border-right: 0; }
+.rotulo__datos--fila dd { white-space: nowrap; }
+
+/* ---------- Retrato y lateral a la derecha ----------
+   Solo cambia el orden visual; en el documento (y al copiar el texto del
+   PDF) el nombre y la experiencia siguen leyéndose primero. */
+.rotulo--retrato { grid-template-columns: 1fr 50mm; }
+.rotulo--retrato .vista { order: 2; border-right: 0; }
+.rotulo--retrato .rotulo__cuerpo { order: 1; border-right: var(--marco); }
+.contenido:not(.contenido--completo) { grid-template-columns: 1fr 50mm; }
+.especificacion { order: 2; border-right: 0; border-left: var(--marco); }
+.cuerpo { order: 1; }
+
+/* Rótulo reducido de la hoja 2 */
+.rotulo--hoja2 { grid-template-columns: 1fr 50mm; }   /* la celda «Hoja» cae sobre el lateral de la hoja 1 */
+.rotulo--hoja2 .rotulo__titulo { padding: 2.6mm 4.5mm; flex-direction: row; flex-wrap: wrap; align-items: baseline; justify-content: flex-start; column-gap: 4mm; min-width: 0; }
+.rotulo--hoja2 .nombre { font-size: 15pt; white-space: nowrap; }
+.rotulo--hoja2 .cargo { margin: 0; font-size: 9pt; }
+.rotulo--hoja2 .rotulo__datos { grid-template-rows: 1fr; }
+
+/* El espacio de Archivo es angosto: en los pesos semibold los lectores de
+   PDF pegaban las palabras. Un poco más de espacio lo evita. */
+.rev__puesto, .proyecto h3, .dato h3, .tabla-spec th, .nombre { word-spacing: 0.1em; }
+/* El resto del texto, un poco menos: suficiente para que los ATS separen las palabras. */
+body { word-spacing: 0.06em; }
+
+@media screen and (max-width: 820px) {
+  body { padding: 62px 0 16px; font-size: 0.9375rem; }
+  .herramientas { position: absolute; right: 12px; }
+  .lamina { width: calc(100% - 16px); min-height: 0; padding: 6px; margin-bottom: 16px; }
+  .marco { min-height: 0; }
+  .rotulo--retrato { position: relative; grid-template-columns: minmax(0, 1fr); }
+  .rotulo--retrato .rotulo__cuerpo { border-right: 0; }
+  .rotulo--retrato .rotulo__titulo { min-height: 120px; padding: 14px 112px 10px 14px; }
+  .rotulo--retrato .nombre { font-size: clamp(1.5rem, 5.2vw, 2.3rem); line-height: 1.04; }
+  .cargo, .rotulo--hoja2 .cargo { font-size: 0.9375rem; }
+  .rotulo--retrato .vista {
+    position: absolute; top: 14px; right: 14px; width: 84px; min-height: 0; aspect-ratio: 4 / 5;
+  }
+  .rotulo__resumen { padding: 0 14px 14px; }
+  .rotulo__resumen .resumen { font-size: inherit; }
+  .rotulo__datos--fila { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); }
+  .rotulo__datos--fila .celda { padding: 8px 12px; }
+  .rotulo__datos--fila .celda:nth-child(-n + 2) { border-bottom: var(--marco); }
+  .rotulo__datos--fila .celda:nth-child(2n) { border-right: 0; }
+  .rotulo__datos--fila dd { white-space: normal; overflow-wrap: anywhere; }
+  .celda dt { font-size: 0.75rem; }
+  .celda dd { font-size: 0.875rem; }
+
+  .contenido:not(.contenido--completo) { grid-template-columns: minmax(0, 1fr); }
+  .cuerpo, .especificacion { padding: 14px; }
+  .especificacion { border-left: 0; border-top: var(--marco); }
+  .seccion__titulo { font-size: 1.25rem; }
+  .rev__puesto, .proyecto h3, .dato h3 { font-size: 1rem; }
+
+  .rotulo--hoja2 { grid-template-columns: minmax(0, 1fr) auto; }
+  .rotulo--hoja2 .nombre { white-space: normal; }
+  .tabla-spec { font-size: 0.875rem; }
+  .tabla-spec th { width: 34%; overflow-wrap: anywhere; }
+  .tabla-spec :is(th, td) { padding: 6px; }
+  .proyecto { grid-template-columns: minmax(0, 1fr); row-gap: 4px; }
+  .proyecto a { overflow-wrap: anywhere; }
+  .stack li { font-size: 0.8125rem; }
+}
+
+@page { size: A4 portrait; margin: 0; }
+@media print {
+  body { padding: 0; background: var(--papel); }
+  .herramientas { display: none; }
+  .lamina { margin: 0; box-shadow: none; }
+  .lamina + .lamina { break-before: page; }
+  a { text-decoration: none; }
+}

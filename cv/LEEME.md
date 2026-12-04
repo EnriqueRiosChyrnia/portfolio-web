@@ -1,26 +1,26 @@
 # CV en HTML
 
-Vistas autónomas del CV: no comparten estilos ni scripts con el resto del portafolio.
+**Última actualización: 4 de diciembre de 2026.**
+Al cambiar el CV, actualizá esta línea: es el único lugar donde queda la fecha. La página no la muestra a propósito, para que el CV no parezca viejo con el paso de las semanas.
 
-| Edición | Archivo | Diseño |
+| Edición | Archivo | Dirección pública |
 |---|---|---|
-| 4 de diciembre de 2026 (vigente) | `cv/2026-12-04/index.html` | «Plano»: lámina técnica con el retrato a color como vista principal |
-| 26 de julio de 2026 (original) | `cv/index.html` | Réplica exacta del PDF de Reactive Resume |
+| Vigente (4 de diciembre de 2026), diseño «Plano» | `cv/index.html` | `/cv/` |
+| 26 de julio de 2026, réplica del PDF de Reactive Resume | `cv/anteriores/2026-07-26/index.html` | sin enlace, con `noindex` |
 
-Las dos tienen el mismo contenido; cambian el diseño y la fecha de revisión. Cada una lleva sus propios assets, así que se puede editar o borrar una sin tocar la otra.
+Cada edición lleva sus propios assets. Para archivar la vigente antes de un cambio grande, copiá `cv/index.html` y `cv/assets/` a `cv/anteriores/AAAA-MM-DD/` y agregale `<meta name="robots" content="noindex">`.
 
-## Edición del 4 de diciembre de 2026
+## Edición vigente
 
-Todo está en un solo archivo: `cv/2026-12-04/index.html` (los estilos van en el `<style>` de la cabecera). Fuentes Archivo y Archivo Condensed en instancias estáticas (OFL) y el retrato en `cv/2026-12-04/assets/`.
+Todo está en un solo archivo: `cv/index.html` (los estilos van en el `<style>` de la cabecera). Fuentes Archivo y Archivo Condensed en instancias estáticas (OFL) y el retrato en `cv/assets/`.
 
-- La fecha de revisión aparece dos veces, en el rótulo de cada hoja: buscá `Revisión`.
 - Cada experiencia es una fila `<tr>` de la tabla `revisiones`; cada proyecto, un `<article class="proyecto">`. Para agregar uno, copiá uno completo.
 - Para exportar, mismo procedimiento que abajo («Guardar una copia en PDF»).
 
-## Edición original (26 de julio de 2026)
+## Edición del 26 de julio de 2026 (`cv/anteriores/2026-07-26/`)
 
 ```
-cv/
+cv/anteriores/2026-07-26/
 ├── index.html          ← el contenido: es el único archivo que hace falta editar
 ├── styles.css          ← medidas, colores y tipografía
 └── assets/
@@ -31,10 +31,10 @@ cv/
 
 ## Abrir
 
-Doble clic en `cv/index.html`, o desde la terminal:
+Doble clic en `cv/anteriores/2026-07-26/index.html`, o desde la terminal:
 
 ```bash
-open -a "Google Chrome" cv/index.html
+open -a "Google Chrome" cv/anteriores/2026-07-26/index.html
 ```
 
 Funciona directamente desde el disco, sin servidor.
@@ -57,7 +57,7 @@ Si el contenido excede las dos hojas, el navegador agrega páginas sin cortar te
 
 ## Guardar una copia en PDF
 
-1. Abrí `cv/index.html` en Chrome.
+1. Abrí `cv/anteriores/2026-07-26/index.html` en Chrome.
 2. Hacé clic en **Exportar a PDF** (arriba a la derecha), o `⌘P`.
 3. En el diálogo:
    - Destino: **Guardar como PDF**

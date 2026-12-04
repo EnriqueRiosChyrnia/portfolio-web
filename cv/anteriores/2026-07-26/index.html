@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Enrique Emmanuel Rios Chyrnia</title>
+  <meta name="author" content="Enrique Emmanuel Rios Chyrnia">
+  <meta name="description" content="Desarrollador Backend · APIs e Infraestructura Cloud">
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Barra de herramientas: solo en pantalla, no se imprime -->
+  <div class="herramientas">
+    <button type="button" class="boton-exportar" onclick="window.print()">Exportar a PDF</button>
+  </div>
+
+  <!-- ============================== HOJA 1 ============================== -->
+  <div class="hoja hoja--1">
+
+    <!-- ===== Barra lateral (30 %) ===== -->
+    <aside class="lateral">
+
+      <!-- Tramo azul: retrato, nombre, cargo y contacto -->
+      <header class="identidad">
+        <img class="retrato" src="assets/retrato.jpg" width="800" height="800"
+             alt="Retrato de Enrique Emmanuel Rios Chyrnia">
+
+        <h1 class="nombre">Enrique<br>Emmanuel<br>Rios Chyrnia</h1>
+
+        <p class="cargo">Desarrollador Backend · APIs e Infraestructura Cloud</p>
+
+        <ul class="contacto">
+          <li class="con-icono icono-sobre"><a href="mailto:www.enririos@gmail.com">www.enririos@gmail.com</a></li>
+          <li class="con-icono icono-telefono"><a href="tel:+595 971 74 27 17">+595 971 74 27 17</a></li>
+          <li class="con-icono icono-ubicacion">Paraguay, PY</li>
+        </ul>
+      </header>
+
+      <!-- Tramo gris -->
+      <div class="lateral__cuerpo">
+
+        <!-- PERFILES -->
+        <section class="seccion">
+          <h2 class="seccion__titulo">Perfiles</h2>
+
+          <div class="item">
+            <h3 class="item__titulo con-icono icono-linkedin">LinkedIn</h3>
+            <p class="item__linea"><a href="https://linkedin.com/in/enrique-rios4">enrique-rios4</a></p>
+          </div>
+
+          <div class="item">
+            <h3 class="item__titulo con-icono icono-bellota">Github</h3>
+            <p class="item__linea"><a href="https://github.com/EnriqueRiosChyrnia">EnriqueRiosChyrnia</a></p>
+          </div>
+        </section>
+
+        <!-- FORMACIÓN ACADÉMICA -->
+        <section class="seccion">
+          <h2 class="seccion__titulo">Formación académica</h2>
+
+          <div class="item">
+            <h3 class="item__titulo">Universidad Nacional de Itapúa</h3>
+            <p class="item__linea">Ing. en Informática (En curso)</p>
+          </div>
+
+          <div class="item">
+            <header class="item__cabecera">
+              <h3 class="item__titulo">CTN y CEV</h3>
+              <p class="item__fecha">2016 - 2018</p>
+            </header>
+            <p class="item__linea">Técnico en Informática</p>
+          </div>
+        </section>
+
+        <!-- IDIOMAS -->
+        <section class="seccion">
+          <h2 class="seccion__titulo">Idiomas</h2>
+
+          <div class="item">
+            <h3 class="item__titulo">Español</h3>
+            <p class="item__linea">Nativo</p>
+          </div>
+
+          <div class="item">
+            <h3 class="item__titulo">Inglés</h3>
+            <p class="item__linea">Fluido en entornos laborales</p>
+          </div>
+        </section>
+
+      </div>
+    </aside>
+
+    <!-- ===== Columna principal (70 %) ===== -->
+    <main class="principal">
+
+      <!-- RESUMEN (bloque gris superior) -->
+      <section class="resumen" aria-label="Resumen profesional">
+        <p style="word-spacing:-0.8pt; margin-right:4.93pt">Estudiante avanzado de Ingeniería Informática con foco en backend, APIs REST e infraestructura cloud. Trabajo en Mas Que Bien Service como responsable técnico del backend y la infraestructura: arquitectura de microservicios, contratos OpenAPI, integraciones externas, reglas de negocio y despliegues en AWS. Fuera del trabajo construyo y opero mis propios sistemas: un SaaS multi-tenant en producción y una plataforma de analytics. Java, Spring Boot, PostgreSQL, Docker, Terraform y AWS. Inglés fluido en entornos laborales.</p>
+      </section>
+
+      <div class="principal__cuerpo">
+
+        <!-- PORTAFOLIO TÉCNICO -->
+        <section class="seccion">
+          <h2 class="seccion__titulo">PORTAFOLIO TÉCNICO</h2>
+
+          <div class="item">
+            <h3 class="item__titulo">Portfolio personal</h3>
+            <p class="item__linea"><a href="https://portfolio.fil-grama.com/">https://portfolio.fil-grama.com/</a></p>
+          </div>
+        </section>
+
+        <!-- EXPERIENCIA -->
+        <section class="seccion">
+          <h2 class="seccion__titulo">Experiencia</h2>
+
+          <!-- Experiencia: Mas Que Bien Service -->
+          <article class="item">
+            <header class="item__cabecera">
+              <h3 class="item__titulo">Mas Que Bien Service</h3>
+              <p class="item__fecha">Enero 2026 - Actualidad</p>
+            </header>
+            <p class="item__linea">Desarrollador Backend — Backend e Infraestructura Cloud</p>
+            <ul class="vinetas" role="list">
+              <li>• Responsable técnico del backend e infraestructura de una plataforma operativa con aplicaciones para usuarios, profesionales y equipo interno.</li>
+              <li style="word-spacing:-0.4pt">• Diseñé e implementé una arquitectura de microservicios en Java/Spring Boot, con base de datos por servicio (PostgreSQL), API Gateway como punto de entrada único y contratos OpenAPI como fuente de verdad.</li>
+              <li>• Desplegué la plataforma en AWS (ECS Fargate, S3, SQS, IAM) con infraestructura como código en Terraform y contenedores Docker.</li>
+              <li>• Implementé caché con Redis, procesamiento asíncrono con colas SQS y almacenamiento de archivos en S3; la búsqueda por cercanía se resuelve con consultas geoespaciales en PostgreSQL/PostGIS.</li>
+              <li style="word-spacing:-0.8pt">• Desarrollé reglas de negocio, validaciones server-side e integraciones con servicios externos (identidad, verificación documental y pagos) detrás de capas de abstracción.</li>
+              <li style="word-spacing:-0.8pt">• Construí las APIs del backoffice interno: revisión concurrente de documentos con colas y reserva temporal, control de acceso por roles y auditoría de cambios de configuración.</li>
+            </ul>
+          </article>
+
+          <!-- Experiencia: Ritz Carlton / Wintergreen Resort -->
+          <article class="item">
+            <header class="item__cabecera">
+              <h3 class="item__titulo">Ritz Carlton / Wintergreen Resort (USA)</h3>
+              <p class="item__fecha">2022 - 2024</p>
+            </header>
+            <p class="item__linea">Atención al Huésped / Mesero</p>
+            <p class="item__linea">Temporadas 2022-2023 y 2023-2024 en Colorado y Virginia.</p>
+            <ul class="vinetas-sangria">
+              <li style="word-spacing:-0.6pt">Experiencia laboral en entorno internacional, fortaleciendo inglés profesional, comunicación intercultural y adaptación a equipos exigentes.</li>
+            </ul>
+          </article>
+
+          <!-- Experiencia: Sistemas de Procesos Integrados SPI -->
+          <article class="item">
+            <header class="item__cabecera">
+              <h3 class="item__titulo">Sistemas de Procesos Integrados SPI</h3>
+              <p class="item__fecha">Junio 2022 - Diciembre 2022</p>
+            </header>
+            <p class="item__linea">Pasante de Desarrollo de Software</p>
+            <p class="item__linea">Paraguay</p>
+            <ul class="vinetas-sangria">
+              <li>Desarrollo y mantenimiento de módulos para sistema ERP con C# y .NET Framework.</li>
+              <li>Trabajo con PostgreSQL, Windows Forms y soporte a procesos operativos.</li>
+            </ul>
+          </article>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- ============================== HOJA 2 ============================== -->
+  <div class="hoja hoja--2">
+
+    <!-- HABILIDADES -->
+    <section class="seccion">
+      <h2 class="seccion__titulo">Habilidades</h2>
+
+      <div class="habilidades">
+        <div class="habilidad">
+          <h3 class="item__titulo con-icono icono-bellota-azul">Backend</h3>
+          <p class="habilidad__detalle">Java, Spring Boot, APIs REST, Microservicios, OpenAPI</p>
+        </div>
+
+        <div class="habilidad">
+          <h3 class="item__titulo con-icono icono-bellota-azul">Datos</h3>
+          <p class="habilidad__detalle">PostgreSQL, Redis, SQL, Modelado relacional, PostGIS</p>
+        </div>
+
+        <div class="habilidad">
+          <h3 class="item__titulo con-icono icono-bellota-azul">Cloud</h3>
+          <p class="habilidad__detalle">AWS, Docker, Terraform, CI/CD</p>
+        </div>
+
+        <div class="habilidad">
+          <h3 class="item__titulo con-icono icono-bellota-azul">Integraciones</h3>
+          <p class="habilidad__detalle">Webhooks, Almacenamiento de archivos, APIs externas, Autenticación, Roles</p>
+        </div>
+
+        <div class="habilidad">
+          <h3 class="item__titulo con-icono icono-bellota-azul">Frontend complementario</h3>
+          <p class="habilidad__detalle">TypeScript, React, JavaScript, CSS</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROYECTOS -->
+    <section class="seccion">
+      <h2 class="seccion__titulo">Proyectos</h2>
+
+      <!-- Proyecto: Ryguasu -->
+      <article class="item">
+        <header class="item__cabecera">
+          <h3 class="item__titulo"><a href="https://portfolio.fil-grama.com/ryguasu">Ryguasu — SaaS multi-tenant de inventario y punto de venta</a></h3>
+          <p class="item__fecha">2026 – Actualidad</p>
+        </header>
+        <div class="item__texto">
+          <p style="word-spacing:-0.55pt">Backend e infraestructura de un sistema de inventario, ventas y punto de venta para comercio minorista de Paraguay. En producción. El frontend y el diseño visual son de compañeros de equipo, sobre mis contratos de API.</p>
+          <ul class="vinetas" role="list">
+            <li style="word-spacing:-0.65pt">• Aislamiento entre negocios con PostgreSQL Row Level Security fail-closed: sin contexto de tenant, la base devuelve cero filas y nunca datos ajenos. Verificado con una suite adversarial que ataca todos los endpoints con identidad de otro negocio.</li>
+            <li style="word-spacing:-0.6pt">• Idempotencia y bloqueos probados con una carrera real de dos hilos contra PostgreSQL; punto de venta offline-first con outbox local y licencias firmadas por dispositivo.</li>
+            <li style="word-spacing:-0.2pt">• Backups cifrados con restore verificado sobre datos reales y dead man's switch: la ausencia de aviso es la alarma.</li>
+          </ul>
+          <p>Java 25 · Spring Boot · PostgreSQL · <a href="http://Fly.io">Fly.io</a> · Cloudflare R2 · GitHub Actions</p>
+        </div>
+      </article>
+
+      <!-- Proyecto: Fil-Grama -->
+      <article class="item">
+        <header class="item__cabecera">
+          <h3 class="item__titulo"><a href="https://portfolio.fil-grama.com/fil-grama-report">Fil-Grama — Analytics de redes sociales para agencias</a></h3>
+          <p class="item__fecha">2026 – Actualidad</p>
+        </header>
+        <div class="item__texto">
+          <p>Producto propio, de punta a punta: modelo de datos, backend, frontend, integraciones e infraestructura. Guarda día a día el historial de métricas que las APIs de las redes no conservan — lo que no se captura ese día se pierde.</p>
+          <ul class="vinetas" role="list">
+            <li style="word-spacing:-0.6pt; letter-spacing:-0.065pt">• Job diario que toma un snapshot por cuenta y registra también los fallos; sobre ese historial se arman los dashboards, la comparación entre cuentas y los reportes en PDF.</li>
+            <li style="word-spacing:-0.6pt; letter-spacing:-0.065pt">• Integraciones OAuth con TikTok y Meta Graph API, con rotación de refresh tokens y revocación de la familia completa ante reuso; tokens cifrados en reposo con AES-GCM.</li>
+            <li>• Tests de integración contra PostgreSQL real con Testcontainers; errores en formato RFC 7807 y tipos del frontend generados desde el contrato OpenAPI.</li>
+            <li style="word-spacing:-0.63pt">• Infraestructura propia: VPS en Vultr con Docker Compose detrás de Caddy, frontend en Cloudflare Pages y archivos en R2.</li>
+          </ul>
+          <p>Java · Spring Boot · React · TypeScript · PostgreSQL · Vultr · Cloudflare</p>
+        </div>
+      </article>
+
+      <!-- Proyecto: EmuRV -->
+      <article class="item">
+        <header class="item__cabecera">
+          <h3 class="item__titulo"><a href="https://github.com/EnriqueRiosChyrnia/EmuRV-TFG">EmuRV — Emulador RISC-V (Trabajo Final de Grado)</a></h3>
+          <p class="item__fecha">2026</p>
+        </header>
+        <div class="item__texto">
+          <p>Entorno educativo de programación en ensamblador RISC-V para macOS, pensado como reemplazo moderno de emu8086. Código público bajo GPL v2.</p>
+          <ul class="vinetas" role="list">
+            <li style="word-spacing:-0.1pt">• Ensamblador propio RV32IM con errores por línea y columna en español; ejecución completa o paso a paso sobre Unicorn Engine.</li>
+            <li>• Depurador con breakpoints en el margen, paneles de registros y memoria desacoplables en ventanas propias, pantalla gráfica y lecciones guiadas.</li>
+            <li>• Aplicación de escritorio con Tauri (Rust + TypeScript).</li>
+            <li>• Código: <a href="http://github.com/EnriqueRiosChyrnia/EmuRV-TFG">github.com/EnriqueRiosChyrnia/EmuRV-TFG</a></li>
+          </ul>
+        </div>
+      </article>
+    </section>
+
+  </div>
+
+</body>
+</html>

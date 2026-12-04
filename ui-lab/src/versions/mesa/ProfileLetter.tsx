@@ -76,7 +76,25 @@ export function ProfileLetter({
       <div className={paper ? 'pa-a-cards pa-a-cards--paper' : 'pa-a-cards'}>
         {PROFILE_CARDS.map((card, i) => {
           const certification = paper && card.id === 'learning'
-          const body = (
+          const body = certification ? (
+            <>
+              <div className="pc-credential">
+                <img src={awsBadge} alt="" width={600} height={600} loading="lazy" decoding="async" />
+                <div className="pc-credential-details">
+                  <p className="pc-credential-name" lang="en">AWS Certified Cloud Practitioner</p>
+                  <a className="go pc-credential-link" href={CREDENTIAL}>
+                    {t({ es: 'Ver credencial', en: 'View credential' })} <span aria-hidden="true">↗</span>
+                  </a>
+                </div>
+              </div>
+              <p className="pc-credential-next">
+                {t({
+                  es: 'Me preparo para Solutions Architect – Associate.',
+                  en: 'I’m preparing for Solutions Architect – Associate.',
+                })}
+              </p>
+            </>
+          ) : (
             <>
               <p>{nb(card.text[lang])}</p>
               {card.link && (
@@ -97,34 +115,11 @@ export function ProfileLetter({
               viewport={{ once: true, margin: '-60px' }}
               transition={{ type: 'spring', stiffness: 160, damping: 16, delay: 0.1 * i }}
             >
-              {certification ? (
-                <div className="pc-certificate" id="certificacion-aws">
-                  <h3><span>{t({ es: 'Certificación AWS', en: 'AWS certification' })}</span></h3>
-                  <div className="pc-credential">
-                    <img src={awsBadge} alt="" width={600} height={600} loading="lazy" decoding="async" />
-                    <div>
-                      <p className="pc-credential-name" lang="en">AWS Certified Cloud Practitioner</p>
-                      <a className="go pc-credential-link" href={CREDENTIAL}>
-                        {t({ es: 'Ver credencial', en: 'View credential' })} <span aria-hidden="true">↗</span>
-                      </a>
-                    </div>
-                  </div>
-                  <p className="pc-credential-next">
-                    {t({
-                      es: 'Ahora me estoy preparando para el examen AWS Solutions Architect – Associate.',
-                      en: 'I’m now preparing for the AWS Solutions Architect – Associate exam.',
-                    })}
-                  </p>
-                </div>
-              ) : (
-                <>
-                  {paper && <img className="pc-paper" src={PAPER} alt="" width={1440} height={1078} loading="lazy" decoding="async" />}
-                  {paper && <span className="pc-edge" aria-hidden="true" />}
-                  {cardDecor?.(i)}
-                  <h3><span>{card.title[lang]}</span></h3>
-                  {paper ? <div className="pc-copy">{body}</div> : body}
-                </>
-              )}
+              {paper && <img className="pc-paper" src={PAPER} alt="" width={1440} height={1078} loading="lazy" decoding="async" />}
+              {paper && <span className="pc-edge" aria-hidden="true" />}
+              {cardDecor?.(i)}
+              <h3><span>{certification ? t({ es: 'Certificación AWS', en: 'AWS certification' }) : card.title[lang]}</span></h3>
+              {paper ? <div className="pc-copy" id={certification ? 'certificacion-aws' : undefined}>{body}</div> : body}
             </motion.article>
           )
         })}

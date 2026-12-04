@@ -1,6 +1,23 @@
-# CV en HTML (edición 26 de julio de 2026)
+# CV en HTML
 
-Vista autónoma del CV: no comparte estilos ni scripts con el resto del portafolio.
+Vistas autónomas del CV: no comparten estilos ni scripts con el resto del portafolio.
+
+| Edición | Archivo | Diseño |
+|---|---|---|
+| 4 de diciembre de 2026 (vigente) | `cv/2026-12-04/index.html` | «Plano»: lámina técnica con el retrato a color como vista principal |
+| 26 de julio de 2026 (original) | `cv/index.html` | Réplica exacta del PDF de Reactive Resume |
+
+Las dos tienen el mismo contenido; cambian el diseño y la fecha de revisión. Cada una lleva sus propios assets, así que se puede editar o borrar una sin tocar la otra.
+
+## Edición del 4 de diciembre de 2026
+
+Todo está en un solo archivo: `cv/2026-12-04/index.html` (los estilos van en el `<style>` de la cabecera). Fuentes Archivo y Archivo Condensed en instancias estáticas (OFL) y el retrato en `cv/2026-12-04/assets/`.
+
+- La fecha de revisión aparece dos veces, en el rótulo de cada hoja: buscá `Revisión`.
+- Cada experiencia es una fila `<tr>` de la tabla `revisiones`; cada proyecto, un `<article class="proyecto">`. Para agregar uno, copiá uno completo.
+- Para exportar, mismo procedimiento que abajo («Guardar una copia en PDF»).
+
+## Edición original (26 de julio de 2026)
 
 ```
 cv/

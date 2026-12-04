@@ -70,6 +70,9 @@
 }
 .v6-dymo.red { background: #9b2a24; }
 .v6-dymo.lang { background: #23456f; }
+/* CV: cinta amarilla, la única que sale del home */
+.v6-dymo.cv { background: #e7c13f; color: #1f2520; text-shadow: none; }
+.v6-dymo.cv:hover { color: #1f2520; }
 .v6-dymo::before, .v6-dymo::after { content: ""; position: absolute; top: 0; bottom: 0; width: 5px; background: inherit; }
 .v6-dymo::before { left: -4px; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 40% 50%); }
 .v6-dymo::after { right: -4px; clip-path: polygon(0 0, 100% 0, 60% 50%, 100% 100%, 0 100%); }

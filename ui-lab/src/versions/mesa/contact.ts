@@ -1,5 +1,5 @@
 // «Contacto» del HOME 06. Textos aprobados por el dueño (2026-12-01), ES y EN.
-// Fuente: Descargas/Portafolio - Mesa/auditoria-contacto-mesa.md. Email y LinkedIn salen de content.ts.
+// Fuente: Descargas/Portafolio - Mesa/auditoria-contacto-mesa.md. Email, LinkedIn y CV salen de content.ts.
 
 import type { Lang } from '@/content'
 
@@ -12,6 +12,9 @@ export const CONTACT = {
     es: 'Si estás buscando a alguien para trabajar en backend o arquitectura en AWS, escribime.',
   } as L,
   linkedin: { en: 'View profile', es: 'Ver perfil' } as L,
+  cvTab: { en: 'CV', es: 'CV' } as L,
+  cv: { en: 'View CV (Spanish)', es: 'Ver CV' } as L,
+  cvAria: { en: 'View CV, in Spanish, with PDF export', es: 'Ver CV, con exportación a PDF' } as L,
   linkedinAria: { en: 'View LinkedIn profile', es: 'Ver perfil de LinkedIn' } as L,
   pass: { en: 'Contact pass', es: 'Pase · contacto' } as L,
   name: 'Enrique Emmanuel Rios Chyrnia',

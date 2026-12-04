@@ -5,7 +5,7 @@ import Folder from '@/components/Folder'
 import TearTicket from '@/components/TearTicket'
 import { NoiseTexture } from '@/components/ui/noise-texture'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
-import { EMAIL, LINKEDIN, type Project } from '@/content'
+import { CV, EMAIL, LINKEDIN, type Project } from '@/content'
 import { useLang } from '@/lib/i18n'
 import { SCREENS } from './screens'
 import { SystemMap } from './SystemMap'
@@ -177,6 +177,7 @@ export default function Mesa() {
             </a>
           ))}
         </nav>
+        <a className="v6-dymo cv" href={CV} aria-label={CONTACT.cvAria[lang]}>{CONTACT.cvTab[lang]}</a>
         <button
           type="button"
           className="v6-dymo lang"
@@ -277,6 +278,10 @@ export default function Mesa() {
                 <a href={LINKEDIN} target="_blank" rel="noopener" aria-label={CONTACT.linkedinAria[lang]}>
                   {CONTACT.linkedin[lang]} <ArrowUpRight size={14} aria-hidden="true" className="inline align-[-2px]" />
                 </a>
+              </li>
+              <li>
+                <span>CV</span>
+                <a href={CV} aria-label={CONTACT.cvAria[lang]}>{CONTACT.cv[lang]}</a>
               </li>
             </ul>
           </div>

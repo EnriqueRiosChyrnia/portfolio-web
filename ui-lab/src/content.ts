@@ -7,6 +7,8 @@ export type Lang = 'en' | 'es'
 export const SITE = 'https://portfolio.fil-grama.com/'
 export const EMAIL = 'www.enririos@gmail.com'
 export const LINKEDIN = 'https://www.linkedin.com/in/enrique-rios4/'
+// CV en HTML, sin fecha en la ruta (portfolio-web/cv/). Está en español.
+export const CV = SITE + 'cv/'
 export const LINKEDIN_LABEL = 'linkedin.com/in/enrique-rios4'
 /** Carpeta de imágenes relativa a la base de la compilación (laboratorio en '/', home publicado en './') */
 export const MEDIA = import.meta.env.BASE_URL + 'media/'

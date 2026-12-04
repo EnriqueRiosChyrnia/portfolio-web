@@ -1,0 +1,272 @@
+/* =====================================================================
+   CV · edición 26 de julio de 2026
+   Hoja de estilos autónoma: no comparte nada con el resto del portafolio.
+   Medidas en pt (1 pt = 1/72 in), calibradas contra el PDF original
+   (A4 = 595,28 × 841,89 pt).
+   ===================================================================== */
+
+/* ---------- Tipografía local (Inter 4.1, revisión 4.001, OFL) ---------- */
+@font-face {
+  font-family: "Inter CV";
+  src: url("assets/fonts/Inter-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "Inter CV";
+  src: url("assets/fonts/Inter-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: block;
+}
+
+/* ---------- Variables ---------- */
+:root {
+  --fondo: #F8F8F8;        /* fondo de las hojas y texto sobre azul */
+  --azul: #081028;         /* encabezado lateral, títulos y reglas */
+  --texto: #0B1120;        /* texto general */
+  --gris: #C8C9CE;         /* azul al 20 % sobre el fondo */
+
+  --cuerpo: 10.2pt;
+  --interlineado: 13.46pt;
+  --titulo-seccion: 13.5pt;
+  --interlineado-seccion: 20.25pt;
+  --nombre: 22.5pt;
+  --interlineado-nombre: 29.25pt;
+  --detalle: 8.925pt;
+  --interlineado-detalle: 11.78pt;
+
+  --margen: 18pt;          /* relleno horizontal de columnas y página 2 */
+  --hueco-linea: 1.5pt;    /* entre líneas de una misma cabecera */
+  --hueco-parrafo: 5.39pt; /* entre párrafos y viñetas */
+  --hueco-item: 12.01pt;   /* entre entradas de una sección */
+  --hueco-seccion: 14.6pt; /* entre secciones */
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  padding: 56px 0 48px;
+  background: #5b5f6b;
+  color: var(--texto);
+  font-family: "Inter CV", sans-serif;
+  font-size: var(--cuerpo);
+  line-height: var(--interlineado);
+  font-weight: 400;
+}
+
+h1, h2, h3, p, ul { margin: 0; padding: 0; }
+h1, h2, h3 { font-weight: 600; }
+ul { list-style: none; }
+img { display: block; }
+
+a { color: inherit; text-decoration: none; }
+a:hover { text-decoration: underline; }
+a:focus-visible { outline: 1.5px solid currentColor; outline-offset: 1px; }
+
+/* ---------- Botón «Exportar a PDF» (fuera de las hojas) ---------- */
+.herramientas {
+  position: fixed;
+  top: 12px;
+  right: 16px;
+  z-index: 10;
+}
+.boton-exportar {
+  font: 600 13px/1 "Inter CV", sans-serif;
+  color: var(--fondo);
+  background: var(--azul);
+  border: 1px solid rgba(248, 248, 248, .35);
+  border-radius: 6px;
+  padding: 9px 14px;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .25);
+}
+.boton-exportar:hover { background: #18213d; }
+.boton-exportar:focus-visible { outline: 2px solid var(--fondo); outline-offset: 2px; }
+
+/* ---------- Hojas A4 ---------- */
+.hoja {
+  width: 210mm;
+  min-height: 297mm;        /* crece si se agrega contenido: nada se recorta */
+  margin: 0 auto 32px;
+  background: var(--fondo);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, .35);
+}
+
+/* ---------- Bloques comunes ---------- */
+.seccion + .seccion { margin-top: var(--hueco-seccion); }
+
+.seccion__titulo {
+  font-size: var(--titulo-seccion);
+  line-height: var(--interlineado-seccion);
+  color: var(--azul);
+  padding-bottom: 0;
+  margin-bottom: 2.7pt;
+  break-after: avoid;
+}
+/* Regla de 1 pt. Chrome redondea bordes y fondos a píxeles enteros
+   (1 pt = 1,33 px → 1 px), así que se dibuja una franja de 2 px escalada
+   a 2/3: queda en 1,33 px = 1 pt exacto, también en el PDF. Va en el flujo
+   (sin position) para no alterar el orden de lectura del PDF. */
+.seccion__titulo::after {
+  content: "";
+  display: block;
+  height: 2px;
+  margin-top: 3.45pt;
+  margin-bottom: -0.6667px;   /* ocupa 1,33 px en el flujo, igual que la franja visible */
+  background: var(--azul);
+  transform: scaleY(0.6667);
+  transform-origin: left top;
+}
+
+/* Paginación si se agrega contenido: los bloques cortos no se parten y las
+   cabeceras quedan con su primera línea; las entradas largas pueden seguir
+   en la página siguiente. */
+.lateral .item, .habilidad, li { break-inside: avoid; }
+.item__cabecera, .seccion__titulo { break-after: avoid; }
+p, li { orphans: 2; widows: 2; }
+.item + .item { margin-top: var(--hueco-item); }
+.item > * + * { margin-top: var(--hueco-linea); }
+
+.item__titulo { font-size: var(--cuerpo); line-height: var(--interlineado); }
+
+/* Fila título | fecha */
+.item__cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8pt;
+}
+.item__fecha { flex: none; white-space: nowrap; }
+
+/* En la barra lateral la fecha va debajo del título, sin hueco */
+.lateral .item__cabecera { display: block; }
+
+/* Texto de proyectos: párrafos y viñetas separados */
+.item__texto > * + * { margin-top: var(--hueco-parrafo); }
+
+/* Viñetas escritas en el texto: las continuaciones vuelven al margen */
+.vinetas > li + li { margin-top: var(--hueco-parrafo); }
+
+/* Viñetas con sangría (Ritz Carlton y SPI): las continuaciones se alinean
+   con el    texto que sigue al marcador. */
+.item > .vinetas-sangria { margin-top: var(--hueco-parrafo); }
+.vinetas-sangria {
+  list-style: "•" outside;
+  margin-left: 10.07pt;
+}
+.vinetas-sangria > li { padding-left: 1.39pt; }
+.vinetas-sangria > li + li { margin-top: var(--hueco-parrafo); }
+
+/* Iconos: cuadro del ancho hasta el texto y la altura de una línea */
+.con-icono { display: flex; align-items: flex-start; }
+.con-icono::before {
+  content: "";
+  flex: none;
+  width: 11.53pt;
+  height: var(--interlineado);
+  background: no-repeat 0 0 / 100% 100%;
+}
+.icono-sobre::before      { width: 10.87pt; background-image: url("assets/iconos/sobre.svg"); }
+.icono-telefono::before   { width: 10.87pt; background-image: url("assets/iconos/telefono.svg"); }
+.icono-ubicacion::before  { width: 10.87pt; background-image: url("assets/iconos/ubicacion.svg"); }
+.icono-linkedin::before   { background-image: url("assets/iconos/linkedin.svg"); }
+.icono-bellota::before    { background-image: url("assets/iconos/bellota.svg"); }
+.icono-bellota-azul::before { background-image: url("assets/iconos/bellota-azul.svg"); }
+
+/* =====================================================================
+   HOJA 1 · lateral 30 % | principal 70 %
+   ===================================================================== */
+.hoja--1 {
+  display: grid;
+  grid-template-columns: 30% 70%;
+}
+
+/* ---------- Lateral ---------- */
+.lateral {
+  background: var(--gris);
+  display: flex;
+  flex-direction: column;
+}
+
+.identidad {
+  background: var(--azul);
+  color: var(--fondo);
+  padding: 16pt var(--margen) 15.56pt;
+}
+
+.retrato {
+  width: 145pt;
+  height: 145pt;
+  max-width: none;
+  border-radius: 10pt;
+  object-fit: cover;
+}
+
+.nombre {
+  margin-top: 5.55pt;
+  font-size: var(--nombre);
+  line-height: var(--interlineado-nombre);
+}
+
+.cargo { margin-top: 4.645pt; }
+
+.contacto { margin-top: 6.45pt; }
+.contacto li + li { margin-top: 3pt; }
+.contacto a { display: block; flex: 1; }
+
+.lateral__cuerpo { padding: 14.05pt var(--margen) 24pt; }
+
+/* ---------- Principal ---------- */
+.principal { display: flex; flex-direction: column; min-width: 0; }
+
+.resumen {
+  background: var(--gris);
+  padding: 16.05pt var(--margen) 15.96pt;
+}
+
+.principal__cuerpo { padding: 14.05pt var(--margen) 24pt; }
+
+/* =====================================================================
+   HOJA 2 · ancho completo
+   ===================================================================== */
+.hoja--2 { padding: 14.05pt var(--margen) 24pt; }
+
+.habilidades {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 4pt;
+  row-gap: 12.2pt;
+}
+.habilidad__detalle {
+  margin-top: 3.07pt;
+  font-size: var(--detalle);
+  line-height: var(--interlineado-detalle);
+}
+
+/* =====================================================================
+   Impresión
+   ===================================================================== */
+@page {
+  size: A4 portrait;
+  margin: 0;
+}
+
+@media print {
+  html, body { background: var(--fondo); }
+  body { padding: 0; }
+  .herramientas { display: none; }
+  .hoja { margin: 0; box-shadow: none; }
+  .hoja--1 { break-after: page; }
+  a, a:hover { color: inherit; text-decoration: none; }
+}

@@ -1,0 +1,63 @@
+# EmuRV · exploración local de rediseño
+
+Abrir [index.html](index.html) desde el navegador. El comparador contiene cuatro vistas previas vivas y enlaces a los mockups completos. Todos los recursos se resuelven localmente desde el repositorio. Para una demo embebida más cómoda, usar una ventana de escritorio. En cada propuesta se puede abrir la demo por separado, ampliar capturas y recorrer una traza didáctica.
+
+## Investigación del portafolio
+
+- Rama `dev`, estado inicial limpio, commit `06e4152`. El home publicado se monta desde `app/home-BL5MlR87.js` y `app/home-BO4ZTUV6.css`. Se revisó además `experiment/ui-lab:ui-lab/src/versions/mesa/mesa.css` sin cambiar de rama, y los componentes del laboratorio que precedieron al home. La mesa usa verde `#2e4a3c`, papel `#f7f2e5`, tinta `#1f2520`, retícula, Fraunces, IBM Plex Mono, rotulación y notas físicas. Las fichas de proyectos permiten ampliar capturas.
+- `CLAUDE.md` describe el sistema anterior de papel continuo. `emurv.html` aún lo conserva, con su imagotipo, acento púrpura y un caso técnico bilingüe de nueve secciones. La dirección elegida en la revisión de marca del 12/11/2026, A/Paso, está documentada en `handoff/emurv-marca-20261112/criterio-visual.md`. Se mantiene la marca seleccionada.
+- Se leyeron las instrucciones de la sesión, `../AGENTS.md`, la memoria de preferencias en `../archivo-portafolio/preferencias-componentes-portfolio.md` y `handoff/VOZ.md`. Se revisaron las skills de Product Design (index, ideate, audit), canvas-design, imagegen y humanizer. La exploración se implementó como cuatro HTML, conforme al formato solicitado, sin esperar una selección previa.
+- No apareció un MCP de shadcn, Magic UI, React Bits, Figma ni de búsqueda de imágenes en el catálogo de herramientas. Canva ofrecía búsqueda en diseños propios, no un buscador público de assets. La investigación visual se realizó mediante búsqueda web y de imágenes, y la generación con ImageGen. No se subieron archivos a conectores ni se incorporaron componentes de terceros.
+
+## Referencias visuales consultadas
+
+- [IBM System/360 Assembler Language Coding Sample Programs, Centre for Computing History](https://www.computinghistory.org.uk/det/8964/ibm-system-360-assembler-language-coding-sample-programs). Manual didáctico de 1967 con portada verde y tipografía sobria. Inspiración para la sección de laboratorio y documentación.
+- [Control Data 6600 Computer System Reference Manual](https://www.computinghistory.org.uk/det/16010/Control-Data-6600-Computer-System-Reference-Manual/). Portada de 1963, economía de recursos y una jerarquía de títulos precisa.
+- [Colección de cintas perforadas del CWI](https://www.cwi.nl/en/about/history/punched-tape-at-cwi/). Relación material entre papel y programación, vinculada al papel continuo del caso original.
+- [Computer Books and Manuals, Columbia University](https://www.cc.columbia.edu/cu/computinghistory/books/). Referencia de formatos históricos de documentación y enseñanza de programación.
+
+Las imágenes de archivo sirvieron como referencia de composición, tipografía y encuadre. Se usaron imágenes propias de EmuRV e ImageGen en las páginas, evitando tomar fotografías de terceros sin comprobar su licencia.
+
+## Investigación del proyecto
+
+La fuente técnica principal fue `~/Documents/UNI/Tesis/EmuRV-TFG`, rama `main`, commit `8170bd6`. Se identificaron además dos ramas exploratorias independientes en `EmuRV-pipeline` y `EmuRV-laboratorio`. La información presentada corresponde al alcance del caso actual y de la rama principal.
+
+| Tema | Fuentes locales revisadas |
+|---|---|
+| Propósito, funciones, plataformas, ejemplos y lecciones | `README.md`, `ejemplos/`, `lecciones/` |
+| Máquina, puente y ensamblado | `src-tauri/src/core/machine.rs`, `assembler.rs`, `src-tauri/src/commands.rs`, `docs/ARQUITECTURA.md` |
+| Interfaz, editor, dispositivos y depuración | `src/`, `src/paneles/`, `src-tauri/src/core/`, `emurv-cli/` |
+| Verificación ISA y diferencias | `docs/RESULTADOS-RISCV-TESTS.md`, `docs/RESULTADOS-RISCOF.md` |
+| Rendimiento | `docs/RESULTADOS-BENCHMARK.md`, `docs/evidencia/rt4-benchmark.csv` |
+| Recuento histórico de pruebas y estado | `emurv.html`, secciones 06 y 09 |
+
+Los resultados de las suites y benchmark se atribuyen a julio de 2026; las cifras incluyen explícitamente exclusiones y diferencias. El texto describe el ensamblador propio y la integración de Unicorn, no atribuye a Enrique la implementación del motor CPU de terceros. Se mantiene la mención del uso de asistencia de IA y el estado académico del caso publicado. No se incorporaron funcionalidades de las ramas experimentales.
+
+El diagrama es una representación lógica simplificada a partir del código: CodeMirror y Tauri envían comandos, un ensamblador Rust genera bytes y `source_map`, `Machine` usa Unicorn en un hilo dedicado y se comunica con los dispositivos y herramientas. El CLI comparte el núcleo. Los tres pasos de la traza ilustrativa corresponden a instrucciones RV32I y sus encodings; la demo embebida es la versión JavaScript publicada con tres ejemplos predefinidos.
+
+## Procedencia de activos
+
+- `assets/hero-emurv.webp`, `lecciones.webp`, `pantalla-grafica.webp`, `panel-memoria.webp`, `registros-flotante.webp`, `tema-retro-kawaii.webp`, `registros-ventana-aparte.webp` y `ejemplos.webp` provienen de `EmuRV-TFG/docs/capturas/`, PNG originales del repositorio convertidos a WebP (calidad 92), conservando dimensiones y contenido.
+- Capturas adicionales (`media/v6/emurv-principal.jpg`, `assets/emurv/tema-retro-crt.jpg`), marca (`recursos/emurv/marca/`), demo (`assets/emurv/emurv-demo.html`), texturas y tipografías de `app/` y `cv/assets/` son recursos ya versionados del portafolio. Cada mockup tiene una composición propia y comparte los recursos relevantes.
+- `assets/mesa-generada.webp` procede de ImageGen integrado, convertido a WebP (calidad 90). Es una escena de material físico para montar una captura real, no una reconstrucción de la interfaz. Prompt utilizado:
+
+> Photorealistic editorial material photograph, landscape wide 3:2. A perfectly overhead flat-lay of an engineer's analog work desk, deep muted forest green self-healing cutting mat with fine worn grid, a single large blank warm ivory cotton paper sheet centered slightly right, a small brushed-metal binder clip and a few faint pencil marks outside the sheet margins, underlying partial pale violet graph paper and a narrow strip of continuous perforated printer paper. Soft daylight from upper left, tactile fibers, subtle realistic shadows. Sophisticated handmade editorial portfolio, restrained, quiet, clean. The blank paper is for placing an authentic screenshot and live HTML separately. No lettering, no numbers, no logo, no computers, no fake technical diagrams, no people. Emphasize actual physical materials, not a stylized illustration.
+
+## Cuatro direcciones
+
+1. **Mesa de trabajo**. Continuidad literal del home, composición asimétrica de papeles y captura montada. Lectura de proyecto antes de arquitectura. Recomendación para coherencia de marca.
+2. **Manual de laboratorio**. Libro técnico de encuadernación avena con índice visible y láminas. Mayor capacidad de consulta, con densidad controlada. Favorece el carácter académico.
+3. **Plano de la máquina**. Arquitectura lógica en una retícula azul tinta con módulos y una traza de instrucciones. Presenta el flujo técnico desde la portada. Favorece entrevistas de backend y sistemas.
+4. **Exhibición digital**. Presentación de la aplicación y el juego como piezas de galería, con demo inmediata, capturas grandes y superficies de papel para el detalle. Favorece roles full stack y producto.
+
+El comparador explica fortalezas y límites de cada propuesta. Esta ronda es una exploración de diseño en español; una implementación elegida deberá integrar los diccionarios ES/EN del caso publicado. Las páginas son responsivas y usan recursos locales, no hay dependencia de fuentes remotas.
+
+## Verificaciones realizadas el 17/12/2026
+
+**EmuRV (rama principal, `8170bd6`).** Compilé `emurv-cli` desde el código fuente con `cargo build --locked --offline --bin emurv-cli --manifest-path emurv-cli/Cargo.toml`. Ejecuté los ejemplos originales Hola mundo, Fibonacci, suma interactiva (3 + 5 = 8), flotantes (promedio de 7,5 / 8,5 / 9,0 = 8,333333), RV64 y multiarchivo. El CLI también desensambló el fragmento RV32I usado en la traza de los cuatro mockups y confirmó las tres palabras máquina.
+
+La compilación de pruebas actual con `CARGO_TARGET_DIR` compartido con el CLI completó las seis suites del harness `rt2_riscv_tests`, las dos pruebas de `tec5_eco` y las dos de `tec5_tetris_rt` sin fallos. Los cuatro casos excluidos de RT-2 conservan su alcance documentado. No se repitieron las mediciones históricas de rendimiento ni el ensayo RISCOF/Sail en esta ronda. La apertura de la app nativa vía automatización de escritorio quedó bloqueada por la expiración de esa sesión, por lo que las imágenes nativas utilizadas proceden de las capturas originales del proyecto. El nuevo `assets/demo-sprites.webp` sí es una captura de la demo web ejecutada localmente en Chromium el 17/12/2026 (programa `17-sprites.asm`, código de salida 0), convertida a WebP calidad 93. La demo web también ejecutó Hola mundo y suma interactiva, confirmando el resultado 8 tras introducir 3 y 5.
+
+**Prototipos.** Verifiqué el comparador y los cuatro HTML con Chromium/Playwright en ventanas de 1440, 1024, 768, 390 y 320 px mediante un servidor HTTP local, además de la apertura directa `file://` a 1440 px. Comprobaciones de carga de fuentes e imágenes, desbordamiento horizontal, anchors, consola del navegador, ampliación de capturas con Escape, recorrido/reinicio de la traza, expansión de detalles, carga y cierre de la demo donde el ancho lo permite y cambio de los cinco temas en Exhibición digital. Revisé visualmente las portadas de escritorio y móvil y el gráfico de rendimiento logarítmico de Plano de la máquina, basado en `docs/RESULTADOS-BENCHMARK.md`. Las evaluaciones de diseño, UX y reclutamiento del comparador se pueden desplegar en cada propuesta.
+
+La auditoría automática axe-core de las cinco páginas a 1440 y 390 px terminó sin infracciones detectadas en las reglas WCAG 2.0/2.1 A y AA ejecutadas sobre los mockups. Se comprobó además el foco y desplazamiento por teclado de las tablas en móvil. Esta revisión automatizada no sustituye una evaluación completa de accesibilidad con usuarios.

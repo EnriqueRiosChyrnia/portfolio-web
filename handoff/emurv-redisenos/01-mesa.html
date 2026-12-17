@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>EmuRV · Mesa de trabajo</title>
+    <link rel="stylesheet" href="base.css" />
+    <link rel="stylesheet" href="direcciones.css" />
+    <script src="interaccion.js" defer></script>
+  </head>
+  <body class="mesa">
+    <a class="skip" href="#proyecto">Saltar al proyecto</a>
+    <header class="top">
+      <a href="index.html" class="back">← Comparar propuestas</a
+      ><a href="../../index.html" class="portfolio"
+        >Enrique Chyrnia · Portafolio</a
+      ><span class="direction">Mesa de trabajo</span>
+    </header>
+    <main class="page">
+      <section class="hero mesa-hero" id="proyecto">
+        <div class="mesa-copy">
+          <img
+            class="brand"
+            src="../../recursos/emurv/marca/emurv-imagotipo-horizontal.svg"
+            alt="EmuRV"
+          />
+          <p class="meta">Trabajo final de grado · FIUNI</p>
+          <h1>Ensamblador,<br />paso a paso.</h1>
+          <p class="lede">
+            Un entorno educativo RISC-V para escribir programas, ejecutarlos y
+            entender qué sucede dentro de la máquina.
+          </p>
+          <a class="primary" href="#demo">Probar EmuRV ↗</a>
+        </div>
+        <div
+          class="mesa-art"
+          aria-label="Captura montada sobre hojas de trabajo"
+        >
+          <div class="mounted">
+            <figure class="shot">
+              <a
+                class="zoom"
+                href="../../media/v6/emurv-principal.jpg"
+                aria-label="Ampliar: Interfaz educativa de EmuRV con editor y registros"
+                ><img
+                  src="../../media/v6/emurv-principal.jpg"
+                  alt="Interfaz educativa de EmuRV con editor y registros"
+                  loading="lazy"
+              /></a>
+              <figcaption>
+                EmuRV · entorno de escritorio <span aria-hidden="true">↗</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+        <div class="mesa-facts">
+          <dl class="facts">
+            <div>
+              <dt>ISA</dt>
+              <dd>RV32IMAFDC <small>· RV64IM</small></dd>
+            </div>
+            <div>
+              <dt>Motor</dt>
+              <dd>Rust / Unicorn</dd>
+            </div>
+            <div>
+              <dt>Contexto</dt>
+              <dd>TFG · FIUNI</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+      <div class="paperstrip">
+        <nav class="chapnav" aria-label="Secciones">
+          <a href="#proyecto">Proyecto</a><a href="#motor">Arquitectura</a
+          ><a href="#aula">Experiencia</a><a href="#pruebas">Validación</a
+          ><a href="#demo">Demo</a>
+        </nav>
+      </div>
+      <section class="chapter origin" id="origen">
+        <h2>De la materia al emulador</h2>
+        <div class="split">
+          <p>
+            Desarrollé EmuRV para aprender ensamblador RISC-V desde el editor
+            hasta los cambios en los registros y la memoria. Surgió en la
+            materia Microprocesadores, donde trabajábamos con emu8086.
+          </p>
+          <p>
+            Implementé el ensamblador, los dispositivos emulados, la integración
+            con Unicorn, la aplicación de escritorio y sus herramientas de
+            verificación. Usé asistencia de IA y revisé los cambios antes de
+            integrarlos.
+          </p>
+        </div>
+      </section>
+      <section id="motor" class="chapter">
+        <header class="chapterhead">
+          <p class="meta">Arquitectura de escritorio</p>
+          <h2>Del código fuente a la máquina</h2>
+        </header>
+        <div
+          class="architect"
+          role="group"
+          aria-label="Arquitectura lógica de EmuRV"
+        >
+          <div class="archlane">
+            <div class="archnode">
+              <small>INTERFAZ · TS</small><strong>CodeMirror 6</strong
+              ><span>Fuente .asm y breakpoints</span>
+            </div>
+            <b class="arrow" aria-hidden="true">→</b>
+            <div class="archnode">
+              <small>PUENTE IPC</small><strong>Tauri 2</strong
+              ><span>assemble · run_program · step</span>
+            </div>
+            <b class="arrow" aria-hidden="true">→</b>
+            <div class="archnode active">
+              <small>RUST · CORE</small><strong>Ensamblador propio</strong
+              ><span>Bytes + source_map</span>
+            </div>
+          </div>
+          <div class="mapback">
+            <span>↖ eventos emu://detenido, registros, consola</span
+            ><span>↓ run / step</span><span>↙ bytes + source_map</span>
+          </div>
+          <div class="archlane lower">
+            <div class="archnode">
+              <small>ENTRADA / SALIDA</small
+              ><strong>Consola y dispositivos</strong
+              ><span>Syscalls · MMIO</span>
+            </div>
+            <b class="arrow" aria-hidden="true">↔</b>
+            <div class="archnode active">
+              <small>HILO DE EMULACIÓN</small><strong>Machine + Unicorn</strong
+              ><span>PC, registros y memoria</span>
+            </div>
+            <b class="arrow" aria-hidden="true">↔</b>
+            <div class="archnode">
+              <small>HERRAMIENTAS</small><strong>ELF / CLI / GDB</strong
+              ><span>CLI comparte el core · GDB remoto</span>
+            </div>
+          </div>
+        </div>
+        <div class="split notes">
+          <div>
+            <h3>Ensamblar en dos pasadas</h3>
+            <p>
+              El ensamblador resuelve etiquetas, directivas y
+              pseudoinstrucciones, y genera las secciones y el mapa de origen.
+              Los diagnósticos se muestran en español con línea y columna.
+            </p>
+          </div>
+          <div>
+            <h3>Ejecutar sin congelar la interfaz</h3>
+            <p>
+              La emulación corre en un hilo Rust. Los tramos adaptativos
+              permiten consultar la orden de detención y atender otras
+              operaciones sin esperar a que termine el programa.
+            </p>
+          </div>
+        </div>
+        <div class="trace" data-trace>
+          <div class="trace-code">
+            <p class="meta">Fragmento didáctico · RV32I</p>
+            <ol>
+              <li data-instruction="0">
+                <code>addi t0, zero, 5</code><small>00400000 · 00500293</small>
+              </li>
+              <li data-instruction="1">
+                <code>addi t0, t0, 3</code><small>00400004 · 00328293</small>
+              </li>
+              <li data-instruction="2">
+                <code>add t1, t0, t0</code><small>00400008 · 00528333</small>
+              </li>
+            </ol>
+          </div>
+          <div class="trace-state">
+            <p class="meta">Estado ilustrativo después del paso</p>
+            <dl>
+              <div>
+                <dt>pc</dt>
+                <dd data-pc>0x00400000</dd>
+              </div>
+              <div>
+                <dt>t0 / x5</dt>
+                <dd data-t0>0</dd>
+              </div>
+              <div>
+                <dt>t1 / x6</dt>
+                <dd data-t1>0</dd>
+              </div>
+            </dl>
+            <div class="trace-actions">
+              <button type="button" class="primary" data-step>Paso →</button
+              ><button type="button" data-reset>Reiniciar</button>
+            </div>
+            <p class="trace-note" aria-live="polite" data-explanation>
+              El PC señala la primera instrucción.
+            </p>
+          </div>
+        </div>
+        <p class="caption">
+          Traza explicativa de tres instrucciones. Verifiqué las palabras
+          máquina con el desensamblador de EmuRV. El <code>source_map</code> de
+          EmuRV vincula las direcciones con las líneas para mantener el editor y
+          el PC sincronizados.
+        </p>
+      </section>
+      <section id="aula" class="chapter">
+        <header class="chapterhead">
+          <p class="meta">Diseño de la experiencia</p>
+          <h2>Aprender viendo el estado de la máquina</h2>
+        </header>
+        <div class="split feature">
+          <div>
+            <figure class="shot">
+              <a
+                class="zoom"
+                href="assets/lecciones.webp"
+                aria-label="Ampliar: Modal de lecciones de EmuRV"
+                ><img
+                  src="assets/lecciones.webp"
+                  alt="Modal de lecciones de EmuRV"
+                  loading="lazy"
+              /></a>
+              <figcaption>
+                Lección 02 · aritmética y lógica
+                <span aria-hidden="true">↗</span>
+              </figcaption>
+            </figure>
+          </div>
+          <div>
+            <h3>Un recorrido de 10 lecciones</h3>
+            <p>
+              Desde registros y aritmética hasta funciones, memoria mapeada y
+              traps. Cada lección tiene objetivos, código comentado y
+              ejercicios. El estudiante puede avanzar por instrucciones y
+              observar qué cambió.
+            </p>
+            <p>
+              La interfaz prioriza registros y revela memoria, breakpoints
+              condicionales y watchpoints a medida que se necesitan. Hay 15
+              ejemplos comentados, desde Hola mundo hasta Tetris.
+            </p>
+          </div>
+        </div>
+        <div class="gallery">
+          <figure class="shot">
+            <a
+              class="zoom"
+              href="assets/panel-memoria.webp"
+              aria-label="Ampliar: Panel de memoria con búsqueda"
+              ><img
+                src="assets/panel-memoria.webp"
+                alt="Panel de memoria con búsqueda"
+                loading="lazy"
+            /></a>
+            <figcaption>
+              Memoria · búsqueda y regiones <span aria-hidden="true">↗</span>
+            </figcaption>
+          </figure>
+          <figure class="shot">
+            <a
+              class="zoom"
+              href="assets/registros-flotante.webp"
+              aria-label="Ampliar: Registros de coma flotante"
+              ><img
+                src="assets/registros-flotante.webp"
+                alt="Registros de coma flotante"
+                loading="lazy"
+            /></a>
+            <figcaption>
+              Registros F32/F64 <span aria-hidden="true">↗</span>
+            </figcaption>
+          </figure>
+          <figure class="shot">
+            <a
+              class="zoom"
+              href="assets/registros-ventana-aparte.webp"
+              aria-label="Ampliar: Panel desacoplado"
+              ><img
+                src="assets/registros-ventana-aparte.webp"
+                alt="Panel desacoplado"
+                loading="lazy"
+            /></a>
+            <figcaption>
+              Ventanas desacoplables <span aria-hidden="true">↗</span>
+            </figcaption>
+          </figure>
+          <figure class="shot">
+            <a
+              class="zoom"
+              href="assets/ejemplos.webp"
+              aria-label="Ampliar: catálogo de ejemplos"
+              ><img
+                src="assets/ejemplos.webp"
+                alt="Catálogo de programas de ejemplo de EmuRV"
+                loading="lazy"
+            /></a>
+            <figcaption>
+              Catálogo de ejemplos <span aria-hidden="true">↗</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+      <section id="dispositivos" class="chapter">
+        <header class="chapterhead">
+          <p class="meta">Dispositivos emulados</p>
+          <h2>Un programa que responde al teclado</h2>
+        </header>
+        <div class="split feature">
+          <div>
+            <h3>Tetris, en ensamblador</h3>
+            <p>
+              Porté el juego de la materia a RV32IM. El programa dibuja bloques
+              en un framebuffer de 320 × 240, consulta el teclado por polling y
+              usa el reloj para la gravedad. También implementé un dispositivo
+              de sonido por MMIO.
+            </p>
+            <dl class="memory">
+              <div>
+                <dt>0x00400000</dt>
+                <dd>.text</dd>
+              </div>
+              <div>
+                <dt>0x10010000</dt>
+                <dd>.data</dd>
+              </div>
+              <div>
+                <dt>0x90000000</dt>
+                <dd>Framebuffer</dd>
+              </div>
+              <div>
+                <dt>0xFFFF0000</dt>
+                <dd>Teclado</dd>
+              </div>
+            </dl>
+            <p class="caption">
+              El teclado tiene una cola de 64 entradas. Las interrupciones
+              externas de hardware quedan fuera del alcance implementado.
+            </p>
+          </div>
+          <figure class="shot">
+            <a
+              class="zoom"
+              href="assets/pantalla-grafica.webp"
+              aria-label="Ampliar: Tetris en la ventana gráfica de EmuRV"
+              ><img
+                src="assets/pantalla-grafica.webp"
+                alt="Tetris en la ventana gráfica de EmuRV"
+                loading="lazy"
+            /></a>
+            <figcaption>
+              Pantalla gráfica desacoplada · captura original
+              <span aria-hidden="true">↗</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+      <section id="pruebas" class="chapter">
+        <header class="chapterhead">
+          <p class="meta">Evidencia técnica · julio de 2026</p>
+          <h2>Resultados que puedo explicar</h2>
+        </header>
+        <div class="proofgrid">
+          <article>
+            <strong>78<span>/82</span></strong>
+            <h3>riscv-tests</h3>
+            <p>
+              78 pruebas ejecutables aprobadas, 4 excluidas y 0 fallos dentro
+              del subconjunto ejecutado.
+            </p>
+          </article>
+          <article>
+            <strong>72<span>/74</span></strong>
+            <h3>RISCOF / Sail</h3>
+            <p>
+              72 firmas idénticas. Dos diferencias se explican por las políticas
+              de memoria y depuración.
+            </p>
+          </article>
+          <article>
+            <strong>440</strong>
+            <h3>Pruebas automatizadas</h3>
+            <p>
+              Recuento documentado del núcleo Rust, CLI y frontend en el caso
+              publicado.
+            </p>
+          </article>
+        </div>
+        <details>
+          <summary>Alcance de las exclusiones</summary>
+          <p>
+            La política W^X impide ejecutar datos o modificar instrucciones. El
+            tratamiento de <code>ebreak</code> para depuración explica otra
+            diferencia. Una limitación de Unicorn con
+            <code>fmin/fmax</code> afecta dos pruebas de coma flotante. La
+            verificación de encodings también usa GNU <code>as</code>.
+          </p>
+        </details>
+        <h3>Rendimiento · cuatro kernels RV32IM</h3>
+        <div
+          class="bench"
+          role="region"
+          aria-label="Tabla de rendimiento desplazable"
+          tabindex="0"
+        >
+          <table>
+            <caption>
+              Mediana de cinco repeticiones, 22/07/2026 · M instrucciones/s
+            </caption>
+            <thead>
+              <tr>
+                <th>Kernel</th>
+                <th>EmuRV</th>
+                <th>QEMU</th>
+                <th>Spike</th>
+                <th>RARS</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th>Aritmética</th>
+                <td>718,4</td>
+                <td>3.289,5</td>
+                <td>881,8</td>
+                <td>6,0</td>
+              </tr>
+              <tr>
+                <th>Memoria</th>
+                <td>257,1</td>
+                <td>4.342,1</td>
+                <td>992,0</td>
+                <td>5,6</td>
+              </tr>
+              <tr>
+                <th>Llamadas</th>
+                <td>299,4</td>
+                <td>1.090,5</td>
+                <td>982,1</td>
+                <td>5,8</td>
+              </tr>
+              <tr>
+                <th>Mixto</th>
+                <td>160,2</td>
+                <td>4.805,8</td>
+                <td>992,0</td>
+                <td>5,7</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="caption">
+          Apple M4 Pro, macOS. EmuRV aprovecha el JIT de Unicorn. RARS es un
+          intérprete Java. La comparación usa los mismos algoritmos y resultados
+          numéricos, con arranque JVM descontado. Resultados históricos del TFG,
+          no mediciones nuevas.
+        </p>
+        <details>
+          <summary>Estado y límites del proyecto</summary>
+          <p>
+            Prototipo de TFG. La plataforma de desarrollo probada es macOS en
+            Apple Silicon. Linux y Windows requieren validación en el entorno
+            final. El estudio de usabilidad con estudiantes figura pendiente en
+            el caso publicado.
+          </p>
+        </details>
+      </section>
+      <section id="demo" class="chapter">
+        <header class="chapterhead">
+          <p class="meta">Demostración interactiva</p>
+          <h2>Probá una sesión de ensamblado</h2>
+        </header>
+        <div class="demo-shell">
+          <div>
+            <p>
+              Elegí uno de los tres programas de la demo. Pulsá
+              <b>Ensamblar</b> y luego <b>Paso</b>, o ejecutá el programa
+              completo.
+            </p>
+            <p class="caption">
+              La demo web usa un intérprete JavaScript limitado a tres ejemplos
+              y editor de solo lectura. La aplicación de escritorio utiliza
+              Unicorn y admite programas propios. Para la demo, se recomienda
+              una ventana de 1000 px o más.
+            </p>
+            <a
+              class="primary"
+              href="../../assets/emurv/emurv-demo.html"
+              target="_blank"
+              rel="noopener"
+              >Abrir demo a pantalla completa ↗</a
+            >
+          </div>
+          <button
+            type="button"
+            class="demo-load"
+            aria-controls="demo-target"
+            data-demo="../../assets/emurv/emurv-demo.html"
+          >
+            Cargar demo aquí <span>↓</span>
+          </button>
+          <div class="demo-target" id="demo-target"></div>
+        </div>
+      </section>
+    </main>
+    <footer class="foot">
+      <a href="index.html">← Volver al comparador</a
+      ><a href="../../emurv.html">Caso de estudio original ↗</a
+      ><a href="#proyecto">↑ Inicio del proyecto</a>
+    </footer>
+    <dialog class="lightbox" aria-label="Captura ampliada">
+      <button type="button" class="close" aria-label="Cerrar captura">
+        Cerrar ×</button
+      ><img alt="" hidden />
+    </dialog>
+  </body>
+</html>

@@ -107,12 +107,7 @@
             <div class="note-actions">
               <a class="primary book-primary" href="#indice"
                 >Abrir el libro <span aria-hidden="true">→</span></a
-              ><a
-                href="../../assets/emurv/emurv-demo.html"
-                target="_blank"
-                rel="noopener"
-                >Probar demo ↗</a
-              >
+              ><a href="#cierre">Probar demo →</a>
             </div>
           </article>
           <p class="desk-caption">
@@ -1023,35 +1018,32 @@ $ emurv-cli disasm traza.asm
                   <div class="page-content">
                     <p class="chapter-kicker">Capítulo VI</p>
                     <h2 tabindex="-1">Probá el entorno</h2>
-                    <figure class="shot book-figure">
-                      <a
-                        class="zoom"
-                        href="assets/demo-sprites.webp"
-                        aria-label="Ampliar: Demo web original ejecutando Sprites"
-                        ><img
-                          src="assets/demo-sprites.webp"
-                          alt="Demo web original ejecutando Sprites"
-                          loading="lazy"
-                          width="1440"
-                          height="900"
-                      /></a>
-                      <figcaption>
-                        Fig. 8. Demo web, programa Sprites ejecutado localmente.
-                        <span aria-hidden="true">↗</span>
-                      </figcaption>
-                    </figure>
+                    <div class="book-demo" data-book-demo>
+                      <div class="book-demo-toolbar">
+                        <span>EmuRV · Demo web</span
+                        ><button
+                          type="button"
+                          data-demo-maximize
+                          aria-label="Maximizar el emulador"
+                        >
+                          ⛶ Maximizar
+                        </button>
+                      </div>
+                      <div class="book-demo-viewport" data-demo-viewport>
+                        <iframe
+                          data-demo-frame
+                          data-src="../../assets/emurv/emurv-demo.html"
+                          title="EmuRV: demo web interactiva"
+                          width="1100"
+                          height="780"
+                        ></iframe>
+                      </div>
+                    </div>
                     <p>
-                      La demo del portafolio reproduce tres ejemplos. Podés
-                      ensamblar el código, ejecutarlo paso a paso, inspeccionar
-                      registros, probar la suma interactiva y dibujar un sprite.
+                      Ensamblá y ejecutá los tres ejemplos, inspeccioná los
+                      registros o probá la suma interactiva. Maximizá el
+                      emulador para usarlo a tamaño real.
                     </p>
-                    <a
-                      class="primary book-primary"
-                      href="../../assets/emurv/emurv-demo.html"
-                      target="_blank"
-                      rel="noopener"
-                      >Abrir demo web ↗</a
-                    >
                     <p class="page-note">
                       La versión web utiliza un intérprete JavaScript con editor
                       de solo lectura. La aplicación de escritorio ejecuta

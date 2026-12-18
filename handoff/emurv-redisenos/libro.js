@@ -1,4 +1,8 @@
 const cover = document.querySelector("[data-cover]");
+const demoPanel = document.querySelector("[data-book-demo]");
+const demoViewport = document.querySelector("[data-demo-viewport]");
+const demoFrame = document.querySelector("[data-demo-frame]");
+const demoMaximize = document.querySelector("[data-demo-maximize]");
 const reader = document.querySelector("[data-reader]");
 const book = document.querySelector("[data-book]");
 const viewport = document.querySelector("[data-book-viewport]");
@@ -42,6 +46,15 @@ function clonePage(spread, side) {
   page
     .querySelectorAll("[id]")
     .forEach((element) => element.removeAttribute("id"));
+  // A printed preview is used during the turn; never clone a live emulator.
+  const frame = page.querySelector("[data-demo-frame]");
+  if (frame) {
+    const preview = document.createElement("img");
+    preview.src = "assets/demo-sprites.webp";
+    preview.alt = "";
+    preview.className = "demo-print-preview";
+    frame.replaceWith(preview);
+  }
   page.inert = true;
   return page;
 }
@@ -118,6 +131,7 @@ function showBook(focusHeading = false) {
   const oldIndex = current;
   if (index === current && (index !== -1 || !cover.hidden)) return;
   current = index;
+  if (id !== "cierre" && isDemoMaximized()) closeDemo();
   if (index === -1) {
     clearTurn();
     cover.hidden = false;
@@ -133,6 +147,9 @@ function showBook(focusHeading = false) {
   if (oldIndex >= 0 && oldIndex !== index)
     animatePage(spreads[oldIndex], spreads[index], index > oldIndex);
   for (const spread of spreads) spread.hidden = spread.id !== id;
+  if (id === "cierre" && !demoFrame.hasAttribute("src")) {
+    demoFrame.src = demoFrame.dataset.src;
+  }
   for (const link of links) {
     if (link.dataset.chapterLink === id)
       link.setAttribute("aria-current", "page");
@@ -167,7 +184,7 @@ window.addEventListener("keydown", (event) => {
     event.shiftKey
   )
     return;
-  if (document.querySelector("dialog[open]")) return;
+  if (isDemoMaximized() || document.querySelector("dialog[open]")) return;
   if (
     event.target instanceof Element &&
     event.target.closest('a,button,input,textarea,select,[tabindex="0"]')
@@ -182,6 +199,65 @@ window.addEventListener("keydown", (event) => {
     window.location.hash = previous.hash;
   }
 });
+function isDemoPopoverOpen() {
+  return (
+    typeof demoPanel.showPopover === "function" &&
+    demoPanel.matches(":popover-open")
+  );
+}
+
+function isDemoMaximized() {
+  return (
+    document.fullscreenElement === demoPanel ||
+    isDemoPopoverOpen()
+  );
+}
+
+function updateDemoButton() {
+  const maximized = isDemoMaximized();
+  demoMaximize.textContent = maximized ? "↙ Volver al libro" : "⛶ Maximizar";
+  demoMaximize.setAttribute(
+    "aria-label",
+    maximized ? "Restaurar el emulador al libro" : "Maximizar el emulador",
+  );
+}
+
+async function closeDemo() {
+  if (document.fullscreenElement === demoPanel) await document.exitFullscreen();
+  else if (isDemoPopoverOpen()) demoPanel.hidePopover();
+  demoPanel.removeAttribute("popover");
+  updateDemoButton();
+}
+
+demoMaximize.addEventListener("click", async () => {
+  if (isDemoMaximized()) {
+    await closeDemo();
+    return;
+  }
+  try {
+    await demoPanel.requestFullscreen();
+  } catch {
+    // A top-layer preview preserves the iframe even if fullscreen is denied.
+    if (typeof demoPanel.showPopover === "function") {
+      demoPanel.setAttribute("popover", "manual");
+      demoPanel.showPopover();
+    } else window.open(demoFrame.dataset.src, "_blank", "noopener");
+  }
+  updateDemoButton();
+});
+document.addEventListener("fullscreenchange", updateDemoButton);
+demoPanel.addEventListener("toggle", updateDemoButton);
+new ResizeObserver(() => {
+  if (demoViewport.clientWidth > 0)
+    demoViewport.style.setProperty(
+      "--demo-scale",
+      demoViewport.clientWidth / 1100,
+    );
+}).observe(demoViewport);
+window.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && isDemoPopoverOpen()) closeDemo();
+});
+
 showBook();
 document.fonts.ready.then(fitBook);
 let resizeFrame;

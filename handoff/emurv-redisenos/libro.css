@@ -352,9 +352,9 @@
   box-shadow:
     0 3px 0 #0c251b,
     0 6px 0 #0a2119,
-    3px 9px 8px #071b12b8,
-    15px 25px 29px -8px #081b14b3,
-    22px 35px 55px -12px #091e15ad,
+    0 0 12px 3px #fff1c75c,
+    0 0 36px 14px #f6e5ae42,
+    0 0 72px 26px #f3edc326,
     inset 0 1px 0 #bec4a769,
     inset 1px 0 1px #a7ba9259;
 }

@@ -26,28 +26,53 @@ const labels = [
 ];
 let current = -1;
 let turnTimeout;
+let turnUnderlay;
 
 function clearTurn() {
   window.clearTimeout(turnTimeout);
   turningPage.hidden = true;
   turningPage.className = "page-turn";
   turningPage.replaceChildren();
+  turnUnderlay?.remove();
+  turnUnderlay = null;
 }
 
-function animatePage(oldSpread, forward) {
-  clearTurn();
-  if (!desktop.matches || reducedMotion.matches || !oldSpread) return;
-  const leaf = oldSpread
-    .querySelector(forward ? ".recto" : ".verso")
-    .cloneNode(true);
-  leaf
+function clonePage(spread, side) {
+  const page = spread.querySelector(side).cloneNode(true);
+  page
     .querySelectorAll("[id]")
     .forEach((element) => element.removeAttribute("id"));
-  leaf.inert = true;
-  turningPage.append(leaf);
+  page.inert = true;
+  return page;
+}
+
+function animatePage(oldSpread, newSpread, forward) {
+  clearTurn();
+  if (!desktop.matches || reducedMotion.matches || !oldSpread) return;
+  const movingSide = forward ? ".recto" : ".verso";
+  const landingSide = forward ? ".verso" : ".recto";
+
+  // The facing page stays in place until the turning leaf lands on it.
+  turnUnderlay = document.createElement("div");
+  turnUnderlay.className = `turn-underlay ${forward ? "underlay-left" : "underlay-right"}`;
+  turnUnderlay.setAttribute("aria-hidden", "true");
+  turnUnderlay.inert = true;
+  turnUnderlay.append(clonePage(oldSpread, landingSide));
+  turningPage.before(turnUnderlay);
+
+  const front = document.createElement("div");
+  front.className = "turn-face turn-front";
+  front.append(clonePage(oldSpread, movingSide));
+  const back = document.createElement("div");
+  back.className = "turn-face turn-back";
+  back.append(clonePage(newSpread, landingSide));
+  turningPage.append(front, back);
   turningPage.hidden = false;
-  turningPage.classList.add(forward ? "turn-forward" : "turn-backward");
-  turnTimeout = window.setTimeout(clearTurn, 520);
+  turningPage.classList.add(
+    "leaf-turn",
+    forward ? "turn-forward" : "turn-backward",
+  );
+  turnTimeout = window.setTimeout(clearTurn, 820);
 }
 
 function animateCover() {
@@ -106,7 +131,7 @@ function showBook(focusHeading = false) {
   cover.hidden = true;
   reader.hidden = false;
   if (oldIndex >= 0 && oldIndex !== index)
-    animatePage(spreads[oldIndex], index > oldIndex);
+    animatePage(spreads[oldIndex], spreads[index], index > oldIndex);
   for (const spread of spreads) spread.hidden = spread.id !== id;
   for (const link of links) {
     if (link.dataset.chapterLink === id)
@@ -161,6 +186,7 @@ showBook();
 document.fonts.ready.then(fitBook);
 let resizeFrame;
 window.addEventListener("resize", () => {
+  clearTurn();
   window.cancelAnimationFrame(resizeFrame);
   resizeFrame = window.requestAnimationFrame(fitBook);
 });

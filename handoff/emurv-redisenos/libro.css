@@ -1358,3 +1358,122 @@
 .turn-cover .cover-print {
   inset: 12% 13% 12%;
 }
+
+/* A moving leaf has a printed front and back. The facing page remains visible
+   beneath it until the sheet lands. The light follows the bend of the paper. */
+.turn-underlay {
+  position: absolute;
+  inset: 0 50% 0 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 3;
+}
+.turn-underlay.underlay-right {
+  inset: 0 0 0 50%;
+}
+.turn-underlay .book-page {
+  height: 100%;
+  min-height: 100%;
+}
+.turn-underlay::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 20%, #33271950 100%);
+  transform-origin: right center;
+  animation: leaf-cast-shadow 780ms ease-in-out both;
+}
+.underlay-right::after {
+  background: linear-gradient(270deg, transparent 20%, #33271950 100%);
+  transform-origin: left center;
+}
+.page-turn.leaf-turn {
+  overflow: visible;
+  background: transparent;
+  box-shadow: none;
+  backface-visibility: visible;
+  transform-style: preserve-3d;
+  animation-duration: 780ms;
+  animation-timing-function: cubic-bezier(0.38, 0.04, 0.28, 1);
+}
+.turn-face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  backface-visibility: hidden;
+  background: #f5ebd2 url("assets/libro/papel-marfil.webp") center/720px;
+  box-shadow: 2px 2px 0 #a590685c;
+  animation: leaf-flex 780ms ease-in-out both;
+}
+.turn-face .book-page {
+  height: 100%;
+  min-height: 100%;
+}
+.turn-face.turn-back {
+  transform: rotateY(180deg);
+}
+.turn-face::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    #37281b35,
+    transparent 28%,
+    #fff5d95e 67%,
+    #6651354d 100%
+  );
+  pointer-events: none;
+  animation: leaf-shading 780ms ease-in-out both;
+}
+.turn-backward .turn-face::after {
+  background: linear-gradient(
+    270deg,
+    #37281b35,
+    transparent 28%,
+    #fff5d95e 67%,
+    #6651354d 100%
+  );
+}
+.turn-backward .turn-face {
+  animation-name: leaf-flex-reverse;
+}
+@keyframes leaf-flex {
+  0%,
+  100% {
+    border-radius: 3px;
+  }
+  45% {
+    border-radius: 3px 32px 23px 3px;
+  }
+}
+@keyframes leaf-flex-reverse {
+  0%,
+  100% {
+    border-radius: 3px;
+  }
+  45% {
+    border-radius: 32px 3px 3px 23px;
+  }
+}
+@keyframes leaf-shading {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  40%,
+  65% {
+    opacity: 1;
+  }
+}
+@keyframes leaf-cast-shadow {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scaleX(0.15);
+  }
+  55% {
+    opacity: 0.8;
+    transform: scaleX(1);
+  }
+}

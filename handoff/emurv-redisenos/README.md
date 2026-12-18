@@ -103,3 +103,7 @@ En la comprobación inicial a 1440 × 900, los ocho pliegos ocuparon una altura 
 ### Ajuste de contraste de la encuadernación abierta
 
 Se profundizó el tono de la tela de la contratapa, se hicieron visibles los cantos marfil y las líneas del bloque de hojas y se reforzaron la sombra de contacto y la sombra proyectada hacia abajo y a la derecha. La retícula y la cubierta cerrada conservan el tratamiento original. El ajuste se verificó en los cinco tamaños anteriores. A 1440 × 900, los ocho pliegos mantienen una altura visual uniforme de 687 px y la navegación completa entra en la ventana.
+
+### Giro de hoja a doble cara
+
+La animación de lectura muestra el anverso de la hoja saliente y el reverso de la siguiente, conserva la página enfrentada hasta que la hoja se posa, y añade flexión visual de las esquinas, variación de luz y sombra proyectada. Se comprobaron el avance, retroceso, navegación rápida y movimiento reducido en Chromium, incluyendo la limpieza de las capas transitorias al terminar el giro.

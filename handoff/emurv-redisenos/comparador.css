@@ -182,3 +182,42 @@
     padding-top: 12px;
   }
 }
+
+.followup-book {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  color: #f4edda;
+  background: #213f30;
+  border: 1px solid #809477;
+  margin-top: 20px;
+  padding: 20px 24px;
+  box-shadow: 0 5px 12px #13271b66;
+}
+.followup-book h2 {
+  font-size: clamp(25px, 3vw, 36px);
+  margin: 0 0 7px;
+}
+.followup-book .meta {
+  color: #cdd9c6;
+  margin: 0 0 5px;
+}
+.followup-book p:last-child {
+  margin: 0;
+  font-size: 0.9rem;
+}
+.followup-book .primary {
+  flex-shrink: 0;
+  color: #2c422f;
+  background: #f0dfad;
+  border-color: #ddd39e;
+}
+@media (max-width: 760px) {
+  .followup-book {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 17px;
+    gap: 12px;
+  }
+}

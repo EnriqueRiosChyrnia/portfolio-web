@@ -1,6 +1,6 @@
 # EmuRV · exploración local de rediseño
 
-Abrir [index.html](index.html) desde el navegador. El comparador contiene cuatro vistas previas vivas y enlaces a los mockups completos. Todos los recursos se resuelven localmente desde el repositorio. Para una demo embebida más cómoda, usar una ventana de escritorio. En cada propuesta se puede abrir la demo por separado, ampliar capturas y recorrer una traza didáctica.
+Abrir [index.html](index.html) desde el navegador. El comparador contiene cuatro vistas previas vivas y enlaces a los mockups completos, además del acceso a la exploración posterior del libro de tesis. Todos los recursos se resuelven localmente desde el repositorio. Para una demo embebida más cómoda, usar una ventana de escritorio. En cada propuesta se puede abrir la demo por separado, ampliar capturas y recorrer una traza didáctica.
 
 ## Investigación del portafolio
 
@@ -61,3 +61,41 @@ La compilación de pruebas actual con `CARGO_TARGET_DIR` compartido con el CLI c
 **Prototipos.** Verifiqué el comparador y los cuatro HTML con Chromium/Playwright en ventanas de 1440, 1024, 768, 390 y 320 px mediante un servidor HTTP local, además de la apertura directa `file://` a 1440 px. Comprobaciones de carga de fuentes e imágenes, desbordamiento horizontal, anchors, consola del navegador, ampliación de capturas con Escape, recorrido/reinicio de la traza, expansión de detalles, carga y cierre de la demo donde el ancho lo permite y cambio de los cinco temas en Exhibición digital. Revisé visualmente las portadas de escritorio y móvil y el gráfico de rendimiento logarítmico de Plano de la máquina, basado en `docs/RESULTADOS-BENCHMARK.md`. Las evaluaciones de diseño, UX y reclutamiento del comparador se pueden desplegar en cada propuesta.
 
 La auditoría automática axe-core de las cinco páginas a 1440 y 390 px terminó sin infracciones detectadas en las reglas WCAG 2.0/2.1 A y AA ejecutadas sobre los mockups. Se comprobó además el foco y desplazamiento por teclado de las tablas en móvil. Esta revisión automatizada no sustituye una evaluación completa de accesibilidad con usuarios.
+
+## Exploración posterior · Libro de tesis (18/12/2026)
+
+[Abrir el libro](05-libro-tesis.html). El concepto conserva la mesa y la escala de la carpeta de Chambito. El objeto principal es un volumen encuadernado en tela verde profunda, con el título real del proyecto de TFG, una portada dorada y una cinta marcadora. La ficha de presentación utiliza el papel marfil y el clip de la carpeta existente. Al abrirlo, aparecen dobles páginas, folios, un lomo visible, índice navegable y transiciones de tapa y hoja. En una ventana de escritorio amplia se mide la página más alta y se mantiene la misma altura en todos los capítulos, con ajuste proporcional dentro de la pantalla. En resoluciones estrechas las páginas se apilan. Se respetan las preferencias de movimiento reducido.
+
+El título de la portada se obtuvo de `~/Documents/UNI/Tesis/propuesta/PROYECTO-TFG-EmuRV-v1.md`. El orden de la lectura se basa en los seis capítulos reales de `~/Documents/UNI/Tesis/partes/`, incluyendo dos dobles páginas de la solución implementada. La guía de formato FIUNI de febrero de 2022 disponible en `docs-universidad-HISTORICO/normativa/guia-tfg-fiuni-2022.md` indicaba tapa dura azul oscuro para Ingeniería Informática. El verde es una decisión artística de esta edición de portafolio, acorde con la idea solicitada; los folios son los de la edición web. Se conserva el estado de la evaluación académica documentado (evaluación con estudiantes pendiente según el caso publicado). La propuesta no es la memoria definitiva para impresión.
+
+### Referencias y recursos de la encuadernación
+
+- [Helix Binders — encuadernación de tesis](https://www.helixbinders.co.uk/gallery/thesis-binding/566/). Tapa dura verde, títulos en oro y textura de tela.
+- [Swindon Book Binders — Dissertation and Thesis Binding](https://swindonbookbinders.com/dissertation-and-thesis-binding.html). Proporciones de volumen académico y acabado de letras doradas.
+- [Bohemio Bookbindery — Dissertation Binding](https://www.bohemiobookbindery.com/dissertations.html). Buckram de biblioteca y lomo de volumen académico.
+- Se revisaron los estilos y componentes `CarpetaPantalla.tsx`, `carpeta.css`, `carpeta-acabados.css` y `carpeta-pantalla.css` de la rama `experiment/ui-lab`, así como la carpeta publicada de Chambito renderizada localmente a 1440 × 900. Se reutilizaron la retícula de la mesa y el sistema tipográfico, `app/nota-clip-acero-1tu5j8Ma.webp`, `app/nota-papel-marfil-BFinPiy1.webp`, el papel de algodón y el papel de dibujo de la carpeta, la marca seleccionada de EmuRV y las capturas originales ya incorporadas al portafolio.
+- Se consultó el MCP de Canva con las búsquedas `EmuRV` y `tesis` en diseños del usuario, sin encontrar un activo pertinente. Se consultó también el directorio de plugins para búsqueda de componentes y assets; shadcn no estaba disponible entre los resultados y los conectores gráficos adicionales no estaban instalados. Las referencias de encuadernación se localizaron mediante búsqueda web de imágenes. El prototipo utiliza recursos originales del portafolio e ImageGen, sin copiar fotografías de terceros.
+
+### Activos nuevos de ImageGen integrado
+
+Los tres archivos de `assets/libro/` son generaciones originales convertidas a WebP calidad 92; se preservó el canal alfa de la tapa. El texto académico y el contenido de las páginas se componen en HTML/CSS, por lo que permanecen legibles y seleccionables.
+
+| Archivo | Dimensión y propósito | Generación original |
+|---|---|---|
+| `tapa-tesis.webp` | 1024 × 1536, transparencia, volumen cerrado con lomo, canto de páginas y cinta | `exec-d663ddc4-e82f-432a-9d4f-d64bf224a0a2.png` |
+| `tela-buckram.webp` | 1254 × 1254, tejido verde para el cuerpo de la encuadernación y apertura | `exec-5fad0ebd-5a88-484f-ba23-c718b77f3180.png` |
+| `papel-marfil.webp` | 1254 × 1254, papel de la lectura y transición de hojas | `exec-b3a68a4e-2dc6-4587-8ab5-1c8b4a3a4d04.png` |
+
+Prompts utilizados (ImageGen):
+
+**Tapa.** Use case: product-mockup. Asset: isolated blank physical thesis volume for a real interactive HTML portfolio. Portrait 2:3 image, photorealistic top-down studio photograph of a single substantial academic thesis hardback, A4 portrait proportions, rich deep forest green (dark library buckram #20483d, almost black at the edges) cloth binding, very fine visible woven crosshatch texture, subtle shallow hinge crease at the left near the spine, crisp squared hard corners with minute rounded worn cloth. Thick ivory page block faintly visible below front cover along bottom and right edge, a short narrow burgundy satin ribbon bookmark protrudes from bottom close to spine. Orthographic straight overhead, face is flat and nearly perfectly rectangular, no perspective distortion, straight vertical edges, book occupies 92% of canvas width and height with a little transparent space surrounding it, include soft natural contact shadow only if it works on transparency. Subdued daylight from upper left. The whole front cover is uniformly BLANK and dark forest green, no lettering, no seal, no logo, no ornament or gold lines, no accessories, no table, entire physical book visible as a cutout with true transparent background. Fine academic library binding, authentic physical material, sophisticated and tactile.
+
+**Tela.** Use case: photorealistic-natural. Asset: seamless material texture for a realistic university thesis hardcover in a website. Square 1024x1024 macro photograph, flat uniform dark deep forest green bookbinding buckram / linen cloth, subtle fine tight weave of intersecting threads, matte with a restrained light-catching surface and fine fiber relief. Color target #214438, plush enough to evoke a traditional dissertation cover; fine texture visible without high contrast or noise. Edge-to-edge material sample, neutral even diffuse overhead light, no vignette, no objects, no edges, no seams, no text, no logo, no scratches, no folds. Tileable-looking texture, straight orthographic view. It should feel like a high quality hardcover book.
+
+**Papel.** Use case: photorealistic-natural. Asset: realistic ivory paper texture for interior of a thesis volume. Square 1024x1024 full-bleed macro photograph of very finely textured cream archival uncoated book paper, extremely subtle even paper fibers, warm ivory #f6f0de, almost smooth with delicate matte grain, subtle imperfections from manufacturing, legible background for genuine printed text. Soft even diffuse overhead light, minimal tone variation, no vignette. No writing, no ruled lines, no edges, no creases, no objects, no grain clumps. High-end paper-making material sample. Seamlessly tileable-looking.
+
+### Comprobación de la propuesta del libro
+
+Se verificaron la portada y los ocho pliegos en Chromium/Playwright a 1440, 1024, 810, 390 y 320 px, incluyendo apertura, navegación de capítulos, retorno a portada, traza RV32I, ampliación de capturas, historial y navegación por teclado. Se comprobó la apertura directa mediante `file://`, la animación y la carga local de imágenes. Axe-core no detectó infracciones en las reglas WCAG 2.0/2.1 A y AA ejecutadas sobre los nueve estados visibles a 1440 y 390 px. Los datos técnicos, las capturas de aplicación, los encodings y las comprobaciones de ejecución proceden de la ronda del 17/12/2026 descrita en este mismo documento. Se añadieron al comparador una entrada al libro y un enlace de retorno a las cuatro propuestas anteriores.
+
+En la última comprobación a 1440 × 900, los ocho pliegos ocuparon una altura visual uniforme de 675 px y el documento completo entró en los 900 px de ventana. Las cinco resoluciones terminaron sin desbordamiento horizontal ni errores de carga de imágenes.

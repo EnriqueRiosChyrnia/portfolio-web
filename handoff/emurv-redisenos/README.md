@@ -98,4 +98,8 @@ Prompts utilizados (ImageGen):
 
 Se verificaron la portada y los ocho pliegos en Chromium/Playwright a 1440, 1024, 810, 390 y 320 px, incluyendo apertura, navegación de capítulos, retorno a portada, traza RV32I, ampliación de capturas, historial y navegación por teclado. Se comprobó la apertura directa mediante `file://`, la animación y la carga local de imágenes. Axe-core no detectó infracciones en las reglas WCAG 2.0/2.1 A y AA ejecutadas sobre los nueve estados visibles a 1440 y 390 px. Los datos técnicos, las capturas de aplicación, los encodings y las comprobaciones de ejecución proceden de la ronda del 17/12/2026 descrita en este mismo documento. Se añadieron al comparador una entrada al libro y un enlace de retorno a las cuatro propuestas anteriores.
 
-En la última comprobación a 1440 × 900, los ocho pliegos ocuparon una altura visual uniforme de 675 px y el documento completo entró en los 900 px de ventana. Las cinco resoluciones terminaron sin desbordamiento horizontal ni errores de carga de imágenes.
+En la comprobación inicial a 1440 × 900, los ocho pliegos ocuparon una altura visual uniforme de 675 px y el documento completo entró en los 900 px de ventana. Las cinco resoluciones terminaron sin desbordamiento horizontal ni errores de carga de imágenes.
+
+### Ajuste de contraste de la encuadernación abierta
+
+Se profundizó el tono de la tela de la contratapa, se hicieron visibles los cantos marfil y las líneas del bloque de hojas y se reforzaron la sombra de contacto y la sombra proyectada hacia abajo y a la derecha. La retícula y la cubierta cerrada conservan el tratamiento original. El ajuste se verificó en los cinco tamaños anteriores. A 1440 × 900, los ocho pliegos mantienen una altura visual uniforme de 687 px y la navegación completa entra en la ventana.

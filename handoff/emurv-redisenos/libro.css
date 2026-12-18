@@ -344,36 +344,54 @@
   position: relative;
   isolation: isolate;
   border-radius: 7px;
-  padding: 12px 14px 18px;
-  background: var(--cloth) url("assets/libro/tela-buckram.webp") center/400px;
-  border: 1px solid #122b1d;
+  padding: 16px 20px 24px;
+  background:
+    linear-gradient(135deg, rgba(7, 20, 16, 0.4), rgba(6, 18, 15, 0.67)),
+    var(--cloth) url("assets/libro/tela-buckram.webp") center/400px;
+  border: 1px solid #091e17;
   box-shadow:
-    0 2px 0 #10241a,
-    0 5px 0 #132f22,
-    0 15px 14px #0d1f164f,
-    0 32px 48px -10px #0b1d13a0,
-    inset 0 1px 1px #8bba9266;
+    0 3px 0 #0c251b,
+    0 6px 0 #0a2119,
+    3px 9px 8px #071b12b8,
+    15px 25px 29px -8px #081b14b3,
+    22px 35px 55px -12px #091e15ad,
+    inset 0 1px 0 #bec4a769,
+    inset 1px 0 1px #a7ba9259;
 }
 .bound-book::before {
   content: "";
   position: absolute;
-  inset: 9px 10px 12px;
+  inset: 9px 12px 10px;
   border-radius: 3px;
   z-index: -1;
-  background: repeating-linear-gradient(
-    0deg,
-    #beab86 0 1px,
-    #e2d4b3 1px 3px,
-    #d1c09b 3px 4px
-  );
-  box-shadow: 0 2px 1px #171e13a0;
+  /* Canto del bloque: líneas de las hojas y la sombra del papel sobre la tapa. */
+  background:
+    linear-gradient(
+      90deg,
+      #8e74412b,
+      transparent 9%,
+      transparent 91%,
+      #78572a3b
+    ),
+    repeating-linear-gradient(
+      0deg,
+      #b4a079 0 1px,
+      #e6d7b8 1px 2.5px,
+      #c9b790 2.5px 3.5px
+    );
+  border: 1px solid #a38d65;
+  box-shadow:
+    0 3px 2px #0e211ac9,
+    inset 0 1px 0 #f2e5cc;
 }
 .book-pages {
   position: relative;
   isolation: isolate;
   perspective: 1800px;
   border-radius: 3px;
-  box-shadow: 0 4px 3px #14221a70;
+  box-shadow:
+    0 2px 0 #af9870,
+    0 4px 3px #58452869;
 }
 .book-pages::after {
   content: "";
@@ -1091,7 +1109,10 @@
     gap: 7px;
   }
   .bound-book {
-    padding: 8px 9px 12px;
+    padding: 12px 13px 18px;
+  }
+  .bound-book::before {
+    inset: 6px 7px 8px;
   }
   .book-pages::after {
     display: none;
@@ -1264,6 +1285,11 @@
 /* En escritorio, la altura de la página se toma de la hoja más extensa y se conserva al hojear. */
 .book-viewport {
   position: relative;
+}
+@media (min-width: 1100px) and (min-height: 740px) {
+  .book-desk:has(.reader:not([hidden])) {
+    padding-bottom: 18px;
+  }
 }
 .bound-book {
   transform: scale(var(--book-scale, 1));

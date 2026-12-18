@@ -77,7 +77,11 @@ function fitBook() {
   book.style.setProperty("--uniform-page-height", `${pageHeight + 8}px`);
   const bookHeight = book.offsetHeight;
   const top = viewport.getBoundingClientRect().top + window.scrollY;
-  const available = window.innerHeight - top - footer.offsetHeight - 55;
+  const bottomSpacing =
+    parseFloat(getComputedStyle(footer).marginTop) +
+    parseFloat(getComputedStyle(reader.parentElement).paddingBottom);
+  const available =
+    window.innerHeight - top - footer.offsetHeight - bottomSpacing;
   const scale = Math.min(1, Math.max(0.88, available / bookHeight));
   book.style.setProperty("--book-scale", scale.toFixed(4));
   viewport.style.height = `${Math.ceil(bookHeight * scale)}px`;

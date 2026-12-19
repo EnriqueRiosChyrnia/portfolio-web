@@ -82,7 +82,7 @@ def main():
     d = ImageDraw.Draw(poster)
     d.text((72, 54), "EMURV / ENSAMBLADOR RISC-V", font=font(18, mono=True), fill=INK)
     d.line((72, 100, 1528, 100), fill=INK, width=2)
-    html = (ROOT.parents[1] / "emurv.html").read_text()
+    html = (ROOT.parents[1] / "emurv-tecnico.html").read_text()
     current = re.search(r'<svg class="wm".*?</svg>', html, re.S).group()
     current = current.replace('<svg class="wm"', '<svg xmlns="http://www.w3.org/2000/svg"')
     place(poster, current, (60, 166, 510, 170))

@@ -1,5 +1,5 @@
 /*
- * Diccionario EN/ES de emurv.html.
+ * Diccionario EN/ES de emurv-tecnico.html.
  * El HTML se escribe en inglés (fallback); acá vive la versión española.
  * Toda clave usada en el HTML tiene que existir acá y viceversa.
  */
@@ -34,6 +34,7 @@ window.SiteI18n.dict = {
     es: 'EC · ENRIQUE CHYRNIA <i>/ EMURV.PRT</i>'
   },
   "topbar.home": { en: "← Home", es: "← Inicio" },
+  "topbar.book": { en: "← Book", es: "← Libro" },
   "nav.demo": { en: "Demo", es: "Demo" },
   "nav.maquina": { en: "The machine", es: "La máquina" },
   "nav.ensamblador": { en: "Assembler", es: "Ensamblador" },
@@ -60,7 +61,6 @@ window.SiteI18n.dict = {
   },
   "hero.rolP": {"en": "I built the Rust core, assembler, emulated devices, CLI, GDB stub, frontend and test suites. I used AI assistance, recorded the technical decisions and reviewed changes before integrating them. Undergraduate thesis at FIUNI, Ingeniería Informática.", "es": "Desarrollé el núcleo en Rust, el ensamblador, los dispositivos emulados, el CLI, el servidor GDB, el frontend y las suites de pruebas. Usé asistencia de IA, registré las decisiones técnicas y revisé los cambios antes de integrarlos. Trabajo final de grado de Ingeniería Informática en la FIUNI."},
   "hero.stamp": { en: "RISC-V learning environment", es: "Entorno educativo RISC-V" },
-  "hero.introAria": { en: "EmuRV mechanical assembly startup animation", es: "Animación de inicio de EmuRV con ensamble mecánico" },
   "hero.fact1": { en: "official riscv-tests", es: "riscv-tests oficiales" },
   "hero.fact2": { en: "results identical to RISC-V’s official model", es: "resultados idénticos al modelo oficial de RISC-V" },
   "hero.fact3": { en: "automated tests", es: "pruebas automatizadas" },

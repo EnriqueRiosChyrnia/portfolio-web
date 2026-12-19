@@ -190,3 +190,11 @@ Se compararon tres aperturas por versión y condición en Chromium headless, 144
 | Tarea larga de apertura (CPU 4× ralentizada) | 147 ms | 144 ms |
 
 La apertura nueva realiza más trabajo gráfico y la prueba normal headless no sostuvo 60 FPS en todos los intervalos. La medición lenta sigue mostrando el coste de preparar el lector y su altura uniforme, compartido por la versión anterior. Los cambios de movimiento se concentran en transformaciones, opacidad y el cambio de visibilidad de caras; no hay un bucle JavaScript de dibujo ni mediciones de layout por fotograma. Se añadieron aproximadamente 4,6 KiB comprimidos de CSS y JavaScript, sin nuevas dependencias ni archivos gráficos adicionales. Las pruebas adicionales de Brave headless mostraron más variabilidad de programación de fotogramas y no se utilizaron para calcular la tabla.
+
+### Integración en el portafolio
+
+La edición 07 pasa a [`emurv.html`](../../emurv.html), la ruta que utiliza la tarjeta de EmuRV del home. La entrada histórica `07-libro-investigacion.html` redirige a esa ruta y conserva el fragmento de navegación. El caso anterior se mantiene en [`emurv-tecnico.html`](../../emurv-tecnico.html) con su selector EN/ES, contenido y controles. Se puede acceder al caso desde la barra superior o el cierre del libro.
+
+Al entrar sin fragmento se reproduce la introducción mecánica del logotipo que ya existía en el portafolio. Al finalizar, aparece la cubierta y se abre automáticamente al índice. «Saltar introducción» acelera la entrada y Escape permite finalizar el giro del libro. Los fragmentos de capítulos, `#demo`, la portada explícita y la preferencia de movimiento reducido evitan la introducción; los enlaces antiguos `#maquina`, `#origen`, `#rendimiento`, `#interfaz` y `#estado` se conservan mediante equivalencias de capítulos. La apertura automática reemplaza el fragmento de la entrada para que Atrás vuelva al home.
+
+Se comprobó el enlace real del home a la ruta canónica, la progresión del logotipo, la apertura automática y la navegación de retorno en Chromium, redirigiendo únicamente la solicitud de la URL de producción al servidor local de prueba. Se repitió la entrada y la demo en Chromium y WebKit a 1440 y 390 px, incluyendo el salto de introducción, el retorno a portada sin reproducir el logotipo, los enlaces anteriores y el acceso al caso bilingüe.

@@ -318,7 +318,21 @@ function fitBook() {
 }
 
 function showBook(focusHeading = false) {
-  const requestedId = window.location.hash.slice(1);
+  const aliases = {
+    maquina: "arquitectura",
+    origen: "contexto",
+    rendimiento: "resultados",
+    interfaz: "entorno",
+    estado: "resultados",
+  };
+  let requestedId = window.location.hash.slice(1);
+  const chapter = Object.hasOwn(aliases, requestedId)
+    ? aliases[requestedId]
+    : null;
+  if (chapter) {
+    requestedId = chapter;
+    history.replaceState(history.state, "", `#${chapter}`);
+  }
   const showDemo = requestedId === "demo";
   const id = showDemo ? demoSpreadId : requestedId;
   const index = spreads.findIndex((spread) => spread.id === id);
@@ -486,8 +500,36 @@ window.addEventListener("keydown", (event) => {
   if (event.key === "Escape" && isDemoPopoverOpen()) closeDemo();
 });
 
+// The canonical project page plays the logo intro, then opens the book once.
+// Replacing rather than pushing the hash keeps Back pointed at the portfolio.
+async function openOnArrival() {
+  if (!document.body.hasAttribute("data-auto-open") || location.hash) return;
+  if (document.documentElement.classList.contains("emurv-arranque")) {
+    await new Promise((resolve) => {
+      const finish = () => {
+        window.removeEventListener("emurv:intro-complete", finish);
+        window.removeEventListener("emurv:intro-timeout", finish);
+        resolve();
+      };
+      window.addEventListener("emurv:intro-complete", finish);
+      window.addEventListener("emurv:intro-timeout", finish);
+    });
+  }
+  if (!reducedMotion.matches) {
+    await Promise.allSettled([
+      cover.querySelector(".book-object").decode(),
+      document.fonts.ready,
+    ]);
+    await new Promise((resolve) => setTimeout(resolve, 300));
+  }
+  if (location.hash || current !== -1 || cover.hidden) return;
+  history.replaceState(history.state, "", "#indice");
+  showBook(true);
+}
+
 showBook();
 document.fonts.ready.then(fitBook);
+void openOnArrival();
 let resizeFrame;
 reducedMotion.addEventListener("change", () => clearOpening(true));
 window.addEventListener("resize", () => {

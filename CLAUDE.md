@@ -43,7 +43,8 @@ portfolio-web/
 ├── fil-grama-report.html               Caso de estudio Fil-Grama (~760 líneas, la página más completa)
 ├── experiencia-backend-plataforma.html Experiencia laboral anonimizada (~450 líneas)
 ├── ryguasu.html                        Caso de estudio backend Ryguasu (fichas amenaza→defensa, ver §6.4)
-├── emurv.html                          Caso de estudio EmuRV — emulador RISC-V de tesis (~700 líneas, ver §6.5)
+├── emurv.html                         Libro de investigación EmuRV, página principal
+├── emurv-tecnico.html                 Caso de estudio bilingüe de EmuRV (ver §6.5)
 ├── assets/
 │   ├── og-card.jpg                     Imagen OG compartida por todas las páginas (1200×630)
 │   ├── i18n/
@@ -52,7 +53,7 @@ portfolio-web/
 │   │   ├── experiencia.dict.js         Diccionario de experiencia-backend-plataforma.html
 │   │   ├── fil-grama-report.dict.js    Diccionario de fil-grama-report.html (incluye SITE_SCREENS_I18N)
 │   │   ├── ryguasu.dict.js             Diccionario de ryguasu.html
-│   │   └── emurv.dict.js               Diccionario de emurv.html (292 claves)
+│   │   └── emurv.dict.js               Diccionario de emurv-tecnico.html (292 claves)
 │   ├── filgrama/                       Capturas reales de Fil-Grama (jpg)
 │   │   └── diseno/                     Capturas de la fase de diseño (wireframes, hi-fi)
 │   ├── ryguasu/
@@ -82,7 +83,7 @@ portfolio-web/
 **Cada página puede tener su propia paleta dentro del mismo chasis.** `index.html` y
 `ryguasu.html` usan la paleta base de abajo; `fil-grama-report.html` tiene la suya (papel frío
 `#F4F7FB`, escritorio `#16222F`, acento azul `#1E66BC`, más Palatino y Gill Sans);
-`emurv.html` mantiene el papel crema pero cambia el escritorio a `#2b2733`, la topbar a `#1c1926`
+`emurv-tecnico.html` mantiene el papel crema pero cambia el escritorio a `#2b2733`, la topbar a `#1c1926`
 y suma el acento violeta `--acc:oklch(0.44 0.18 292)` con su banda `--acc-bar:rgba(96,64,196,.115)`.
 Lo que **no** cambia nunca: la grilla de 26px, las tiras tractoras, las perforaciones, el
 `jobhead`, los `.pgh`, el footer `END OF JOB`, la topbar y el i18n.
@@ -126,7 +127,7 @@ azul de secciones alternas `rgba(90,115,150,.11)`, fondo rojo suave de cajas de 
   punteada horizontal que se extiende hasta dentro de las tiras
   (`left:calc(-1 * var(--stripw))`) + sombra tenue debajo.
 - **`section.alt-blue`** = hoja alternativa con bandas azules en vez de verdes. Usa márgenes
-  negativos `-54px` para sangrar a todo el ancho. En `emurv.html` la variante se llama
+  negativos `-54px` para sangrar a todo el ancho. En `emurv-tecnico.html` la variante se llama
   **`section.alt-violet`** y usa `--acc-bar` (violeta): mismo mecanismo, otro color.
   **Convención: las secciones alternan — impares normales (verde), pares `alt-blue`/`alt-violet`.**
 - **`.stamp`** = sello de goma: `border:3px double currentColor`, mayúsculas con tracking amplio,
@@ -185,7 +186,7 @@ modificarlo.** Este script es lo que produce el "encuadre perfecto del texto" co
 | `.job` + `.jhead/.jco/.jrole/.jstamp` + `.jgo` | Card de proyecto/trabajo — solo index |
 | `.eoj` | Footer `*** END OF JOB ***`: `.stars`, h3 Contact, `.mail`, nota `.small`, `.foot-row` con `© <span id="yr">` |
 
-Componentes **exclusivos de `emurv.html`** (el "lenguaje de listado de máquina", ver §6.5):
+Componentes **exclusivos de `emurv-tecnico.html`** (el "lenguaje de listado de máquina", ver §6.5):
 
 | Clase | Qué es |
 |---|---|
@@ -451,7 +452,9 @@ producto, julio 2026 — no exagerar ni redondear hacia arriba):
 internas, esquema SQL literal, datos de clientes, nombres del equipo. El footer ya declara esta
 política.
 
-### 6.5 `emurv.html` — Caso de estudio EmuRV (trabajo final de grado)
+### 6.5 `emurv-tecnico.html` — Caso de estudio EmuRV (trabajo final de grado)
+
+La ruta principal `emurv.html` presenta el libro de investigación seleccionado, con la introducción de marca y la apertura automática. El caso técnico bilingüe permanece accesible desde el libro.
 
 Proyecto propio de tesis (repo del producto: `~/Documents/UNI/Tesis/EmuRV-TFG`, **privado** mientras
 la tesis está en evaluación). **Entorno educativo de escritorio para ensamblador RISC-V**

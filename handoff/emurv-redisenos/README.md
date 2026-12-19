@@ -1,6 +1,8 @@
 # EmuRV · exploración local de rediseño
 
-Abrir [index.html](index.html) desde el navegador. El comparador contiene cuatro vistas previas vivas y enlaces a los mockups completos, además del acceso a la exploración posterior del libro de tesis. Todos los recursos se resuelven localmente desde el repositorio. Para una demo embebida más cómoda, usar una ventana de escritorio. En cada propuesta se puede abrir la demo por separado, ampliar capturas y recorrer una traza didáctica.
+La versión elegida es el [Libro de investigación](07-libro-investigacion.html). El acceso desde [index.html](index.html) conduce directamente a su portada. La ficha lateral se retiró y el libro cerrado se abre pulsando su tapa. Las demás propuestas se retiraron del directorio; se conservan en el commit histórico `258c2ad` para posibles recuperaciones.
+
+Los apartados siguientes documentan la investigación y las versiones históricas de la exploración.
 
 ## Investigación del portafolio
 
@@ -64,7 +66,7 @@ La auditoría automática axe-core de las cinco páginas a 1440 y 390 px termin�
 
 ## Exploración posterior · Libro de tesis (18/12/2026)
 
-[Abrir el libro](05-libro-tesis.html). El concepto conserva la mesa y la escala de la carpeta de Chambito. El objeto principal es un volumen encuadernado en tela verde profunda, con el título real del proyecto de TFG, una portada dorada y una cinta marcadora. La ficha de presentación utiliza el papel marfil y el clip de la carpeta existente. Al abrirlo, aparecen dobles páginas, folios, un lomo visible, índice navegable y transiciones de tapa y hoja. En una ventana de escritorio amplia se mide la página más alta y se mantiene la misma altura en todos los capítulos, con ajuste proporcional dentro de la pantalla. En resoluciones estrechas las páginas se apilan. Se respetan las preferencias de movimiento reducido.
+Libro de tesis original (`05-libro-tesis.html` en `258c2ad`). El concepto conserva la mesa y la escala de la carpeta de Chambito. El objeto principal es un volumen encuadernado en tela verde profunda, con el título real del proyecto de TFG, una portada dorada y una cinta marcadora. La ficha de presentación utiliza el papel marfil y el clip de la carpeta existente. Al abrirlo, aparecen dobles páginas, folios, un lomo visible, índice navegable y transiciones de tapa y hoja. En una ventana de escritorio amplia se mide la página más alta y se mantiene la misma altura en todos los capítulos, con ajuste proporcional dentro de la pantalla. En resoluciones estrechas las páginas se apilan. Se respetan las preferencias de movimiento reducido.
 
 El título de la portada se obtuvo de `~/Documents/UNI/Tesis/propuesta/PROYECTO-TFG-EmuRV-v1.md`. El orden de la lectura se basa en los seis capítulos reales de `~/Documents/UNI/Tesis/partes/`, incluyendo dos dobles páginas de la solución implementada. La guía de formato FIUNI de febrero de 2022 disponible en `docs-universidad-HISTORICO/normativa/guia-tfg-fiuni-2022.md` indicaba tapa dura azul oscuro para Ingeniería Informática. El verde es una decisión artística de esta edición de portafolio, acorde con la idea solicitada; los folios son los de la edición web. Se conserva el estado de la evaluación académica documentado (evaluación con estudiantes pendiente según el caso publicado). La propuesta no es la memoria definitiva para impresión.
 
@@ -133,10 +135,10 @@ Se repitieron tres sesiones por versión a densidad 2x (Retina), con la misma ve
 
 ### Dos ediciones del libro tras la auditoría de contenido
 
-- [Libro del proyecto](06-libro-proyecto.html): índice y demo, más cinco capítulos (10 páginas numeradas). Reúne el origen del TFG, el ensamblador propio, la arquitectura, el entorno educativo con Tetris y los resultados.
+- Libro del proyecto (`06-libro-proyecto.html` en `258c2ad`): índice y demo, más cinco capítulos (10 páginas numeradas). Reúne el origen del TFG, el ensamblador propio, la arquitectura, el entorno educativo con Tetris y los resultados.
 - [Libro de investigación](07-libro-investigacion.html): índice y demo, más siete capítulos (14 páginas numeradas). Profundiza en la memoria y MMIO, las lecciones, la reproducibilidad y la evaluación de usabilidad pendiente.
 
-Ambas ediciones reutilizan las capturas originales, la tapa y las texturas del libro 05. Comparten `libro-ediciones.js` y `libro-ediciones.css`; los folios y títulos de navegación se leen de cada HTML. El enlace `#demo` activa los preliminares y enfoca el control del emulador. En pantallas estrechas hay un selector de capítulo. El archivo `05-libro-tesis.html` y sus recursos originales se conservaron.
+Ambas ediciones reutilizan las capturas originales, la tapa y las texturas del libro 05. Comparten `libro-ediciones.js` y `libro-ediciones.css`; los folios y títulos de navegación se leen de cada HTML. El enlace `#demo` activa los preliminares y enfoca el control del emulador. En pantallas estrechas hay un selector de capítulo. El archivo `05-libro-tesis.html` se conserva en el historial de Git.
 
 Los resultados históricos se contrastaron con la documentación del repositorio EmuRV-TFG local y con la revisión de `origin/main` disponible. Los enlaces a informes técnicos, CSV y código referencian el commit remoto conocido `d860eaf1888ba5056b3dd44755d8766adcc26cfc`. El protocolo SUS pendiente y el recuento de 440 pruebas de julio se cotejaron con la documentación local. Se conserva la distinción entre el intérprete web y la aplicación de escritorio.
 

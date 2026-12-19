@@ -1,10 +1,27 @@
-/* Shared additions for the two editorial editions. The original book is independent. */
+/* Ajustes de la edición elegida del libro. */
 .chapter-select {
   display: none;
 }
 
-.revised-book .note-actions {
-  gap: 10px 14px;
+.revised-book .cover-stage {
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  gap: 0;
+  min-height: max(0px, calc(100svh - 117px));
+}
+
+.revised-book .closed-book {
+  width: min(100%, 514px, calc((100svh - 117px) * 0.6667));
+}
+
+.revised-book .cover-hit {
+  inset: 0;
+  cursor: pointer;
+}
+
+.revised-book .cover-hit:focus-visible {
+  outline: 3px solid #eabf62;
+  outline-offset: 4px;
 }
 
 .revised-book .source-links {

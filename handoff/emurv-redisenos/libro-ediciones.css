@@ -1,0 +1,135 @@
+/* Shared additions for the two editorial editions. The original book is independent. */
+.chapter-select {
+  display: none;
+}
+
+.revised-book .note-actions {
+  gap: 10px 14px;
+}
+
+.revised-book .source-links {
+  overflow-wrap: anywhere;
+}
+
+.revised-book .source-links a {
+  color: #254836;
+  text-underline-offset: 2px;
+}
+
+.revised-book .process-list {
+  list-style: none;
+  margin: 12px 0;
+  padding: 0;
+  border-top: 1px solid #b7a785;
+}
+
+.revised-book .process-list li {
+  display: grid;
+  grid-template-columns: minmax(85px, 0.85fr) minmax(0, 1.6fr);
+  gap: 10px;
+  align-items: baseline;
+  padding: 7px 0;
+  border-bottom: 1px solid #b7a785;
+  font-size: 0.9em;
+  line-height: 1.4;
+}
+
+.revised-book .process-list strong {
+  color: #31503e;
+}
+
+.io-flow {
+  margin: 12px 0;
+  border: 1px solid #b7a785;
+  padding: 10px;
+  background: #e9dfc65e;
+}
+
+.io-flow figcaption {
+  font: 600 11px/1.4 var(--mono);
+  margin-bottom: 8px;
+}
+
+.io-flow ol {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+}
+
+.io-flow li {
+  position: relative;
+  padding: 7px 5px;
+  background: #f6f0dc;
+  border: 1px solid #a99d81;
+  text-align: center;
+  font: 600 10px/1.3 var(--mono);
+  overflow-wrap: anywhere;
+}
+
+.io-flow li:not(:last-child)::after {
+  content: "→";
+  position: absolute;
+  right: -10px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #40573f;
+}
+
+.io-flow li span {
+  display: block;
+  margin-top: 4px;
+  font-weight: 400;
+}
+
+.revised-book .terminal-print pre {
+  overflow-x: auto;
+  white-space: pre;
+}
+
+.revised-book a:focus-visible,
+.revised-book button:focus-visible,
+.revised-book select:focus-visible {
+  outline: 2px solid #986438;
+  outline-offset: 3px;
+}
+
+@media (max-width: 810px) {
+  .revised-book .book-chapters {
+    display: none;
+  }
+
+  .revised-book .chapter-select {
+    display: block;
+    width: min(54%, 260px);
+    max-width: 100%;
+    min-height: 40px;
+    background: #f5edd7;
+    color: #372b21;
+    border: 1px solid #ddc895;
+    border-radius: 3px;
+    padding: 8px;
+    font: 600 12px/1.3 var(--mono);
+  }
+}
+
+@media (max-width: 480px) {
+  .io-flow ol {
+    grid-template-columns: 1fr;
+  }
+
+  .io-flow li:not(:last-child)::after {
+    content: "↓";
+    top: auto;
+    right: 50%;
+    bottom: -11px;
+    transform: translateX(50%);
+  }
+
+  .revised-book .process-list li {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+}

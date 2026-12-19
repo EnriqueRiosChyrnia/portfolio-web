@@ -130,3 +130,14 @@ La demo ahora muestra una captura del propio entorno de 1100 × 780, codificada 
 Se comprobó la apertura y navegación a 1440, 1024, 810, 390 y 320 px, la selección de imágenes originales a alta densidad, el giro de página, la ampliación alternativa cuando falla la API de pantalla completa y la conservación del estado al regresar al índice. Se ejecutaron los ejemplos de Hola Mundo, suma interactiva (12 + 30 = 42) y sprites. Estas mediciones locales simuladas permiten comparar las dos versiones bajo iguales condiciones. El rendimiento real depende del dispositivo, la red y el servidor de publicación.
 
 Se repitieron tres sesiones por versión a densidad 2x (Retina), con la misma ventana y simulación. La portada conservó el archivo original y su LCP quedó prácticamente igual (2 076 frente a 2 108 ms). La transferencia acumulada hasta que terminaron de cargar las texturas del índice bajó de 2 445 705 a 1 818 172 B (26 %); la transferencia adicional al abrir el libro bajó de 1 479 165 a 849 516 B. El primer acceso a la demo tardó 1 540 ms de mediana después de la optimización. También se verificó el acceso al libro y a la demo mediante `file://`.
+
+### Dos ediciones del libro tras la auditoría de contenido
+
+- [Libro del proyecto](06-libro-proyecto.html): índice y demo, más cinco capítulos (10 páginas numeradas). Reúne el origen del TFG, el ensamblador propio, la arquitectura, el entorno educativo con Tetris y los resultados.
+- [Libro de investigación](07-libro-investigacion.html): índice y demo, más siete capítulos (14 páginas numeradas). Profundiza en la memoria y MMIO, las lecciones, la reproducibilidad y la evaluación de usabilidad pendiente.
+
+Ambas ediciones reutilizan las capturas originales, la tapa y las texturas del libro 05. Comparten `libro-ediciones.js` y `libro-ediciones.css`; los folios y títulos de navegación se leen de cada HTML. El enlace `#demo` activa los preliminares y enfoca el control del emulador. En pantallas estrechas hay un selector de capítulo. El archivo `05-libro-tesis.html` y sus recursos originales se conservaron.
+
+Los resultados históricos se contrastaron con la documentación del repositorio EmuRV-TFG local y con la revisión de `origin/main` disponible. Los enlaces a informes técnicos, CSV y código referencian el commit remoto conocido `d860eaf1888ba5056b3dd44755d8766adcc26cfc`. El protocolo SUS pendiente y el recuento de 440 pruebas de julio se cotejaron con la documentación local. Se conserva la distinción entre el intérprete web y la aplicación de escritorio.
+
+Propuestas locales, en español. Acceso a la página técnica bilingüe desde el cierre de la edición ampliada.

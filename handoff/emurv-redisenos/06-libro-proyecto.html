@@ -1,0 +1,1064 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta
+      name="description"
+      content="Una lectura digital del trabajo final de grado EmuRV en forma de libro de tesis encuadernado."
+    />
+    <title>EmuRV · Libro del proyecto</title>
+    <link rel="stylesheet" href="base.css" />
+    <link rel="stylesheet" href="libro.css" />
+    <link rel="stylesheet" href="libro-ediciones.css" />
+    <script src="interaccion.js" defer></script>
+    <script src="libro-ediciones.js" defer></script>
+  </head>
+  <body class="thesis-book revised-book">
+    <a class="skip" href="#indice">Saltar al índice</a>
+    <header class="book-top">
+      <a class="desk-label" href="../../index.html">← Portafolio</a
+      ><span class="top-id">EC · Trabajo final de grado</span
+      ><a class="desk-label secondary-label" href="index.html"
+        >Otras propuestas</a
+      >
+    </header>
+    <main class="book-desk">
+      <section class="cover-stage" data-cover id="portada">
+        <div class="closed-book">
+          <img
+            class="book-object"
+            src="assets/libro/tapa-tesis.webp"
+            srcset="
+              assets/libro/tapa-tesis-540.webp  540w,
+              assets/libro/tapa-tesis.webp     1024w
+            "
+            sizes="(max-width: 580px) 90vw, 514px"
+            fetchpriority="high"
+            alt=""
+            width="1024"
+            height="1536"
+          />
+          <div class="cover-print">
+            <p class="cover-institution">
+              Universidad Nacional de Itapúa<br /><span
+                >Facultad de Ingeniería</span
+              >
+            </p>
+            <div class="cover-rule"></div>
+            <div class="cover-title">
+              <img
+                class="cover-symbol"
+                src="../../recursos/emurv/marca/emurv-isotipo-purpura-negro.svg"
+                alt=""
+              />
+              <p>EmuRV</p>
+              <h1>
+                Entorno Educativo para la Enseñanza de Programación en Lenguaje
+                Ensamblador RISC-V
+              </h1>
+            </div>
+            <div class="cover-bottom">
+              <p>Trabajo final de grado<br /><b>Ingeniería Informática</b></p>
+              <p class="cover-author">Enrique Emmanuel<br />Rios Chyrnia</p>
+              <small>Encarnación · 2026</small>
+            </div>
+          </div>
+          <a
+            class="cover-hit"
+            href="#indice"
+            aria-label="Abrir el libro de tesis EmuRV"
+            ><span class="cover-open-label">Abrir el libro →</span></a
+          >
+        </div>
+        <div class="cover-aside">
+          <article class="reading-note">
+            <img
+              class="physical-clip"
+              src="../../app/nota-clip-acero-1tu5j8Ma.webp"
+              alt=""
+              width="109"
+              height="320"
+            /><img
+              class="note-brand"
+              src="../../recursos/emurv/marca/emurv-imagotipo-horizontal.svg"
+              alt="EmuRV"
+            />
+            <p class="note-kicker">
+              Trabajo final de grado en desarrollo · FIUNI
+            </p>
+            <h2>Programar en ensamblador y ver qué ocurre en la máquina.</h2>
+            <p>
+              Desarrollé un entorno educativo para escribir, ejecutar y depurar
+              programas RISC-V. Integra un ensamblador propio en Rust, Unicorn
+              Engine y una interfaz de escritorio con Tauri 2.
+            </p>
+            <figure class="shot book-figure cover-figure">
+              <a
+                class="zoom"
+                href="../../media/v6/emurv-principal.jpg"
+                aria-label="Ampliar: Captura original de EmuRV"
+                ><img
+                  src="../../media/v6/emurv-principal.jpg"
+                  alt="Captura original de EmuRV"
+                  loading="lazy"
+                  width="1600"
+                  height="922"
+              /></a>
+              <figcaption>
+                EmuRV · aplicación de escritorio.
+                <span aria-hidden="true">↗</span>
+              </figcaption>
+            </figure>
+            <div class="note-actions">
+              <a class="primary book-primary" href="#indice"
+                >Abrir el libro <span aria-hidden="true">→</span></a
+              ><a href="#demo">Probar demo →</a>
+              <a
+                href="https://github.com/EnriqueRiosChyrnia/EmuRV-TFG"
+                target="_blank"
+                rel="noopener"
+                >Código fuente ↗</a
+              >
+            </div>
+          </article>
+          <p class="desk-caption">
+            Libro del proyecto · Edición web del trabajo final de grado
+          </p>
+        </div>
+      </section>
+      <section class="reader" data-reader hidden aria-label="Lectura del libro">
+        <h1 class="reader-sr-title">EmuRV · Libro del proyecto</h1>
+        <div class="reader-tools">
+          <a class="desk-label" href="#portada">← Portada</a>
+          <nav class="book-chapters" aria-label="Capítulos del libro">
+            <a href="#indice" data-chapter-link="indice">Índice</a>
+            <a href="#contexto" data-chapter-link="contexto">I · Proyecto</a>
+            <a href="#ensamblador" data-chapter-link="ensamblador"
+              >II · Ensamblador</a
+            >
+            <a href="#arquitectura" data-chapter-link="arquitectura"
+              >III · Arquitectura</a
+            >
+            <a href="#entorno" data-chapter-link="entorno">IV · Entorno</a>
+            <a href="#validacion" data-chapter-link="validacion"
+              >V · Validación</a
+            >
+          </nav>
+          <select class="chapter-select" aria-label="Ir a un capítulo">
+            <option value="indice">Índice y demo</option>
+            <option value="contexto">I · Proyecto</option>
+            <option value="ensamblador">II · Ensamblador</option>
+            <option value="arquitectura">III · Arquitectura</option>
+            <option value="entorno">IV · Entorno</option>
+            <option value="validacion">V · Validación</option>
+          </select>
+        </div>
+        <div class="book-viewport" data-book-viewport>
+          <div class="bound-book" data-book>
+            <div class="book-pages" data-book-pages>
+              <section
+                class="book-spread"
+                id="indice"
+                data-book-spread
+                data-title="Índice"
+                data-folios="i–ii"
+                aria-label="Preliminares"
+                hidden
+              >
+                <article class="book-page verso">
+                  <header class="running-head">
+                    <span>EmuRV</span><span>Preliminares</span>
+                  </header>
+                  <div class="page-content">
+                    <p class="chapter-kicker">Preliminares</p>
+                    <h2 tabindex="-1">Índice general</h2>
+                    <ol class="toc">
+                      <li>
+                        <a href="#contexto"
+                          ><span class="toc-roman">I</span
+                          ><span
+                            ><strong>El proyecto y mi aporte</strong
+                            ><small>Origen, objetivo y autoría</small></span
+                          ><span class="toc-folio">1</span></a
+                        >
+                      </li>
+                      <li>
+                        <a href="#ensamblador"
+                          ><span class="toc-roman">II</span
+                          ><span
+                            ><strong>Ensamblador y ejecución</strong
+                            ><small
+                              >De código fuente a instrucciones</small
+                            ></span
+                          ><span class="toc-folio">3</span></a
+                        >
+                      </li>
+                      <li>
+                        <a href="#arquitectura"
+                          ><span class="toc-roman">III</span
+                          ><span
+                            ><strong>Arquitectura y depuración</strong
+                            ><small
+                              >Componentes, hilos e integración</small
+                            ></span
+                          ><span class="toc-folio">5</span></a
+                        >
+                      </li>
+                      <li>
+                        <a href="#entorno"
+                          ><span class="toc-roman">IV</span
+                          ><span
+                            ><strong>Entorno y dispositivos</strong
+                            ><small>Editor, lecciones y Tetris</small></span
+                          ><span class="toc-folio">7</span></a
+                        >
+                      </li>
+                      <li>
+                        <a href="#validacion"
+                          ><span class="toc-roman">V</span
+                          ><span
+                            ><strong>Pruebas y rendimiento</strong
+                            ><small
+                              >Corrección, benchmark y alcance</small
+                            ></span
+                          ><span class="toc-folio">9</span></a
+                        >
+                      </li>
+                    </ol>
+                    <p class="page-note">
+                      Edición web del TFG en desarrollo. Los folios corresponden
+                      a esta lectura.
+                    </p>
+                  </div>
+                  <footer class="running-foot">
+                    <span>Enrique E. Rios Chyrnia</span><span>i</span>
+                  </footer>
+                </article>
+                <article class="book-page recto">
+                  <header class="running-head">
+                    <span>EmuRV</span><span>Preliminares</span>
+                  </header>
+                  <div class="page-content">
+                    <p class="chapter-kicker">Demostración interactiva</p>
+                    <h2 tabindex="-1">Probá EmuRV</h2>
+                    <div class="book-demo" data-book-demo id="demo">
+                      <div class="book-demo-toolbar">
+                        <span>EmuRV · Demo web</span
+                        ><button
+                          type="button"
+                          data-demo-maximize
+                          aria-label="Restaurar el emulador al libro"
+                          hidden
+                        >
+                          ↙ Volver al libro
+                        </button>
+                      </div>
+                      <div class="book-demo-viewport" data-demo-viewport>
+                        <img
+                          class="demo-print-preview"
+                          data-demo-preview
+                          src="assets/libro/demo-preview.webp"
+                          width="1100"
+                          height="780"
+                          loading="lazy"
+                          alt=""
+                        />
+                        <p
+                          class="demo-loading"
+                          data-demo-loading
+                          role="status"
+                          hidden
+                        >
+                          Cargando emulador…
+                        </p>
+                        <iframe
+                          data-demo-frame
+                          data-src="../../assets/emurv/emurv-demo.html"
+                          title="EmuRV: demo web interactiva"
+                          hidden
+                          inert
+                          tabindex="-1"
+                          width="1100"
+                          height="780"
+                        ></iframe>
+                        <button
+                          type="button"
+                          class="demo-launch"
+                          data-demo-launch
+                        >
+                          <span class="demo-launch-label"
+                            ><span aria-hidden="true">⛶</span> Probar
+                            emulador</span
+                          >
+                          <span class="demo-launch-hint"
+                            >Abrir a pantalla completa</span
+                          >
+                        </button>
+                      </div>
+                    </div>
+                    <p>
+                      Ensamblá y ejecutá los tres ejemplos, inspeccioná los
+                      registros o probá la suma interactiva.
+                    </p>
+                    <p class="page-note">
+                      La versión web utiliza un intérprete JavaScript con editor
+                      de solo lectura. La aplicación de escritorio ejecuta
+                      programas propios con Unicorn.
+                    </p>
+                  </div>
+                  <footer class="running-foot">
+                    <span>Enrique E. Rios Chyrnia</span><span>ii</span>
+                  </footer>
+                </article>
+              </section>
+              <section
+                class="book-spread"
+                id="contexto"
+                data-book-spread
+                data-title="Proyecto"
+                data-folios="1–2"
+                aria-label="I · El proyecto y mi aporte"
+                hidden
+              >
+                <article class="book-page verso">
+                  <header class="running-head">
+                    <span>EmuRV</span><span>I · El proyecto y mi aporte</span>
+                  </header>
+                  <div class="page-content">
+                    <p class="chapter-kicker">Origen y objetivo</p>
+                    <h2 tabindex="-1">Una herramienta para el aula</h2>
+                    <p class="chapter-deck">
+                      El punto de partida fue la práctica con ensamblador en la
+                      carrera de Ingeniería Informática.
+                    </p>
+                    <p>
+                      En las asignaturas de programación y microprocesadores de
+                      la FIUNI se utiliza emu8086. Su arquitectura de 16 bits y
+                      su entorno de trabajo motivaron la búsqueda de una
+                      alternativa basada en RISC-V, con una interfaz que
+                      permitiera observar la ejecución e interactuar con el
+                      programa.
+                    </p>
+                    <blockquote class="thesis-quote">
+                      Desarrollar un entorno educativo de programación en
+                      lenguaje ensamblador RISC-V que permita escribir, ejecutar
+                      y depurar programas.
+                    </blockquote>
+                    <h3>Qué busqué resolver</h3>
+                    <ul class="paper-list">
+                      <li>
+                        Diagnósticos en español, asociados a la línea y columna
+                        del error.
+                      </li>
+                      <li>Acceso visual al estado de la CPU y a la memoria.</li>
+                      <li>
+                        Programas interactivos, dispositivos virtuales y
+                        exportación ELF estándar.
+                      </li>
+                    </ul>
+                  </div>
+                  <footer class="running-foot">
+                    <span>Enrique E. Rios Chyrnia</span><span>1</span>
+                  </footer>
+                </article>
+                <article class="book-page recto">
+                  <header class="running-head">
+                    <span>EmuRV</span><span>I · El proyecto y mi aporte</span>
+                  </header>
+                  <div class="page-content">
+                    <p class="chapter-kicker">Desarrollo del TFG</p>
+                    <h2 tabindex="-1">Mi aporte al proyecto</h2>
+                    <p>
+                      Diseñé el entorno y desarrollé, con asistencia de IA, el
+                      ensamblador en Rust, la integración con Unicorn, los
+                      dispositivos virtuales y la aplicación de escritorio.
+                      Revisé los cambios antes de integrarlos y comprobé el
+                      funcionamiento con pruebas.
+                    </p>
+                    <p>
+                      El editor usa TypeScript, CodeMirror 6 y Tauri 2. La
+                      aplicación ofrece RV32IMAFDC y permite seleccionar RV64IM.
+                      El núcleo también se utiliza desde el CLI.
+                    </p>
+                    <figure class="shot book-figure">
+                      <a
+                        class="zoom"
+                        href="assets/ejemplos.webp"
+                        aria-label="Ampliar: Biblioteca de ejemplos de EmuRV"
+                        ><img
+                          src="assets/ejemplos.webp"
+                          alt="Biblioteca de ejemplos de EmuRV"
+                          loading="lazy"
+                          width="1142"
+                          height="1254"
+                      /></a>
+                      <figcaption>
+                        Biblioteca de ejemplos incluidos en EmuRV.
+                        <span aria-hidden="true">↗</span>
+                      </figcaption>
+                    </figure>
+                    <p class="page-note source-links">
+                      <a
+                        href="https://github.com/EnriqueRiosChyrnia/EmuRV-TFG"
+                        target="_blank"
+                        rel="noopener"
+                        >Repositorio de EmuRV ↗</a
+                      >
+                    </p>
+                  </div>
+                  <footer class="running-foot">
+                    <span>Enrique E. Rios Chyrnia</span><span>2</span>
+                  </footer>
+                </article>
+              </section>
+              <section
+                class="book-spread"
+                id="ensamblador"
+                data-book-spread
+                data-title="Ensamblador"
+                data-folios="3–4"
+                aria-label="II · Ensamblador y ejecución"
+                hidden
+              >
+                <article class="book-page verso">
+                  <header class="running-head">
+                    <span>EmuRV</span><span>II · Ensamblador y ejecución</span>
+                  </header>
+                  <div class="page-content">
+                    <p class="chapter-kicker">Diseño del ensamblador</p>
+                    <h2 tabindex="-1">Un ensamblador propio</h2>
+                    <p>
+                      El diseño inicial preveía utilizar Keystone. Al comprobar
+                      que su versión 0.9.2 carecía de soporte para RISC-V, opté
+                      por implementar un ensamblador en Rust, con diagnósticos
+                      en español y sin depender de un toolchain externo.
+                    </p>
+                    <ol class="process-list">
+                      <li>
+                        <strong>Primera pasada</strong
+                        ><span
+                          >Analiza operandos, calcula tamaños y construye la
+                          tabla de símbolos.</span
+                        >
+                      </li>
+                      <li>
+                        <strong>Segunda pasada</strong
+                        ><span
+                          >Resuelve etiquetas y emite las instrucciones
+                          binarias.</span
+                        >
+                      </li>
+                    </ol>
+                    <figure class="instruction-figure">
+                      <figcaption>Formato I · instrucción RV32I</figcaption>
+                      <div class="instruction-source">addi t0, zero, 5</div>
+                      <div
+                        class="bitfield"
+                        role="img"
+                        aria-label="addi t0, zero, 5: inmediato 5, registro de origen 0, funct3 0, registro destino 5 y opcode 0010011"
+                      >
+                        <div style="--bits: 12">
+                          <small>31–20</small><b>000000000101</b
+                          ><span>imm</span>
+                        </div>
+                        <div style="--bits: 5">
+                          <small>19–15</small><b>00000</b><span>rs1</span>
+                        </div>
+                        <div style="--bits: 3">
+                          <small>14–12</small><b>000</b><span>funct3</span>
+                        </div>
+                        <div style="--bits: 5">
+                          <small>11–7</small><b>00101</b><span>rd</span>
+                        </div>
+                        <div style="--bits: 7">
+                          <small>6–0</small><b>0010011</b><span>opcode</span>
+                        </div>
+                      </div>
+                      <p class="word-result">0x00500293</p>
+                    </figure>
+                    <p class="page-note">
+                      Codificación verificada con el desensamblador. El
+                      <code>source_map</code> relaciona líneas y direcciones de
+                      memoria.
+                    </p>
+                    <p class="page-note source-links">
+                      <a
+                        href="https://github.com/EnriqueRiosChyrnia/EmuRV-TFG/blob/d860eaf1888ba5056b3dd44755d8766adcc26cfc/docs/ENSAMBLADOR.md"
+                        target="_blank"
+                        rel="noopener"
+                        >Diseño del ensamblador ↗</a
+                      >
+                    </p>
+                  </div>
+                  <footer class="running-foot">
+                    <span>Enrique E. Rios Chyrnia</span><span>3</span>
+                  </footer>
+                </article>
+                <article class="book-page recto">
+                  <header class="running-head">
+                    <span>EmuRV</span><span>II · Ensamblador y ejecución</span>
+                  </header>
+                  <div class="page-content">
+                    <p class="chapter-kicker">Observación</p>
+                    <h2 tabindex="-1">Una instrucción por vez</h2>
+                    <p>
+                      Usá los controles de la traza para ver cómo cambia el PC y
+                      los registros temporales.
+                    </p>
+                    <div class="book-trace trace" data-trace>
+                      <div class="trace-code">
+                        <p class="meta">Fuente · dirección · palabra máquina</p>
+                        <ol>
+                          <li data-instruction="0">
+                            <code>addi t0, zero, 5</code
+                            ><small>00400000 · 00500293</small>
+                          </li>
+                          <li data-instruction="1">
+                            <code>addi t0, t0, 3</code
+                            ><small>00400004 · 00328293</small>
+                          </li>
+                          <li data-instruction="2">
+                            <code>add t1, t0, t0</code
+                            ><small>00400008 · 00528333</small>
+                          </li>
+                        </ol>
+                      </div>
+                      <div class="trace-state">
+                        <p class="meta">Estado ilustrativo</p>
+                        <dl>
+                          <div>
+                            <dt>pc</dt>
+                            <dd data-pc>0x00400000</dd>
+                          </div>
+                          <div>
+                            <dt>t0</dt>
+                            <dd data-t0>0</dd>
+                          </div>
+                          <div>
+                            <dt>t1</dt>
+                            <dd data-t1>0</dd>
+                          </div>
+                        </dl>
+                        <div class="trace-actions">
+                          <button type="button" class="primary" data-step>
+                            Paso →</button
+                          ><button type="button" data-reset>Reiniciar</button>
+                        </div>
+                        <p
+                          class="trace-note"
+                          aria-live="polite"
+                          data-explanation
+                        >
+                          El PC señala la primera instrucción.
+                        </p>
+                      </div>
+                    </div>
+                    <p>
+                      En el entorno real, <code>source_map</code> relaciona
+                      direcciones e instrucciones con las líneas del editor para
+                      mantener la ejecución visible.
+                    </p>
+                    <p class="page-note">
+                      Traza explicativa.
+                      <a href="#demo">Abrir la demo web ↗</a>.
+                    </p>
+                  </div>
+                  <footer class="running-foot">
+                    <span>Enrique E. Rios Chyrnia</span><span>4</span>
+                  </footer>
+                </article>
+              </section>
+              <section
+                class="book-spread"
+                id="arquitectura"
+                data-book-spread
+                data-title="Arquitectura"
+                data-folios="5–6"
+                aria-label="III · Arquitectura y depuración"
+                hidden
+              >
+                <article class="book-page verso">
+                  <header class="running-head">
+                    <span>EmuRV</span
+                    ><span>III · Arquitectura y depuración</span>
+                  </header>
+                  <div class="page-content">
+                    <p class="chapter-kicker">Componentes</p>
+                    <h2 tabindex="-1">Arquitectura del sistema</h2>
+                    <p>
+                      La aplicación separa la interfaz del hilo de emulación. El
+                      ensamblador genera los bytes y el mapa de direcciones del
+                      programa. Rust controla Unicorn y publica el estado de la
+                      ejecución.
+                    </p>
+                    <figure class="architecture-print">
+                      <figcaption>Relaciones lógicas del entorno</figcaption>
+                      <div class="arch-print-node">
+                        <small>FRONTEND · TYPESCRIPT</small
+                        ><strong>CodeMirror 6</strong
+                        ><span>Editor y depuración</span>
+                      </div>
+                      <div class="arch-print-arrow">
+                        ↕ <span>IPC · comandos y eventos</span>
+                      </div>
+                      <div class="arch-print-node">
+                        <small>TAURI 2 · RUST</small
+                        ><strong>Comandos de sesión</strong
+                        ><span>assemble · run_program · step</span>
+                      </div>
+                      <div class="arch-print-split">
+                        <div>
+                          <span class="arch-print-arrow">↓ ensamblar</span>
+                          <div class="arch-print-node accent">
+                            <strong>Ensamblador</strong
+                            ><span>bytes + source_map</span>
+                          </div>
+                        </div>
+                        <div>
+                          <span class="arch-print-arrow">↓ ejecutar</span>
+                          <div class="arch-print-node accent">
+                            <strong>Machine + Unicorn</strong
+                            ><span>Hilo de emulación</span>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="arch-print-arrow">
+                        ↔ <span>núcleo compartido · MMIO</span>
+                      </div>
+                      <div class="arch-print-split">
+                        <div class="arch-print-node">
+                          <strong>CLI / GDB</strong>
+                        </div>
+                        <div class="arch-print-node">
+                          <strong>Dispositivos</strong>
+                        </div>
+                      </div>
+                    </figure>
+                    <p class="page-note source-links">
+                      <a
+                        href="https://github.com/EnriqueRiosChyrnia/EmuRV-TFG/blob/d860eaf1888ba5056b3dd44755d8766adcc26cfc/docs/ARQUITECTURA.md"
+                        target="_blank"
+                        rel="noopener"
+                        >Arquitectura ↗</a
+                      >
+                    </p>
+                  </div>
+                  <footer class="running-foot">
+                    <span>Enrique E. Rios Chyrnia</span><span>5</span>
+                  </footer>
+                </article>
+                <article class="book-page recto">
+                  <header class="running-head">
+                    <span>EmuRV</span
+                    ><span>III · Arquitectura y depuración</span>
+                  </header>
+                  <div class="page-content">
+                    <p class="chapter-kicker">Hilo de ejecución</p>
+                    <h2 tabindex="-1">Ejecutar, detener y depurar</h2>
+                    <p>
+                      Un bucle sin syscalls podía dejar el botón Detener sin
+                      respuesta. Separé la ejecución en tramos acotados y la
+                      actualización de la interfaz en eventos, con chequeos de
+                      las órdenes de depuración entre tramos.
+                    </p>
+                    <ol class="process-list">
+                      <li>
+                        <strong>Tramo fijo</strong
+                        ><span
+                          >Un millón de instrucciones por llamada al
+                          motor.</span
+                        >
+                      </li>
+                      <li>
+                        <strong>Tramo adaptativo</strong
+                        ><span
+                          >Ajusta el tamaño para apuntar a unos 40 ms por
+                          chequeo de interrupción. Con gráficos activos vuelve
+                          al tramo mínimo.</span
+                        >
+                      </li>
+                    </ol>
+                    <div class="bar-note">
+                      <span class="hand-note">1,2–2,3×</span>
+                      <p>
+                        Mejora de rendimiento frente al tramo fijo en los cuatro
+                        kernels de julio de 2026.
+                      </p>
+                    </div>
+                    <h3>Herramientas de depuración</h3>
+                    <p>
+                      Breakpoints asociados al PC mediante
+                      <code>source_map</code>, paso a paso y un servidor GDB RSP
+                      en el CLI.
+                    </p>
+                    <p class="page-note source-links">
+                      <a
+                        href="https://github.com/EnriqueRiosChyrnia/EmuRV-TFG/blob/d860eaf1888ba5056b3dd44755d8766adcc26cfc/docs/RESULTADOS-BENCHMARK.md"
+                        target="_blank"
+                        rel="noopener"
+                        >Mediciones ↗</a
+                      >
+                      ·
+                      <a
+                        href="https://github.com/EnriqueRiosChyrnia/EmuRV-TFG/blob/d860eaf1888ba5056b3dd44755d8766adcc26cfc/docs/DEPURACION-GDB.md"
+                        target="_blank"
+                        rel="noopener"
+                        >GDB ↗</a
+                      >
+                    </p>
+                  </div>
+                  <footer class="running-foot">
+                    <span>Enrique E. Rios Chyrnia</span><span>6</span>
+                  </footer>
+                </article>
+              </section>
+              <section
+                class="book-spread"
+                id="entorno"
+                data-book-spread
+                data-title="Entorno"
+                data-folios="7–8"
+                aria-label="IV · Entorno y dispositivos"
+                hidden
+              >
+                <article class="book-page verso">
+                  <header class="running-head">
+                    <span>EmuRV</span><span>IV · Entorno y dispositivos</span>
+                  </header>
+                  <div class="page-content">
+                    <p class="chapter-kicker">Interfaz</p>
+                    <h2 tabindex="-1">Programar y aprender</h2>
+                    <figure class="shot book-figure">
+                      <a
+                        class="zoom"
+                        href="../../media/v6/emurv-principal.jpg"
+                        aria-label="Ampliar: Editor y paneles de registros y memoria"
+                        ><img
+                          src="../../media/v6/emurv-principal.jpg"
+                          alt="Editor y paneles de registros y memoria"
+                          loading="lazy"
+                          width="1600"
+                          height="922"
+                      /></a>
+                      <figcaption>
+                        Editor, consola, registros y memoria.
+                        <span aria-hidden="true">↗</span>
+                      </figcaption>
+                    </figure>
+                    <p>
+                      El editor permite ejecutar paso a paso, colocar
+                      breakpoints e inspeccionar registros y memoria. Las
+                      lecciones cubren desde operaciones básicas hasta MMIO y
+                      traps.
+                    </p>
+                    <figure class="shot book-figure small-figure">
+                      <a
+                        class="zoom"
+                        href="assets/lecciones.webp"
+                        aria-label="Ampliar: Módulo original de lecciones"
+                        ><img
+                          src="assets/lecciones.webp"
+                          alt="Módulo original de lecciones"
+                          loading="lazy"
+                          width="1600"
+                          height="1242"
+                      /></a>
+                      <figcaption>
+                        Material educativo en español.
+                        <span aria-hidden="true">↗</span>
+                      </figcaption>
+                    </figure>
+                    <div class="mini-facts">
+                      <span><b>10</b><small>lecciones guiadas</small></span
+                      ><span><b>15</b><small>ejemplos comentados</small></span>
+                    </div>
+                  </div>
+                  <footer class="running-foot">
+                    <span>Enrique E. Rios Chyrnia</span><span>7</span>
+                  </footer>
+                </article>
+                <article class="book-page recto">
+                  <header class="running-head">
+                    <span>EmuRV</span><span>IV · Entorno y dispositivos</span>
+                  </header>
+                  <div class="page-content">
+                    <p class="chapter-kicker">Programa interactivo</p>
+                    <h2 tabindex="-1">Tetris en RISC-V</h2>
+                    <figure class="shot book-figure tetris-figure">
+                      <a
+                        class="zoom"
+                        href="assets/pantalla-grafica.webp"
+                        aria-label="Ampliar: Tetris ejecutado en ventana gráfica de EmuRV"
+                        ><img
+                          src="assets/pantalla-grafica.webp"
+                          alt="Tetris ejecutado en ventana gráfica de EmuRV"
+                          loading="lazy"
+                          width="1332"
+                          height="1006"
+                      /></a>
+                      <figcaption>
+                        Tetris en ensamblador RV32IM.
+                        <span aria-hidden="true">↗</span>
+                      </figcaption>
+                    </figure>
+                    <p>
+                      Porté el Tetris de la materia a RV32IM. Consulta el
+                      teclado por polling, controla la gravedad con el reloj y
+                      dibuja un framebuffer de 320 × 240.
+                    </p>
+                    <figure class="io-flow">
+                      <figcaption>Del teclado a la pantalla</figcaption>
+                      <ol>
+                        <li>Teclado<span>Cola MMIO de 64 entradas</span></li>
+                        <li>
+                          Programa RV32IM<span
+                            >Lee eventos y actualiza el juego</span
+                          >
+                        </li>
+                        <li>Framebuffer<span>Escritura de píxeles</span></li>
+                        <li>Pantalla<span>Actualización visual</span></li>
+                      </ol>
+                    </figure>
+                    <p class="page-note">
+                      Mapa MMIO: video <code>0x90000000</code>, teclado
+                      <code>0xFFFF0000</code>. También hay sonido y sprites.
+                      <a
+                        href="https://github.com/EnriqueRiosChyrnia/EmuRV-TFG/blob/d860eaf1888ba5056b3dd44755d8766adcc26cfc/docs/TECLADO.md"
+                        target="_blank"
+                        rel="noopener"
+                        >MMIO ↗</a
+                      >.
+                    </p>
+                  </div>
+                  <footer class="running-foot">
+                    <span>Enrique E. Rios Chyrnia</span><span>8</span>
+                  </footer>
+                </article>
+              </section>
+              <section
+                class="book-spread"
+                id="validacion"
+                data-book-spread
+                data-title="Validación"
+                data-folios="9–10"
+                aria-label="V · Pruebas y rendimiento"
+                hidden
+              >
+                <article class="book-page verso">
+                  <header class="running-head">
+                    <span>EmuRV</span><span>V · Pruebas y rendimiento</span>
+                  </header>
+                  <div class="page-content">
+                    <p class="chapter-kicker">Verificación del artefacto</p>
+                    <h2 tabindex="-1">Corrección de la ejecución</h2>
+                    <div class="result-lines">
+                      <div>
+                        <strong>78<span>/82</span></strong>
+                        <div>
+                          <h3>riscv-tests</h3>
+                          <p>
+                            78 aprobados, cuatro excluidos, cero fallos en los
+                            ejecutados.
+                          </p>
+                        </div>
+                      </div>
+                      <div>
+                        <strong>72<span>/74</span></strong>
+                        <div>
+                          <h3>RISCOF / Sail</h3>
+                          <p>
+                            72 firmas idénticas, dos diferencias. Suites RV32 I,
+                            M, C y Zifencei.
+                          </p>
+                        </div>
+                      </div>
+                      <div>
+                        <strong>440</strong>
+                        <div>
+                          <h3>Pruebas automatizadas</h3>
+                          <p>
+                            Recuento de julio de 2026 (271 Rust, 50 CLI, 119
+                            interfaz).
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                    <p>
+                      Las exclusiones y diferencias corresponden a la política
+                      W^X, al manejo de <code>ebreak</code> y a una limitación
+                      de Unicorn con <code>fmin/fmax</code>. Los conjuntos no
+                      cubren toda la ISA.
+                    </p>
+                    <p class="page-note source-links">
+                      <a
+                        href="https://github.com/EnriqueRiosChyrnia/EmuRV-TFG/blob/d860eaf1888ba5056b3dd44755d8766adcc26cfc/docs/RESULTADOS-RISCV-TESTS.md"
+                        target="_blank"
+                        rel="noopener"
+                        >RT-2 ↗</a
+                      >
+                      ·
+                      <a
+                        href="https://github.com/EnriqueRiosChyrnia/EmuRV-TFG/blob/d860eaf1888ba5056b3dd44755d8766adcc26cfc/docs/RESULTADOS-RISCOF.md"
+                        target="_blank"
+                        rel="noopener"
+                        >RT-3 ↗</a
+                      >
+                    </p>
+                    <p class="page-note">
+                      CLI y CI verifican el núcleo y la interfaz.
+                      <a
+                        href="https://github.com/EnriqueRiosChyrnia/EmuRV-TFG/blob/d860eaf1888ba5056b3dd44755d8766adcc26cfc/.github/workflows/ci.yml"
+                        target="_blank"
+                        rel="noopener"
+                        >GitHub Actions ↗</a
+                      >.
+                    </p>
+                  </div>
+                  <footer class="running-foot">
+                    <span>Enrique E. Rios Chyrnia</span><span>9</span>
+                  </footer>
+                </article>
+                <article class="book-page recto">
+                  <header class="running-head">
+                    <span>EmuRV</span><span>V · Pruebas y rendimiento</span>
+                  </header>
+                  <div class="page-content">
+                    <p class="chapter-kicker">Rendimiento</p>
+                    <h2 tabindex="-1">Cuatro kernels RV32IM</h2>
+                    <p>
+                      Mismos algoritmos y resultados numéricos. Mediana de cinco
+                      repeticiones.
+                    </p>
+                    <figure class="benchmark-figure">
+                      <figcaption>
+                        Mediana de cinco repeticiones (M instr./s)
+                      </figcaption>
+                      <div
+                        class="benchmark-scroll"
+                        role="region"
+                        aria-label="Tabla de benchmark desplazable"
+                        tabindex="0"
+                      >
+                        <table>
+                          <thead>
+                            <tr>
+                              <th scope="col">Kernel</th>
+                              <th scope="col">EmuRV</th>
+                              <th scope="col">QEMU</th>
+                              <th scope="col">Spike</th>
+                              <th scope="col">RARS</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            <tr>
+                              <th scope="row">Aritm.</th>
+                              <td>718,4</td>
+                              <td>3289,5</td>
+                              <td>881,8</td>
+                              <td>6,0</td>
+                            </tr>
+                            <tr>
+                              <th scope="row">Memoria</th>
+                              <td>257,1</td>
+                              <td>4342,1</td>
+                              <td>992,0</td>
+                              <td>5,6</td>
+                            </tr>
+                            <tr>
+                              <th scope="row">Llamadas</th>
+                              <td>299,4</td>
+                              <td>1090,5</td>
+                              <td>982,1</td>
+                              <td>5,8</td>
+                            </tr>
+                            <tr>
+                              <th scope="row">Mixto</th>
+                              <td>160,2</td>
+                              <td>4805,8</td>
+                              <td>992,0</td>
+                              <td>5,7</td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                    </figure>
+                    <div class="bar-note">
+                      <span class="hand-note">28–120×</span>
+                      <p>
+                        EmuRV frente a RARS en estos kernels. Spike y QEMU
+                        lograron cifras mayores.
+                      </p>
+                    </div>
+                    <p>
+                      Conteo nominal; RARS con 100 veces menos iteraciones y JVM
+                      descontada. EmuRV usa el JIT de Unicorn.
+                    </p>
+                    <p class="page-note">
+                      Apple M4 Pro · macOS · 22/07/2026. Microkernels
+                      sintéticos.
+                    </p>
+                    <p class="page-note source-links">
+                      <a
+                        href="https://github.com/EnriqueRiosChyrnia/EmuRV-TFG/blob/d860eaf1888ba5056b3dd44755d8766adcc26cfc/docs/RESULTADOS-BENCHMARK.md"
+                        target="_blank"
+                        rel="noopener"
+                        >Informe ↗</a
+                      >
+                      ·
+                      <a
+                        href="https://github.com/EnriqueRiosChyrnia/EmuRV-TFG/blob/d860eaf1888ba5056b3dd44755d8766adcc26cfc/docs/evidencia/rt4-benchmark.csv"
+                        target="_blank"
+                        rel="noopener"
+                        >CSV ↗</a
+                      >
+                    </p>
+                    <aside class="margin-note">
+                      <strong>Evaluación pendiente</strong><br />Usabilidad con
+                      estudiantes (SUS) y validación en Linux y Windows.
+                      <a
+                        href="https://github.com/EnriqueRiosChyrnia/EmuRV-TFG"
+                        target="_blank"
+                        rel="noopener"
+                        >Repositorio ↗</a
+                      >
+                    </aside>
+                  </div>
+                  <footer class="running-foot">
+                    <span>Enrique E. Rios Chyrnia</span><span>10</span>
+                  </footer>
+                </article>
+              </section>
+              <div
+                class="page-turn"
+                data-turn-page
+                aria-hidden="true"
+                hidden
+              ></div>
+            </div>
+            <span class="book-ribbon" aria-hidden="true"></span>
+          </div>
+        </div>
+        <nav class="reader-footer" aria-label="Pasar páginas">
+          <a class="page-nav" data-prev href="#portada">← Portada</a>
+          <p data-page-status aria-live="polite">Preliminares · i–ii</p>
+          <a class="page-nav next" data-next href="#contexto">Proyecto →</a>
+        </nav>
+      </section>
+      <noscript
+        ><p class="desk-caption">
+          Para recorrer esta edición interactiva, activá JavaScript.
+          <a href="../../emurv.html"
+            >También podés leer el caso técnico de EmuRV</a
+          >.
+        </p></noscript
+      >
+    </main>
+    <dialog class="lightbox" aria-label="Captura ampliada">
+      <button type="button" class="close" aria-label="Cerrar captura">
+        Cerrar ×</button
+      ><img alt="" hidden />
+    </dialog>
+  </body>
+</html>

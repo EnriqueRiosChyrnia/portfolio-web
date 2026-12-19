@@ -107,7 +107,7 @@
             <div class="note-actions">
               <a class="primary book-primary" href="#indice"
                 >Abrir el libro <span aria-hidden="true">→</span></a
-              ><a href="#cierre">Probar demo →</a>
+              ><a href="#indice">Probar demo →</a>
             </div>
           </article>
           <p class="desk-caption">
@@ -214,7 +214,7 @@
                           ><span class="toc-roman">VI</span
                           ><span
                             ><strong>Conclusiones y próximos pasos</strong
-                            ><small>Demo y alcance pendiente</small></span
+                            ><small>Alcance y evaluación pendiente</small></span
                           ><span class="toc-folio">13</span></a
                         >
                       </li>
@@ -233,48 +233,54 @@
                     <span>EmuRV</span><span>Preliminares</span>
                   </header>
                   <div class="page-content">
-                    <p class="chapter-kicker">Trabajo final de grado</p>
-                    <h2 tabindex="-1">Entorno educativo para RISC-V</h2>
-                    <img
-                      class="interior-brand"
-                      src="../../recursos/emurv/marca/emurv-imagotipo-horizontal.svg"
-                      alt="EmuRV"
-                    />
-                    <p>
-                      Desarrollé un entorno de escritorio para programar en
-                      ensamblador RISC-V, observar registros y memoria y
-                      experimentar con dispositivos virtuales de entrada y
-                      salida.
-                    </p>
-                    <p>
-                      Integra un ensamblador propio, Unicorn Engine y una
-                      interfaz TypeScript sobre Tauri 2. Incluye depuración y
-                      material didáctico en español.
-                    </p>
-                    <figure class="shot book-figure">
-                      <a
-                        class="zoom"
-                        href="../../media/v6/emurv-principal.jpg"
-                        aria-label="Ampliar: Interfaz original de EmuRV con editor y registros"
-                        ><img
-                          src="../../media/v6/emurv-principal.jpg"
-                          alt="Interfaz original de EmuRV con editor y registros"
-                          loading="lazy"
-                          width="1600"
-                          height="922"
-                      /></a>
-                      <figcaption>
-                        Fig. 1. Entorno de escritorio EmuRV.
-                        <span aria-hidden="true">↗</span>
-                      </figcaption>
-                    </figure>
-                    <div class="mini-facts">
-                      <span
-                        ><b>RV32IMAFDC</b><small>RV64IM conmutable</small></span
-                      ><span
-                        ><b>Rust</b><small>núcleo y ensamblador</small></span
-                      ><span><b>TFG</b><small>FIUNI</small></span>
+                    <p class="chapter-kicker">Demostración interactiva</p>
+                    <h2 tabindex="-1">Probá EmuRV</h2>
+                    <div class="book-demo" data-book-demo>
+                      <div class="book-demo-toolbar">
+                        <span>EmuRV · Demo web</span
+                        ><button
+                          type="button"
+                          data-demo-maximize
+                          aria-label="Restaurar el emulador al libro"
+                          hidden
+                        >
+                          ↙ Volver al libro
+                        </button>
+                      </div>
+                      <div class="book-demo-viewport" data-demo-viewport>
+                        <iframe
+                          data-demo-frame
+                          data-src="../../assets/emurv/emurv-demo.html"
+                          title="EmuRV: demo web interactiva"
+                          inert
+                          tabindex="-1"
+                          width="1100"
+                          height="780"
+                        ></iframe>
+                        <button
+                          type="button"
+                          class="demo-launch"
+                          data-demo-launch
+                        >
+                          <span class="demo-launch-label"
+                            ><span aria-hidden="true">⛶</span> Probar
+                            emulador</span
+                          >
+                          <span class="demo-launch-hint"
+                            >Abrir a pantalla completa</span
+                          >
+                        </button>
+                      </div>
                     </div>
+                    <p>
+                      Ensamblá y ejecutá los tres ejemplos, inspeccioná los
+                      registros o probá la suma interactiva.
+                    </p>
+                    <p class="page-note">
+                      La versión web utiliza un intérprete JavaScript con editor
+                      de solo lectura. La aplicación de escritorio ejecuta
+                      programas propios con Unicorn.
+                    </p>
                   </div>
                   <footer class="running-foot">
                     <span>Enrique E. Rios Chyrnia</span><span>ii</span>
@@ -361,7 +367,7 @@
                           height="1242"
                       /></a>
                       <figcaption>
-                        Fig. 2. Lecciones y ejercicios en español.
+                        Fig. 1. Lecciones y ejercicios en español.
                         <span aria-hidden="true">↗</span>
                       </figcaption>
                     </figure>
@@ -634,7 +640,7 @@ $ emurv-cli disasm traza.asm
                     </p>
                     <figure class="architecture-print">
                       <figcaption>
-                        Fig. 3. Relaciones lógicas del entorno
+                        Fig. 2. Relaciones lógicas del entorno
                       </figcaption>
                       <div class="arch-print-node">
                         <small>FRONTEND · TYPESCRIPT</small
@@ -697,7 +703,7 @@ $ emurv-cli disasm traza.asm
                     </p>
                     <figure class="memory-figure">
                       <figcaption>
-                        Fig. 4. Direcciones representativas de EmuRV
+                        Fig. 3. Direcciones representativas de EmuRV
                       </figcaption>
                       <dl>
                         <div>
@@ -774,7 +780,7 @@ $ emurv-cli disasm traza.asm
                           height="922"
                       /></a>
                       <figcaption>
-                        Fig. 5. Editor, consola, registros y memoria.
+                        Fig. 4. Editor, consola, registros y memoria.
                         <span aria-hidden="true">↗</span>
                       </figcaption>
                     </figure>
@@ -802,7 +808,7 @@ $ emurv-cli disasm traza.asm
                           height="1018"
                       /></a>
                       <figcaption>
-                        Fig. 6. Búsqueda e inspección de memoria.
+                        Fig. 5. Búsqueda e inspección de memoria.
                         <span aria-hidden="true">↗</span>
                       </figcaption>
                     </figure>
@@ -832,7 +838,7 @@ $ emurv-cli disasm traza.asm
                           height="1006"
                       /></a>
                       <figcaption>
-                        Fig. 7. Tetris en ensamblador RV32IM.
+                        Fig. 6. Tetris en ensamblador RV32IM.
                         <span aria-hidden="true">↗</span>
                       </figcaption>
                     </figure>
@@ -1017,38 +1023,47 @@ $ emurv-cli disasm traza.asm
                   </header>
                   <div class="page-content">
                     <p class="chapter-kicker">Capítulo VI</p>
-                    <h2 tabindex="-1">Probá el entorno</h2>
-                    <div class="book-demo" data-book-demo>
-                      <div class="book-demo-toolbar">
-                        <span>EmuRV · Demo web</span
-                        ><button
-                          type="button"
-                          data-demo-maximize
-                          aria-label="Maximizar el emulador"
-                        >
-                          ⛶ Maximizar
-                        </button>
-                      </div>
-                      <div class="book-demo-viewport" data-demo-viewport>
-                        <iframe
-                          data-demo-frame
-                          data-src="../../assets/emurv/emurv-demo.html"
-                          title="EmuRV: demo web interactiva"
-                          width="1100"
-                          height="780"
-                        ></iframe>
-                      </div>
-                    </div>
+                    <h2 tabindex="-1">Entorno educativo para RISC-V</h2>
+                    <img
+                      class="interior-brand"
+                      src="../../recursos/emurv/marca/emurv-imagotipo-horizontal.svg"
+                      alt="EmuRV"
+                    />
                     <p>
-                      Ensamblá y ejecutá los tres ejemplos, inspeccioná los
-                      registros o probá la suma interactiva. Maximizá el
-                      emulador para usarlo a tamaño real.
+                      Desarrollé un entorno de escritorio para programar en
+                      ensamblador RISC-V, observar registros y memoria y
+                      experimentar con dispositivos virtuales de entrada y
+                      salida.
                     </p>
-                    <p class="page-note">
-                      La versión web utiliza un intérprete JavaScript con editor
-                      de solo lectura. La aplicación de escritorio ejecuta
-                      programas propios con Unicorn.
+                    <p>
+                      Integra un ensamblador propio, Unicorn Engine y una
+                      interfaz TypeScript sobre Tauri 2. Incluye depuración y
+                      material didáctico en español.
                     </p>
+                    <figure class="shot book-figure">
+                      <a
+                        class="zoom"
+                        href="../../media/v6/emurv-principal.jpg"
+                        aria-label="Ampliar: Interfaz original de EmuRV con editor y registros"
+                        ><img
+                          src="../../media/v6/emurv-principal.jpg"
+                          alt="Interfaz original de EmuRV con editor y registros"
+                          loading="lazy"
+                          width="1600"
+                          height="922"
+                      /></a>
+                      <figcaption>
+                        Fig. 7. Entorno de escritorio EmuRV.
+                        <span aria-hidden="true">↗</span>
+                      </figcaption>
+                    </figure>
+                    <div class="mini-facts">
+                      <span
+                        ><b>RV32IMAFDC</b><small>RV64IM conmutable</small></span
+                      ><span
+                        ><b>Rust</b><small>núcleo y ensamblador</small></span
+                      ><span><b>TFG</b><small>FIUNI</small></span>
+                    </div>
                   </div>
                   <footer class="running-foot">
                     <span>Enrique E. Rios Chyrnia</span><span>13</span>

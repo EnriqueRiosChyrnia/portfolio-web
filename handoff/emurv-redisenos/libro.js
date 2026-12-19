@@ -3,6 +3,8 @@ const demoPanel = document.querySelector("[data-book-demo]");
 const demoViewport = document.querySelector("[data-demo-viewport]");
 const demoFrame = document.querySelector("[data-demo-frame]");
 const demoMaximize = document.querySelector("[data-demo-maximize]");
+const demoLaunch = document.querySelector("[data-demo-launch]");
+const demoSpreadId = demoPanel.closest("[data-book-spread]").id;
 const reader = document.querySelector("[data-reader]");
 const book = document.querySelector("[data-book]");
 const viewport = document.querySelector("[data-book-viewport]");
@@ -131,7 +133,7 @@ function showBook(focusHeading = false) {
   const oldIndex = current;
   if (index === current && (index !== -1 || !cover.hidden)) return;
   current = index;
-  if (id !== "cierre" && isDemoMaximized()) closeDemo();
+  if (id !== demoSpreadId && isDemoMaximized()) closeDemo();
   if (index === -1) {
     clearTurn();
     cover.hidden = false;
@@ -147,7 +149,7 @@ function showBook(focusHeading = false) {
   if (oldIndex >= 0 && oldIndex !== index)
     animatePage(spreads[oldIndex], spreads[index], index > oldIndex);
   for (const spread of spreads) spread.hidden = spread.id !== id;
-  if (id === "cierre" && !demoFrame.hasAttribute("src")) {
+  if (id === demoSpreadId && !demoFrame.hasAttribute("src")) {
     demoFrame.src = demoFrame.dataset.src;
   }
   for (const link of links) {
@@ -207,19 +209,18 @@ function isDemoPopoverOpen() {
 }
 
 function isDemoMaximized() {
-  return (
-    document.fullscreenElement === demoPanel ||
-    isDemoPopoverOpen()
-  );
+  return document.fullscreenElement === demoPanel || isDemoPopoverOpen();
 }
 
 function updateDemoButton() {
   const maximized = isDemoMaximized();
-  demoMaximize.textContent = maximized ? "↙ Volver al libro" : "⛶ Maximizar";
-  demoMaximize.setAttribute(
-    "aria-label",
-    maximized ? "Restaurar el emulador al libro" : "Maximizar el emulador",
-  );
+  demoMaximize.hidden = !maximized;
+  demoLaunch.hidden = maximized;
+  demoFrame.inert = !maximized;
+  demoFrame.tabIndex = maximized ? 0 : -1;
+  if (maximized) demoMaximize.focus({ preventScroll: true });
+  else if (current >= 0 && spreads[current].id === demoSpreadId)
+    demoLaunch.focus({ preventScroll: true });
 }
 
 async function closeDemo() {
@@ -229,11 +230,8 @@ async function closeDemo() {
   updateDemoButton();
 }
 
-demoMaximize.addEventListener("click", async () => {
-  if (isDemoMaximized()) {
-    await closeDemo();
-    return;
-  }
+demoMaximize.addEventListener("click", closeDemo);
+demoLaunch.addEventListener("click", async () => {
   try {
     await demoPanel.requestFullscreen();
   } catch {

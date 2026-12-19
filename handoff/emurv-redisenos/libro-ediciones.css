@@ -150,3 +150,563 @@
     gap: 2px;
   }
 }
+
+/* Opening scene: a rigid, double-sided board and a loose guard leaf share the
+   spine's hinge. The actual reader stays mounted behind the decorative scene. */
+.revised-book {
+  --opening-duration: 1220ms;
+}
+.opening-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  overflow: clip;
+  pointer-events: none;
+  animation: opening-exit var(--opening-duration) linear both;
+}
+.opening-reader {
+  animation: opening-reader-reveal var(--opening-duration) linear both;
+}
+.opening-scene {
+  position: absolute;
+  transform-origin: left top;
+  animation: opening-position var(--opening-duration) linear both;
+}
+.opening-base,
+.opening-board-front-plane,
+.opening-leaf-front-plane,
+.opening-face {
+  position: absolute;
+  inset: 0;
+}
+.opening-base {
+  background:
+    linear-gradient(135deg, #071f1765, #06180ea0),
+    var(--cloth) var(--cloth-texture) center/400px;
+  border-radius: 3px 7px 7px 3px;
+  border: 1px solid #0c251b;
+  box-shadow:
+    0 3px 0 #0b241a,
+    0 6px 0 #0a2119,
+    0 0 24px 8px #fff1c62e;
+}
+.opening-block {
+  position: absolute;
+  inset: 9px 12px 10px 0;
+  border-radius: 2px;
+  background: repeating-linear-gradient(
+    0deg,
+    #b4a079 0 1px,
+    #e6d7b8 1px 2.5px,
+    #c9b790 2.5px 3.5px
+  );
+  border: 1px solid #a38d65;
+  box-shadow: 0 3px 2px #0e211a99;
+}
+.opening-page-slot {
+  position: absolute;
+  overflow: hidden;
+}
+.opening-page-slot .book-page {
+  transform-origin: left top;
+  box-sizing: border-box;
+}
+.opening-page-shadow {
+  position: absolute;
+  inset: 12px 12px 14px 0;
+  background: linear-gradient(
+    90deg,
+    #211d13a8,
+    #30271939 48%,
+    transparent 100%
+  );
+  transform-origin: left center;
+  animation: opening-cast var(--opening-duration) linear both;
+}
+.opening-desk-shadow {
+  position: absolute;
+  inset: 0 -5% 0 -91%;
+  background: radial-gradient(
+    ellipse at 59% 57%,
+    #101c16b0,
+    #101c1640 52%,
+    transparent 72%
+  );
+  transform: translate(3%, 4%) scaleX(0.54);
+  transform-origin: 55% 50%;
+  animation: opening-desk-shadow var(--opening-duration) linear both;
+}
+.opening-spine {
+  position: absolute;
+  inset: 0 auto 0 -2%;
+  width: 4%;
+  border-radius: 7px 3px 3px 7px;
+  background:
+    linear-gradient(
+      90deg,
+      #0b2118,
+      #47654e 30%,
+      #102e22 54%,
+      #0d261d 85%,
+      #6b79534d
+    ),
+    var(--cloth) var(--cloth-texture) center/400px;
+  transform: translateZ(1px);
+  box-shadow: -2px 2px 4px #10231760;
+}
+.opening-ribbon {
+  position: absolute;
+  top: calc(100% - 7px);
+  left: 8px;
+  width: 22px;
+  height: 42px;
+  background: linear-gradient(90deg, #552626, #a64b42 45%, #70302c);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 52% 84%, 0 100%);
+  transform-origin: top center;
+  animation: opening-ribbon var(--opening-duration) linear both;
+}
+/* Each side lives in the same 3D scene, with its hinge on the adjoining
+   edge. Switch faces at the edge-on pose, avoiding nested backfaces. */
+.opening-board-front-plane {
+  transform-style: preserve-3d;
+  transform-origin: left center;
+  animation:
+    opening-board-front-motion var(--opening-duration) linear both,
+    opening-board-front-visibility var(--opening-duration) steps(1, end) both;
+}
+.opening-board-back-plane {
+  position: absolute;
+  top: 0;
+  right: 100%;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transform-origin: right center;
+  animation:
+    opening-board-back-motion var(--opening-duration) linear both,
+    opening-board-back-visibility var(--opening-duration) steps(1, end) both;
+}
+.opening-leaf-front-plane {
+  transform-origin: left center;
+  animation:
+    opening-leaf-front-motion var(--opening-duration) linear both,
+    opening-leaf-front-visibility var(--opening-duration) steps(1, end) both;
+}
+.opening-leaf-back-plane {
+  position: absolute;
+  top: 0;
+  right: 100%;
+  width: 100%;
+  height: 100%;
+  transform-origin: right center;
+  animation:
+    opening-leaf-back-motion var(--opening-duration) linear both,
+    opening-leaf-back-visibility var(--opening-duration) steps(1, end) both;
+}
+.opening-face {
+  overflow: hidden;
+  border-radius: 3px 6px 6px 3px;
+}
+.opening-board-front {
+  background: #173d30 var(--cloth-texture) center/400px;
+}
+.opening-board-front::after,
+.opening-board-back::after,
+.opening-leaf-front::after,
+.opening-leaf-back::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    #0b1b1590,
+    transparent 22%,
+    #fff3d82c 66%,
+    #14251f27
+  );
+  animation: opening-face-light var(--opening-duration) linear both;
+}
+.opening-board-back {
+  background:
+    linear-gradient(90deg, #352e1d29, transparent 9%, #a68a5535 98%),
+    #efe4c8 var(--paper-texture) center/720px;
+  border: 13px solid #183e2f;
+  border-image: none;
+  box-shadow:
+    inset 0 0 0 1px #bca477,
+    inset 0 2px 5px #6b5a3829;
+}
+.opening-board-edge {
+  position: absolute;
+  top: 0;
+  right: -2.5px;
+  width: 5px;
+  height: 100%;
+  background: linear-gradient(90deg, #0e261b, #63765a, #183a2d);
+  transform: rotateY(90deg);
+  border-radius: 2px;
+}
+.opening-board-back-plane .opening-board-edge {
+  left: -2.5px;
+  right: auto;
+}
+.opening-leaf-front,
+.opening-leaf-back {
+  background: #f6f0dc var(--paper-texture) center/720px;
+  border-radius: 2px;
+}
+.opening-leaf-front {
+  inset: 14px 18px 21px 0;
+  box-shadow: inset -1px 0 #bba57c;
+}
+.opening-leaf-back {
+  background: transparent;
+}
+.opening-leaf-back::after,
+.opening-leaf-front::after {
+  animation: opening-leaf-light var(--opening-duration) linear both;
+  background: linear-gradient(
+    90deg,
+    #715b354d,
+    transparent 38%,
+    #fff2c74d 72%,
+    #59401e35
+  );
+}
+.revised-book .opening-board-art,
+.revised-book .opening-binding-art,
+.revised-book .opening-original {
+  position: absolute;
+  max-width: none;
+  margin: 0;
+  transition: none;
+}
+.revised-book .opening-board-art,
+.revised-book .opening-binding-art {
+  transform-origin: left top;
+}
+.opening-binding-art {
+  /* The original photographed spine, edges and ribbon remain in place while
+     the clipped front board begins its independent rotation. */
+  clip-path: polygon(0 0, 6.5% 0, 6.5% 90.2%, 98% 90.2%, 98% 100%, 0 100%);
+  animation: opening-binding var(--opening-duration) linear both;
+}
+.opening-binding-art .book-object {
+  filter: none;
+}
+@keyframes opening-binding {
+  0%,
+  18% {
+    opacity: 1;
+  }
+  40%,
+  100% {
+    opacity: 0;
+  }
+}
+.opening-board-art .book-object {
+  filter: none;
+}
+.revised-book .opening-original {
+  animation: opening-photo var(--opening-duration) linear both;
+}
+.opening-stacked .opening-board-front-plane {
+  animation-name:
+    opening-board-front-stacked-motion, opening-board-front-stacked-visibility;
+}
+.opening-stacked .opening-board-back-plane {
+  animation-name:
+    opening-board-back-stacked-motion, opening-board-back-stacked-visibility;
+}
+.opening-stacked .opening-block {
+  inset: 7px;
+}
+.opening-stacked .opening-ribbon {
+  display: none;
+}
+.opening-compact {
+  animation-name: opening-position-compact;
+}
+@keyframes opening-position-compact {
+  0%,
+  8% {
+    transform: var(--opening-start);
+    animation-timing-function: cubic-bezier(0.35, 0.05, 0.25, 1);
+  }
+  70% {
+    transform: var(--opening-middle);
+    animation-timing-function: cubic-bezier(0.42, 0.02, 0.26, 1);
+  }
+  88%,
+  100% {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+}
+@keyframes opening-position {
+  0%,
+  8% {
+    transform: var(--opening-start);
+    animation-timing-function: cubic-bezier(0.35, 0.05, 0.25, 1);
+  }
+  86%,
+  100% {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+}
+@keyframes opening-board-front-motion {
+  0%,
+  8% {
+    transform: perspective(var(--opening-depth)) translateZ(6px) rotateY(0);
+    animation-timing-function: cubic-bezier(0.35, 0.02, 0.72, 0.54);
+  }
+  35%,
+  100% {
+    transform: perspective(var(--opening-depth)) translateZ(2px) rotateY(-90deg);
+  }
+}
+@keyframes opening-board-back-motion {
+  0%,
+  35% {
+    transform: perspective(var(--opening-depth)) translateZ(2px) rotateY(90deg);
+    animation-timing-function: cubic-bezier(0.2, 0.5, 0.3, 1);
+  }
+  77%,
+  100% {
+    transform: perspective(var(--opening-depth)) translateZ(0) rotateY(0);
+  }
+}
+@keyframes opening-board-front-visibility {
+  0% {
+    visibility: visible;
+  }
+  35%,
+  100% {
+    visibility: hidden;
+  }
+}
+@keyframes opening-board-back-visibility {
+  0% {
+    visibility: hidden;
+  }
+  35%,
+  100% {
+    visibility: visible;
+  }
+}
+@keyframes opening-leaf-front-motion {
+  0%,
+  20% {
+    transform: perspective(var(--opening-depth)) translateZ(3px) rotateY(0)
+      skewY(0);
+    animation-timing-function: cubic-bezier(0.42, 0.02, 0.72, 0.55);
+  }
+  52%,
+  100% {
+    transform: perspective(var(--opening-depth)) translateZ(4px) rotateY(-90deg)
+      skewY(-1.2deg);
+  }
+}
+@keyframes opening-leaf-back-motion {
+  0%,
+  52% {
+    transform: perspective(var(--opening-depth)) translateZ(4px) rotateY(90deg)
+      skewY(-1.2deg);
+    animation-timing-function: cubic-bezier(0.25, 0.45, 0.26, 1);
+  }
+  88%,
+  100% {
+    transform: perspective(var(--opening-depth)) translateZ(7px) rotateY(0)
+      skewY(0);
+  }
+}
+@keyframes opening-leaf-front-visibility {
+  0% {
+    visibility: visible;
+  }
+  52%,
+  100% {
+    visibility: hidden;
+  }
+}
+@keyframes opening-leaf-back-visibility {
+  0% {
+    visibility: hidden;
+  }
+  52%,
+  100% {
+    visibility: visible;
+  }
+}
+@keyframes opening-board-front-stacked-motion {
+  0%,
+  8% {
+    transform: perspective(var(--opening-depth)) translateZ(6px) rotateY(0);
+    animation-timing-function: cubic-bezier(0.35, 0.02, 0.72, 0.54);
+  }
+  43%,
+  100% {
+    transform: perspective(var(--opening-depth)) translateZ(2px) rotateY(-90deg);
+  }
+}
+@keyframes opening-board-back-stacked-motion {
+  0%,
+  43% {
+    transform: perspective(var(--opening-depth)) translateZ(2px) rotateY(90deg);
+    animation-timing-function: cubic-bezier(0.2, 0.5, 0.3, 1);
+  }
+  90%,
+  100% {
+    transform: perspective(var(--opening-depth)) translateZ(0) rotateY(25deg);
+  }
+}
+@keyframes opening-board-front-stacked-visibility {
+  0% {
+    visibility: visible;
+  }
+  43%,
+  100% {
+    visibility: hidden;
+  }
+}
+@keyframes opening-board-back-stacked-visibility {
+  0% {
+    visibility: hidden;
+  }
+  43%,
+  100% {
+    visibility: visible;
+  }
+}
+@keyframes opening-photo {
+  0%,
+  8% {
+    opacity: 1;
+  }
+  8.01%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes opening-cast {
+  0% {
+    opacity: 0.72;
+    transform: scaleX(1);
+  }
+  27% {
+    opacity: 0.9;
+    transform: scaleX(0.8);
+  }
+  48% {
+    opacity: 0.66;
+    transform: scaleX(0.4);
+  }
+  75% {
+    opacity: 0.4;
+    transform: scaleX(0.17);
+  }
+  90%,
+  100% {
+    opacity: 0;
+    transform: scaleX(0.04);
+  }
+}
+@keyframes opening-desk-shadow {
+  0% {
+    opacity: 0.45;
+    transform: translate(24%, 4%) scaleX(0.54);
+  }
+  44% {
+    opacity: 0.85;
+    transform: translate(9%, 5%) scaleX(0.85);
+  }
+  83%,
+  100% {
+    opacity: 0.55;
+    transform: translate(3%, 3%) scaleX(1);
+  }
+}
+@keyframes opening-face-light {
+  0% {
+    opacity: 0;
+  }
+  40% {
+    opacity: 0.8;
+  }
+  78%,
+  100% {
+    opacity: 0.15;
+  }
+}
+@keyframes opening-leaf-light {
+  0%,
+  22% {
+    opacity: 0.08;
+  }
+  52% {
+    opacity: 0.8;
+  }
+  88%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes opening-ribbon {
+  0% {
+    transform: rotate(-8deg);
+  }
+  41% {
+    transform: rotate(4deg);
+  }
+  72%,
+  100% {
+    transform: rotate(-2deg);
+  }
+}
+@keyframes opening-reader-reveal {
+  0%,
+  85% {
+    opacity: 0;
+  }
+  98%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes opening-exit {
+  0%,
+  88% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 810px) {
+  .revised-book {
+    --opening-duration: 960ms;
+  }
+}
+/* Keep the typography proportional to the physical board in low landscape
+   viewports, where the cover itself is constrained by the screen height. */
+@container (max-width: 280px) {
+  .revised-book .cover-institution {
+    font-size: 2.8cqw;
+  }
+  .revised-book .cover-symbol {
+    width: 11cqw;
+  }
+  .revised-book .cover-title > p {
+    font-size: 12cqw;
+  }
+  .revised-book .cover-title h1 {
+    font-size: 5.15cqw;
+  }
+  .revised-book .cover-bottom {
+    font-size: 2.55cqw;
+  }
+  .revised-book .cover-bottom .cover-author {
+    font-size: 4.2cqw;
+  }
+}

@@ -143,3 +143,50 @@ Ambas ediciones reutilizan las capturas originales, la tapa y las texturas del l
 Los resultados históricos se contrastaron con la documentación del repositorio EmuRV-TFG local y con la revisión de `origin/main` disponible. Los enlaces a informes técnicos, CSV y código referencian el commit remoto conocido `d860eaf1888ba5056b3dd44755d8766adcc26cfc`. El protocolo SUS pendiente y el recuento de 440 pruebas de julio se cotejaron con la documentación local. Se conserva la distinción entre el intérprete web y la aplicación de escritorio.
 
 Propuestas locales, en español. Acceso a la página técnica bilingüe desde el cierre de la edición ampliada.
+
+### Apertura de la edición 07 · 19/12/2026
+
+El diagnóstico de `fa17adc` mostró que la portada fotografiada se ocultaba de golpe y la tapa animada aparecía aproximadamente 259 px a la derecha y con otra proporción (1440 × 900). Además, la cara posterior de la tapa no se mostraba durante la segunda mitad del giro. Se investigó el movimiento de libros encuadernados y se contrastaron cuatro enfoques con tres agentes independientes (mecánica y materiales, tecnología y auditoría visual).
+
+| Enfoque evaluado | Resultado de la evaluación |
+|---|---|
+| CSS 3D y animaciones nativas | Permite girar superficies rígidas con espesor y animar la iluminación. Buen encaje con la tapa dura y el DOM existente. |
+| FLIP, Motion o GSAP Flip | Resuelve el desplazamiento entre la portada centrada y el lector abierto; las bibliotecas aportarían coordinación, aunque las mediciones necesarias son sencillas en esta edición. |
+| StPageFlip y Turn.js | Ofrecen curvatura y gestos de hojeo. Integrarlos exigiría adaptar los capítulos, la disposición móvil y las páginas con controles e iframe. |
+| Three.js/WebGL | Permite modelar hojas deformables, profundidad y luz tridimensional. Implica texturizar o sincronizar el DOM con una escena gráfica y añade peso y trabajo de mantenimiento. |
+
+Se eligió CSS 3D con medición de tipo FLIP escrita en JavaScript nativo. Se reutilizan la fotografía de portada, las inscripciones HTML, las texturas de buckram y papel, las páginas y la cinta original. El recorte de la fotografía conserva la unión entre la cubierta y la encuadernación durante el comienzo de la animación. La tapa y la guarda se representan mediante planos con bisagras opuestas, cada uno con perspectiva propia. Las dos caras cambian su visibilidad cuando están de canto, evitando los problemas de composición observados en WebKit. La hoja tiene una flexión visual aproximada mediante inclinación y sombras; no se resuelve una malla física de papel.
+
+La secuencia dura 1,22 s en escritorio y 0,96 s en formato apilado. Primero se conserva la posición de la cubierta real, luego la tapa se levanta mientras el volumen se recentra. El interior de la tapa y la guarda aparecen con desfase. La guarda se posa sobre el lado izquierdo y los controles del lector aparecen al final. En ventanas horizontales de poca altura se limita la escala durante el giro antes de llegar al tamaño de lectura. Las capas decorativas son inertes y temporales. Escape, el cambio de orientación/tamaño y el ajuste de movimiento reducido finalizan la apertura; los enlaces directos mantienen el acceso inmediato. El emulador conserva su instancia original.
+
+**Referencias de investigación y diseño**
+
+- [University of Illinois Library — General Collections Book Repairs](https://publish.illinois.edu/conservationlab/2021/10/08/general-collections-book-repairs/) y [CCAHA — Illustrated Guide to Book Terminology](https://ccaha.org/sites/default/files/attachments/2018-05/Illustrated%20Guide%20to%20Book%20Terminology%20Part%20One.pdf): estructura de una encuadernación, tablero, guarda y articulación.
+- [Helix Binders — Thesis Binding](https://www.helixbinders.co.uk/gallery/thesis-binding/566/) y [The History List — Hardcover Endpapers](https://store.thehistorylist.com/products/1984-by-george-orwell): referencias visuales de cubierta y guardas físicas.
+- [University of Waikato — How to Turn the Page](https://researchcommons.waikato.ac.nz/bitstream/10289/1333/1/how%20to%20turn%20the%20page.pdf): modelos de deformación de hojas y geometría del bloque.
+- [W3C — CSS Transforms Level 2](https://www.w3.org/TR/css-transforms-2/), [Codrops — Animated Books with CSS 3D Transforms](https://tympanus.net/codrops/2013/07/11/animated-books-with-css-3d-transforms/) y [Paul Lewis — FLIP Your Animations](https://aerotwist.com/blog/flip-your-animations/): perspectiva, rotación sobre bisagra y continuidad geométrica.
+- [GSAP Flip](https://gsap.com/docs/v3/Plugins/Flip/), [Motion Animate](https://motion.dev/docs/animate), [StPageFlip](https://github.com/Nodlik/StPageFlip), [Turn.js](https://github.com/blasten/turn.js) y [Three.js WebGLRenderer](https://threejs.org/docs/pages/WebGLRenderer.html): alternativas técnicas y compatibilidad con el lector.
+
+Se buscaron referencias de encuadernaciones mediante búsqueda visual y se consultaron el MCP de Canva («encuadernación», «libro tesis») y el directorio de plugins de recursos gráficos. Los resultados accesibles de Canva no aportaron un recurso adecuado; se encontraron plugins de imágenes de stock sin instalar. Se mantuvieron los materiales generados para esta edición sin importar fotografías externas ni generar texturas adicionales. La skill de movimiento de Chambito aportó pautas de continuidad y revisión de fotogramas, junto con las de auditoría y diseño de producto.
+
+**Iteraciones y verificación**
+
+Se inspeccionaron capturas durante la apertura en ambos motores. Se corrigieron la duplicación visual del título, la pérdida del marcapáginas al separar la fotografía, el ocultamiento de la guarda al aterrizar y la inversión de caras que se observó específicamente en WebKit. Se ajustaron la perspectiva y la velocidad para mantener continuidad en el instante en que cada superficie queda de canto. También se corrigió la tipografía de la tapa en ventanas horizontales bajas mediante una consulta de contenedor.
+
+La prueba funcional recorrió los ocho pliegos de la edición 07 en Chromium a 1920 × 1080, 1440 × 900, 1440 × 768, 1024 × 768, 811 × 740, 810 × 900, 390 × 844, 320 × 568 y 844 × 390, y en WebKit a 1440 × 900, 390 × 844 y 844 × 390. Se verificaron la apertura con Enter, el toque en formato móvil, el retorno a portada, el cambio de capítulo, la traza RV32I, la navegación por URL e historial, la interrupción del giro, el cambio de tamaño, el movimiento reducido y la ejecución de Hola Mundo con conservación de la sesión al cerrar y reabrir el libro. Los recorridos automatizados terminaron sin errores JavaScript ni desbordamiento horizontal. Las pruebas móviles se realizaron mediante emulación de viewport y tacto, no en un teléfono físico.
+
+**Rendimiento de la apertura**
+
+Se compararon tres aperturas por versión y condición en Chromium headless, 1440 × 900 a densidad 1x, con recursos iniciales de portada cargados y servidor local. Se registraron intervalos de `requestAnimationFrame` mientras existía la capa de apertura y las tareas largas posteriores al clic. Las medianas se redondearon a milisegundos. El intervalo de rAF es una aproximación de la cadencia de actualización, no una medición de fotogramas presentados por la pantalla.
+
+| Medida | Versión anterior | Versión nueva |
+|---|---:|---:|
+| Duración observada de la capa (CPU normal) | 683 ms | 1 300 ms |
+| P95 de intervalo rAF (CPU normal) | 17 ms | 33 ms |
+| Mayor intervalo rAF (CPU normal) | 33 ms | 50 ms |
+| Tareas largas (>50 ms, CPU normal) | 0 | 0 |
+| P95 de intervalo rAF (CPU 4× ralentizada) | 33 ms | 33 ms |
+| Mayor intervalo rAF (CPU 4× ralentizada) | 150 ms | 150 ms |
+| Tarea larga de apertura (CPU 4× ralentizada) | 147 ms | 144 ms |
+
+La apertura nueva realiza más trabajo gráfico y la prueba normal headless no sostuvo 60 FPS en todos los intervalos. La medición lenta sigue mostrando el coste de preparar el lector y su altura uniforme, compartido por la versión anterior. Los cambios de movimiento se concentran en transformaciones, opacidad y el cambio de visibilidad de caras; no hay un bucle JavaScript de dibujo ni mediciones de layout por fotograma. Se añadieron aproximadamente 4,6 KiB comprimidos de CSS y JavaScript, sin nuevas dependencias ni archivos gráficos adicionales. Las pruebas adicionales de Brave headless mostraron más variabilidad de programación de fotogramas y no se utilizaron para calcular la tabla.

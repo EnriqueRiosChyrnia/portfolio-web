@@ -30,8 +30,11 @@ const chapterSelect = document.querySelector(".chapter-select");
 let current = -1;
 let turnTimeout;
 let turnUnderlay;
+let openingLayer;
+let openingFinish;
 
 function clearTurn() {
+  clearOpening();
   window.clearTimeout(turnTimeout);
   turningPage.hidden = true;
   turningPage.className = "page-turn";
@@ -85,15 +88,207 @@ function animatePage(oldSpread, newSpread, forward) {
   turnTimeout = window.setTimeout(clearTurn, 820);
 }
 
-function animateCover() {
-  clearTurn();
-  if (!desktop.matches || reducedMotion.matches) return;
-  const print = cover.querySelector(".cover-print").cloneNode(true);
-  print.inert = true;
-  turningPage.append(print);
-  turningPage.hidden = false;
-  turningPage.classList.add("turn-cover", "turn-forward");
-  turnTimeout = window.setTimeout(clearTurn, 660);
+// The photographic cover contains the spine, page edge and ribbon as well as
+// the front board. These fractions isolate its flat board for the hinged face.
+const boardCrop = { x: 0.065, y: 0.037, width: 0.9, height: 0.865 };
+
+function captureCover() {
+  const original = cover.querySelector(".closed-book");
+  const bounds = original.getBoundingClientRect();
+  const width = original.offsetWidth;
+  const height = original.offsetHeight;
+  if (!width || !height) return null;
+  const matrix = new DOMMatrixReadOnly(getComputedStyle(original).transform);
+  const angle = Math.atan2(matrix.b, matrix.a);
+  const centerX = bounds.x + bounds.width / 2;
+  const centerY = bounds.y + bounds.height / 2;
+  const artwork = original.cloneNode(true);
+  artwork.querySelector(".cover-hit").remove();
+  const image = artwork.querySelector(".book-object");
+  const originalImage = original.querySelector(".book-object");
+  image.src = originalImage.currentSrc || originalImage.src;
+  image.removeAttribute("srcset");
+  image.removeAttribute("sizes");
+  artwork.inert = true;
+  return { artwork, width, height, centerX, centerY, angle };
+}
+
+function openingPart(parent, className) {
+  const part = document.createElement("div");
+  part.className = className;
+  parent.append(part);
+  return part;
+}
+
+function openingArtwork(parent, source, className, styles) {
+  const artwork = source.artwork.cloneNode(true);
+  artwork.classList.add(className);
+  Object.assign(artwork.style, {
+    width: `${source.width}px`,
+    height: `${source.height}px`,
+    ...styles,
+  });
+  parent.append(artwork);
+  return artwork;
+}
+
+function openingPage(parent, spread, side, x, y) {
+  const original = spread.querySelector(side);
+  const rect = original.getBoundingClientRect();
+  const slot = openingPart(parent, "opening-page-slot");
+  Object.assign(slot.style, {
+    left: `${x}px`,
+    top: `${y}px`,
+    width: `${rect.width}px`,
+    height: `${rect.height}px`,
+  });
+  const page = clonePage(spread, side);
+  Object.assign(page.style, {
+    width: `${original.offsetWidth}px`,
+    height: `${original.offsetHeight}px`,
+    minHeight: "0",
+    transform: `scale(${rect.width / original.offsetWidth}, ${rect.height / original.offsetHeight})`,
+  });
+  slot.append(page);
+  return slot;
+}
+
+function clearOpening(finish = false) {
+  if (!openingLayer) return;
+  const onFinish = openingFinish;
+  openingFinish = null;
+  openingLayer.remove();
+  openingLayer = null;
+  reader.classList.remove("opening-reader");
+  reader.inert = false;
+  if (finish) onFinish?.();
+}
+
+function animateCover(source, spread, onFinish) {
+  if (!source || reducedMotion.matches) return false;
+  const bounds = book.getBoundingClientRect();
+  const left = spread.querySelector(".verso").getBoundingClientRect();
+  const right = spread.querySelector(".recto").getBoundingClientRect();
+  const stacked = !desktop.matches;
+  const hingeX = stacked ? bounds.left : right.left;
+  const top = bounds.top;
+  const width = stacked ? bounds.width : bounds.right - hingeX;
+  const height = stacked
+    ? left.bottom - top + (right.top - left.bottom)
+    : bounds.height;
+  if (width <= 0 || height <= 0) return false;
+
+  // FLIP: measure the real closed book and final reader once. Only the
+  // transform of this temporary, noninteractive scene changes during motion.
+  const offsetX = (boardCrop.x - 0.5) * source.width;
+  const offsetY = (boardCrop.y - 0.5) * source.height;
+  const cos = Math.cos(source.angle);
+  const sin = Math.sin(source.angle);
+  const startX = source.centerX + offsetX * cos - offsetY * sin;
+  const startY = source.centerY + offsetX * sin + offsetY * cos;
+  const startScaleX = (source.width * boardCrop.width) / width;
+  const startScaleY = (source.height * boardCrop.height) / height;
+  const artScaleX = 1 / startScaleX;
+  const artScaleY = 1 / startScaleY;
+  const layer = document.createElement("div");
+  layer.className = `opening-layer${stacked ? " opening-stacked" : ""}`;
+  layer.setAttribute("aria-hidden", "true");
+  layer.inert = true;
+  const scene = openingPart(layer, "opening-scene");
+  Object.assign(scene.style, {
+    left: `${hingeX}px`,
+    top: `${top}px`,
+    width: `${width}px`,
+    height: `${height}px`,
+  });
+  scene.style.setProperty(
+    "--opening-start",
+    `translate(${startX - hingeX}px, ${startY - top}px) rotate(${source.angle}rad) scale(${startScaleX}, ${startScaleY})`,
+  );
+  scene.style.setProperty(
+    "--opening-depth",
+    `${Math.max(1600, width * 5.8)}px`,
+  );
+  if (!stacked && window.innerHeight < 560) {
+    const safeTop =
+      document.querySelector(".book-top").getBoundingClientRect().bottom + 12;
+    const middleScale = Math.min(
+      1,
+      (window.innerHeight - safeTop - 14) / height,
+      (window.innerWidth - 32) / (width * 2),
+    );
+    scene.classList.add("opening-compact");
+    scene.style.setProperty(
+      "--opening-middle",
+      `translate(0, ${safeTop - top}px) scale(${middleScale})`,
+    );
+  }
+  openingPart(scene, "opening-desk-shadow");
+  const base = openingPart(scene, "opening-base");
+  openingPart(base, "opening-block");
+  const visiblePage = stacked ? left : right;
+  openingPage(
+    base,
+    spread,
+    stacked ? ".verso" : ".recto",
+    visiblePage.left - hingeX,
+    visiblePage.top - top,
+  );
+  openingPart(base, "opening-page-shadow");
+  const binding = openingArtwork(scene, source, "opening-binding-art", {
+    left: `${-source.width * boardCrop.x * artScaleX}px`,
+    top: `${-source.height * boardCrop.y * artScaleY}px`,
+    transform: `translateZ(2px) scale(${artScaleX}, ${artScaleY})`,
+  });
+  binding.querySelector(".cover-print").remove();
+  openingPart(scene, "opening-spine");
+  openingPart(scene, "opening-ribbon");
+
+  if (!stacked) {
+    const leafFront = openingPart(scene, "opening-leaf-front-plane");
+    openingPart(leafFront, "opening-face opening-leaf-front");
+  }
+
+  const boardFront = openingPart(scene, "opening-board-front-plane");
+  const front = openingPart(boardFront, "opening-face opening-board-front");
+  openingArtwork(front, source, "opening-board-art", {
+    left: `${-source.width * boardCrop.x * artScaleX}px`,
+    top: `${-source.height * boardCrop.y * artScaleY}px`,
+    transform: `scale(${artScaleX}, ${artScaleY})`,
+  });
+  openingPart(boardFront, "opening-board-edge");
+  const boardBack = openingPart(scene, "opening-board-back-plane");
+  openingPart(boardBack, "opening-face opening-board-back");
+  openingPart(boardBack, "opening-board-edge");
+  if (!stacked) {
+    // Separate planes on opposite sides of the hinge avoid nested backface
+    // compositing errors in WebKit while giving both sides the same trajectory.
+    const leafBack = openingPart(scene, "opening-leaf-back-plane");
+    const back = openingPart(leafBack, "opening-face opening-leaf-back");
+    openingPage(
+      back,
+      spread,
+      ".verso",
+      left.left - (hingeX - width),
+      left.top - top,
+    );
+  }
+  openingArtwork(layer, source, "opening-original", {
+    left: `${source.centerX - source.width / 2}px`,
+    top: `${source.centerY - source.height / 2}px`,
+    transform: `rotate(${source.angle}rad)`,
+  });
+
+  openingLayer = layer;
+  openingFinish = onFinish;
+  reader.inert = true;
+  reader.classList.add("opening-reader");
+  document.body.append(layer);
+  layer.addEventListener("animationend", (event) => {
+    if (event.target !== layer || openingLayer !== layer) return;
+    clearOpening(true);
+  });
+  return true;
 }
 
 function fitBook() {
@@ -129,9 +324,17 @@ function showBook(focusHeading = false) {
   const index = spreads.findIndex((spread) => spread.id === id);
   const oldIndex = current;
   if (index === current && (index !== -1 || !cover.hidden)) {
-    if (showDemo) focusDemo();
+    if (showDemo) {
+      if (openingLayer) openingFinish = focusDemo;
+      else focusDemo();
+    }
     return;
   }
+  const source =
+    oldIndex < 0 && index >= 0 && focusHeading && !reducedMotion.matches
+      ? captureCover()
+      : null;
+  clearOpening();
   current = index;
   if (id !== demoSpreadId && isDemoMaximized()) closeDemo();
   if (index === -1) {
@@ -167,15 +370,15 @@ function showBook(focusHeading = false) {
   chapterSelect.value = id;
   if (oldIndex < 0) {
     fitBook();
-    if (focusHeading) animateCover();
   }
-  if (showDemo) {
-    focusDemo();
-  } else {
-    if (focusHeading)
+  const finishNavigation = () => {
+    if (showDemo) focusDemo();
+    else if (focusHeading)
       spreads[index].querySelector("h2").focus({ preventScroll: true });
-    window.scrollTo({ top: 0, behavior: "instant" });
-  }
+  };
+  window.scrollTo({ top: 0, behavior: "instant" });
+  if (!animateCover(source, spreads[index], finishNavigation))
+    finishNavigation();
 }
 function focusDemo() {
   demoLaunch.focus({ preventScroll: true });
@@ -187,6 +390,10 @@ chapterSelect.addEventListener("change", () => {
 });
 window.addEventListener("hashchange", () => showBook(true));
 window.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && openingLayer) {
+    clearOpening(true);
+    return;
+  }
   if (
     current < 0 ||
     event.defaultPrevented ||
@@ -282,7 +489,9 @@ window.addEventListener("keydown", (event) => {
 showBook();
 document.fonts.ready.then(fitBook);
 let resizeFrame;
+reducedMotion.addEventListener("change", () => clearOpening(true));
 window.addEventListener("resize", () => {
+  clearOpening(true);
   clearTurn();
   window.cancelAnimationFrame(resizeFrame);
   resizeFrame = window.requestAnimationFrame(fitBook);

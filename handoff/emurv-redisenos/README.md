@@ -107,3 +107,26 @@ Se profundizó el tono de la tela de la contratapa, se hicieron visibles los can
 ### Giro de hoja a doble cara
 
 La animación de lectura muestra el anverso de la hoja saliente y el reverso de la siguiente, conserva la página enfrentada hasta que la hoja se posa, y añade flexión visual de las esquinas, variación de luz y sombra proyectada. Se comprobaron el avance, retroceso, navegación rápida y movimiento reducido en Chromium, incluyendo la limpieza de las capas transitorias al terminar el giro.
+
+### Rendimiento del libro y la demo
+
+Comparación con el commit `dcb2178`, en Chromium mediante Playwright, desde el servidor HTTP local. Tres sesiones nuevas por versión, caché desactivada, ventana de 1440 × 900 a densidad 1x, CPU ralentizada 4 veces, 4 Mb/s de descarga y 40 ms de latencia simulada. Las cifras de tiempo son medianas. Los bytes incluyen el HTML y las transferencias de recursos registradas por Resource Timing. Se midió el índice tras la animación y la estabilización de la red, antes de pulsar la demo.
+
+| Medida | Antes | Después |
+|---|---:|---:|
+| Transferencia inicial de portada | 966 540 B | 596 333 B |
+| Transferencia adicional al abrir el libro | 1 479 165 B | 299 656 B |
+| Transferencia acumulada hasta el índice | 2 445 705 B | 895 989 B |
+| Largest Contentful Paint de portada | 2 140 ms | 1 172 ms |
+| Tiempo acumulado por encima de 50 ms en tareas largas, hasta el índice | 163 ms | 73 ms |
+| Mayor intervalo entre fotogramas al abrir la portada | 117 ms | 117 ms |
+| Mayor intervalo entre fotogramas durante el primer giro de hoja | 17 ms | 17 ms |
+| Desde el clic de ampliación hasta el control Ensamblar visible | 82 ms | 1 522 ms |
+
+Las texturas WebP de 540 px (tapa), 400 px (tela) y 720 px (papel) se derivaron de las imágenes originales con remuestreo Lanczos y calidad 98. El navegador selecciona los originales cuando la densidad de pantalla lo requiere. Las capturas a 1440 × 900 de portada e índice conservaron sus dimensiones y composición. La diferencia absoluta media por canal quedó por debajo de un nivel RGB sobre 255 en ambas capturas, con SSIM de 0,968 y 0,980 respectivamente. Las texturas derivadas pueden presentar pequeñas diferencias de grano.
+
+La demo ahora muestra una captura del propio entorno de 1100 × 780, codificada en WebP sin pérdidas. El documento interactivo se carga al pulsar «Probar emulador» y permanece montado después de cerrar la vista ampliada. Se evitó también descargar las texturas de páginas ocultas durante la medición de sus alturas. La contrapartida es una espera en la primera ampliación, con un indicador de carga durante ese intervalo.
+
+Se comprobó la apertura y navegación a 1440, 1024, 810, 390 y 320 px, la selección de imágenes originales a alta densidad, el giro de página, la ampliación alternativa cuando falla la API de pantalla completa y la conservación del estado al regresar al índice. Se ejecutaron los ejemplos de Hola Mundo, suma interactiva (12 + 30 = 42) y sprites. Estas mediciones locales simuladas permiten comparar las dos versiones bajo iguales condiciones. El rendimiento real depende del dispositivo, la red y el servidor de publicación.
+
+Se repitieron tres sesiones por versión a densidad 2x (Retina), con la misma ventana y simulación. La portada conservó el archivo original y su LCP quedó prácticamente igual (2 076 frente a 2 108 ms). La transferencia acumulada hasta que terminaron de cargar las texturas del índice bajó de 2 445 705 a 1 818 172 B (26 %); la transferencia adicional al abrir el libro bajó de 1 479 165 a 849 516 B. El primer acceso a la demo tardó 1 540 ms de mediana después de la optimización. También se verificó el acceso al libro y a la demo mediante `file://`.

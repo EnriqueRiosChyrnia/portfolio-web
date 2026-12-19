@@ -29,6 +29,12 @@
           <img
             class="book-object"
             src="assets/libro/tapa-tesis.webp"
+            srcset="
+              assets/libro/tapa-tesis-540.webp  540w,
+              assets/libro/tapa-tesis.webp     1024w
+            "
+            sizes="(max-width: 580px) 90vw, 514px"
+            fetchpriority="high"
             alt=""
             width="1024"
             height="1536"
@@ -248,10 +254,28 @@
                         </button>
                       </div>
                       <div class="book-demo-viewport" data-demo-viewport>
+                        <img
+                          class="demo-print-preview"
+                          data-demo-preview
+                          src="assets/libro/demo-preview.webp"
+                          width="1100"
+                          height="780"
+                          loading="lazy"
+                          alt=""
+                        />
+                        <p
+                          class="demo-loading"
+                          data-demo-loading
+                          role="status"
+                          hidden
+                        >
+                          Cargando emulador…
+                        </p>
                         <iframe
                           data-demo-frame
                           data-src="../../assets/emurv/emurv-demo.html"
                           title="EmuRV: demo web interactiva"
+                          hidden
                           inert
                           tabindex="-1"
                           width="1100"

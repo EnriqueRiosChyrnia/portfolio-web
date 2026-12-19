@@ -2,6 +2,8 @@ const cover = document.querySelector("[data-cover]");
 const demoPanel = document.querySelector("[data-book-demo]");
 const demoViewport = document.querySelector("[data-demo-viewport]");
 const demoFrame = document.querySelector("[data-demo-frame]");
+const demoPreview = document.querySelector("[data-demo-preview]");
+const demoLoading = document.querySelector("[data-demo-loading]");
 const demoMaximize = document.querySelector("[data-demo-maximize]");
 const demoLaunch = document.querySelector("[data-demo-launch]");
 const demoSpreadId = demoPanel.closest("[data-book-spread]").id;
@@ -51,11 +53,9 @@ function clonePage(spread, side) {
   // A printed preview is used during the turn; never clone a live emulator.
   const frame = page.querySelector("[data-demo-frame]");
   if (frame) {
-    const preview = document.createElement("img");
-    preview.src = "assets/demo-sprites.webp";
-    preview.alt = "";
-    preview.className = "demo-print-preview";
-    frame.replaceWith(preview);
+    frame.remove();
+    page.querySelector("[data-demo-preview]").hidden = false;
+    page.querySelector("[data-demo-loading]").hidden = true;
   }
   page.inert = true;
   return page;
@@ -149,9 +149,6 @@ function showBook(focusHeading = false) {
   if (oldIndex >= 0 && oldIndex !== index)
     animatePage(spreads[oldIndex], spreads[index], index > oldIndex);
   for (const spread of spreads) spread.hidden = spread.id !== id;
-  if (id === demoSpreadId && !demoFrame.hasAttribute("src")) {
-    demoFrame.src = demoFrame.dataset.src;
-  }
   for (const link of links) {
     if (link.dataset.chapterLink === id)
       link.setAttribute("aria-current", "page");
@@ -216,6 +213,7 @@ function updateDemoButton() {
   const maximized = isDemoMaximized();
   demoMaximize.hidden = !maximized;
   demoLaunch.hidden = maximized;
+  demoLoading.hidden = !maximized || !demoFrame.hidden;
   demoFrame.inert = !maximized;
   demoFrame.tabIndex = maximized ? 0 : -1;
   if (maximized) demoMaximize.focus({ preventScroll: true });
@@ -232,6 +230,18 @@ async function closeDemo() {
 
 demoMaximize.addEventListener("click", closeDemo);
 demoLaunch.addEventListener("click", async () => {
+  if (!demoFrame.hasAttribute("src")) {
+    demoFrame.addEventListener(
+      "load",
+      () => {
+        demoFrame.hidden = false;
+        demoPreview.hidden = true;
+        demoLoading.hidden = true;
+      },
+      { once: true },
+    );
+    demoFrame.src = demoFrame.dataset.src;
+  }
   try {
     await demoPanel.requestFullscreen();
   } catch {

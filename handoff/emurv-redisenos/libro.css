@@ -1,3 +1,23 @@
+/* Recursos de tamaño natural en pantallas 1x; originales en alta densidad. */
+.thesis-book {
+  --cloth-texture: url("assets/libro/tela-buckram.webp");
+  --paper-texture: url("assets/libro/papel-marfil.webp");
+}
+@supports (
+  background-image: image-set(url("assets/libro/tela-buckram-400.webp") 1x)
+) {
+  .thesis-book {
+    --cloth-texture: image-set(
+      url("assets/libro/tela-buckram-400.webp") 1x,
+      url("assets/libro/tela-buckram.webp") 2x
+    );
+    --paper-texture: image-set(
+      url("assets/libro/papel-marfil-720.webp") 1x,
+      url("assets/libro/papel-marfil.webp") 2x
+    );
+  }
+}
+
 /* Edición de portafolio: volumen encuadernado sobre la mesa de trabajo. */
 .thesis-book {
   --mat: #2e4a3c;
@@ -347,7 +367,7 @@
   padding: 16px 20px 24px;
   background:
     linear-gradient(135deg, rgba(7, 20, 16, 0.4), rgba(6, 18, 15, 0.67)),
-    var(--cloth) url("assets/libro/tela-buckram.webp") center/400px;
+    var(--cloth) var(--cloth-texture) center/400px;
   border: 1px solid #091e17;
   box-shadow:
     0 3px 0 #0c251b,
@@ -444,7 +464,7 @@
       rgba(126, 100, 55, 0.1) 95%,
       rgba(61, 44, 21, 0.23) 99.8%
     ),
-    url("assets/libro/papel-marfil.webp");
+    var(--paper-texture);
   box-shadow:
     inset 0 -1px 0 #b9a889,
     inset -1px 0 0 #a79771;
@@ -461,7 +481,7 @@
       transparent 98%,
       rgba(124, 92, 39, 0.1) 100%
     ),
-    url("assets/libro/papel-marfil.webp");
+    var(--paper-texture);
   box-shadow:
     inset 0 -1px 0 #b9a889,
     inset 1px 0 0 #a79771;
@@ -1023,7 +1043,7 @@
   pointer-events: none;
   z-index: 5;
   overflow: hidden;
-  background: #f5ebd2 url("assets/libro/papel-marfil.webp") center/720px;
+  background: #f5ebd2 var(--paper-texture) center/720px;
   box-shadow: -6px 8px 18px #1a241960;
   backface-visibility: hidden;
 }
@@ -1130,7 +1150,7 @@
         transparent 95%,
         rgba(126, 100, 55, 0.08)
       ),
-      url("assets/libro/papel-marfil.webp");
+      var(--paper-texture);
   }
   .running-head {
     margin-bottom: 16px;
@@ -1308,6 +1328,11 @@
   visibility: hidden;
   pointer-events: none;
 }
+/* Medir las cajas ocultas no requiere pintar sus texturas. */
+.bound-book.measuring .book-spread[hidden],
+.bound-book.measuring .book-spread[hidden] * {
+  background-image: none !important;
+}
 .cover-open-label {
   display: none;
 }
@@ -1348,7 +1373,7 @@
 }
 
 .page-turn.turn-cover {
-  background: var(--cloth) url("assets/libro/tela-buckram.webp") center/400px;
+  background: var(--cloth) var(--cloth-texture) center/400px;
   border: 1px solid #0e2a1b;
   border-radius: 4px;
   box-shadow: 0 7px 18px #10271bc0;
@@ -1401,7 +1426,7 @@
   inset: 0;
   overflow: hidden;
   backface-visibility: hidden;
-  background: #f5ebd2 url("assets/libro/papel-marfil.webp") center/720px;
+  background: #f5ebd2 var(--paper-texture) center/720px;
   box-shadow: 2px 2px 0 #a590685c;
   animation: leaf-flex 780ms ease-in-out both;
 }
@@ -1526,9 +1551,20 @@
   transform-origin: top left;
 }
 .book-demo-viewport .demo-print-preview {
+  display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+}
+.demo-loading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  background: #161b16bf;
+  color: #fff5dc;
+  font: 600 16px/1.4 var(--mono);
 }
 .book-demo:is(:fullscreen, :popover-open) {
   position: fixed;
